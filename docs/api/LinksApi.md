@@ -1,0 +1,290 @@
+# LinkyHubApi::LinksApi
+
+All URIs are relative to *https://linkyhub.net/api/v3*
+
+| Method | HTTP request | Description |
+| ------ | ------------ | ----------- |
+| [**links_create**](LinksApi.md#links_create) | **POST** /links | Create a short link to a public URL. The slug is generated unless given. |
+| [**links_delete**](LinksApi.md#links_delete) | **DELETE** /links/{linkId} | Delete a short link. Anyone following it afterwards gets a 404. |
+| [**links_list**](LinksApi.md#links_list) | **GET** /links | Short links with click counts, and how many the plan allows. |
+| [**links_update**](LinksApi.md#links_update) | **PATCH** /links/{linkId} | Change where a short link points, its title, or switch it off. |
+
+
+## links_create
+
+> Object links_create(links_create_request)
+
+Create a short link to a public URL. The slug is generated unless given.
+
+### Examples
+
+```ruby
+require 'time'
+require 'linkyhub_api'
+# setup authorization
+LinkyHubApi.configure do |config|
+  # Configure Bearer authorization: personalKey
+  config.access_token = 'YOUR_BEARER_TOKEN'
+
+  # Configure OAuth2 access token for authorization: atlas
+  config.access_token = 'YOUR ACCESS TOKEN'
+end
+
+api_instance = LinkyHubApi::LinksApi.new
+links_create_request = LinkyHubApi::LinksCreateRequest.new({destination: 'destination_example'}) # LinksCreateRequest | 
+
+begin
+  # Create a short link to a public URL. The slug is generated unless given.
+  result = api_instance.links_create(links_create_request)
+  p result
+rescue LinkyHubApi::ApiError => e
+  puts "Error when calling LinksApi->links_create: #{e}"
+end
+```
+
+#### Using the links_create_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(Object, Integer, Hash)> links_create_with_http_info(links_create_request)
+
+```ruby
+begin
+  # Create a short link to a public URL. The slug is generated unless given.
+  data, status_code, headers = api_instance.links_create_with_http_info(links_create_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => Object
+rescue LinkyHubApi::ApiError => e
+  puts "Error when calling LinksApi->links_create_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **links_create_request** | [**LinksCreateRequest**](LinksCreateRequest.md) |  |  |
+
+### Return type
+
+**Object**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## links_delete
+
+> Object links_delete(link_id)
+
+Delete a short link. Anyone following it afterwards gets a 404.
+
+### Examples
+
+```ruby
+require 'time'
+require 'linkyhub_api'
+# setup authorization
+LinkyHubApi.configure do |config|
+  # Configure Bearer authorization: personalKey
+  config.access_token = 'YOUR_BEARER_TOKEN'
+
+  # Configure OAuth2 access token for authorization: atlas
+  config.access_token = 'YOUR ACCESS TOKEN'
+end
+
+api_instance = LinkyHubApi::LinksApi.new
+link_id = 'link_id_example' # String | 
+
+begin
+  # Delete a short link. Anyone following it afterwards gets a 404.
+  result = api_instance.links_delete(link_id)
+  p result
+rescue LinkyHubApi::ApiError => e
+  puts "Error when calling LinksApi->links_delete: #{e}"
+end
+```
+
+#### Using the links_delete_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(Object, Integer, Hash)> links_delete_with_http_info(link_id)
+
+```ruby
+begin
+  # Delete a short link. Anyone following it afterwards gets a 404.
+  data, status_code, headers = api_instance.links_delete_with_http_info(link_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => Object
+rescue LinkyHubApi::ApiError => e
+  puts "Error when calling LinksApi->links_delete_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **link_id** | **String** |  |  |
+
+### Return type
+
+**Object**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## links_list
+
+> <PagesList200Response> links_list
+
+Short links with click counts, and how many the plan allows.
+
+### Examples
+
+```ruby
+require 'time'
+require 'linkyhub_api'
+# setup authorization
+LinkyHubApi.configure do |config|
+  # Configure Bearer authorization: personalKey
+  config.access_token = 'YOUR_BEARER_TOKEN'
+
+  # Configure OAuth2 access token for authorization: atlas
+  config.access_token = 'YOUR ACCESS TOKEN'
+end
+
+api_instance = LinkyHubApi::LinksApi.new
+
+begin
+  # Short links with click counts, and how many the plan allows.
+  result = api_instance.links_list
+  p result
+rescue LinkyHubApi::ApiError => e
+  puts "Error when calling LinksApi->links_list: #{e}"
+end
+```
+
+#### Using the links_list_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<PagesList200Response>, Integer, Hash)> links_list_with_http_info
+
+```ruby
+begin
+  # Short links with click counts, and how many the plan allows.
+  data, status_code, headers = api_instance.links_list_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <PagesList200Response>
+rescue LinkyHubApi::ApiError => e
+  puts "Error when calling LinksApi->links_list_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**PagesList200Response**](PagesList200Response.md)
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## links_update
+
+> Object links_update(link_id, links_update_request)
+
+Change where a short link points, its title, or switch it off.
+
+### Examples
+
+```ruby
+require 'time'
+require 'linkyhub_api'
+# setup authorization
+LinkyHubApi.configure do |config|
+  # Configure Bearer authorization: personalKey
+  config.access_token = 'YOUR_BEARER_TOKEN'
+
+  # Configure OAuth2 access token for authorization: atlas
+  config.access_token = 'YOUR ACCESS TOKEN'
+end
+
+api_instance = LinkyHubApi::LinksApi.new
+link_id = 'link_id_example' # String | 
+links_update_request = LinkyHubApi::LinksUpdateRequest.new # LinksUpdateRequest | 
+
+begin
+  # Change where a short link points, its title, or switch it off.
+  result = api_instance.links_update(link_id, links_update_request)
+  p result
+rescue LinkyHubApi::ApiError => e
+  puts "Error when calling LinksApi->links_update: #{e}"
+end
+```
+
+#### Using the links_update_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(Object, Integer, Hash)> links_update_with_http_info(link_id, links_update_request)
+
+```ruby
+begin
+  # Change where a short link points, its title, or switch it off.
+  data, status_code, headers = api_instance.links_update_with_http_info(link_id, links_update_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => Object
+rescue LinkyHubApi::ApiError => e
+  puts "Error when calling LinksApi->links_update_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **link_id** | **String** |  |  |
+| **links_update_request** | [**LinksUpdateRequest**](LinksUpdateRequest.md) |  |  |
+
+### Return type
+
+**Object**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
