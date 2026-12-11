@@ -23,6 +23,7 @@ module LinkyHubApi
     # @param product_id [String] 
     # @param inventory_set_request [InventorySetRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def inventory_set(product_id, inventory_set_request, opts = {})
       data, _status_code, _headers = inventory_set_with_http_info(product_id, inventory_set_request, opts)
@@ -33,6 +34,7 @@ module LinkyHubApi
     # @param product_id [String] 
     # @param inventory_set_request [InventorySetRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def inventory_set_with_http_info(product_id, inventory_set_request, opts = {})
       if @api_client.config.debugging
@@ -54,6 +56,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && inventory_set_request.nil?
         fail ArgumentError, "Missing the required parameter 'inventory_set_request' when calling InventoryApi.inventory_set"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling InventoryApi.inventory_set, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling InventoryApi.inventory_set, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/products/{productId}/inventory'.sub('{' + 'productId' + '}', CGI.escape(product_id.to_s))
 
@@ -69,6 +79,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

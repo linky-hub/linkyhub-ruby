@@ -16,7 +16,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## profile_avatar_delete
 
-> Object profile_avatar_delete
+> Object profile_avatar_delete(opts)
 
 Remove the avatar.
 
@@ -35,10 +35,13 @@ LinkyHubApi.configure do |config|
 end
 
 api_instance = LinkyHubApi::ProfileApi.new
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Remove the avatar.
-  result = api_instance.profile_avatar_delete
+  result = api_instance.profile_avatar_delete(opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ProfileApi->profile_avatar_delete: #{e}"
@@ -49,12 +52,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> profile_avatar_delete_with_http_info
+> <Array(Object, Integer, Hash)> profile_avatar_delete_with_http_info(opts)
 
 ```ruby
 begin
   # Remove the avatar.
-  data, status_code, headers = api_instance.profile_avatar_delete_with_http_info
+  data, status_code, headers = api_instance.profile_avatar_delete_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -65,7 +68,9 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -83,7 +88,7 @@ This endpoint does not need any parameter.
 
 ## profile_avatar_upload
 
-> Object profile_avatar_upload(file)
+> Object profile_avatar_upload(file, opts)
 
 Replace the avatar (multipart, part \"file\").
 
@@ -103,10 +108,13 @@ end
 
 api_instance = LinkyHubApi::ProfileApi.new
 file = 'file_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Replace the avatar (multipart, part \"file\").
-  result = api_instance.profile_avatar_upload(file)
+  result = api_instance.profile_avatar_upload(file, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ProfileApi->profile_avatar_upload: #{e}"
@@ -117,12 +125,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> profile_avatar_upload_with_http_info(file)
+> <Array(Object, Integer, Hash)> profile_avatar_upload_with_http_info(file, opts)
 
 ```ruby
 begin
   # Replace the avatar (multipart, part \"file\").
-  data, status_code, headers = api_instance.profile_avatar_upload_with_http_info(file)
+  data, status_code, headers = api_instance.profile_avatar_upload_with_http_info(file, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -136,6 +144,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **file** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -287,7 +296,7 @@ This endpoint does not need any parameter.
 
 ## profile_settings_update
 
-> Object profile_settings_update(profile_settings_update_request)
+> Object profile_settings_update(profile_settings_update_request, opts)
 
 Change the timezone or language. Name, bio and social links are PATCH /me.
 
@@ -307,10 +316,13 @@ end
 
 api_instance = LinkyHubApi::ProfileApi.new
 profile_settings_update_request = LinkyHubApi::ProfileSettingsUpdateRequest.new # ProfileSettingsUpdateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Change the timezone or language. Name, bio and social links are PATCH /me.
-  result = api_instance.profile_settings_update(profile_settings_update_request)
+  result = api_instance.profile_settings_update(profile_settings_update_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ProfileApi->profile_settings_update: #{e}"
@@ -321,12 +333,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> profile_settings_update_with_http_info(profile_settings_update_request)
+> <Array(Object, Integer, Hash)> profile_settings_update_with_http_info(profile_settings_update_request, opts)
 
 ```ruby
 begin
   # Change the timezone or language. Name, bio and social links are PATCH /me.
-  data, status_code, headers = api_instance.profile_settings_update_with_http_info(profile_settings_update_request)
+  data, status_code, headers = api_instance.profile_settings_update_with_http_info(profile_settings_update_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -340,6 +352,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **profile_settings_update_request** | [**ProfileSettingsUpdateRequest**](ProfileSettingsUpdateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -357,7 +370,7 @@ end
 
 ## profile_update
 
-> Object profile_update(profile_update_request)
+> Object profile_update(profile_update_request, opts)
 
 Change the display name, bio or social links. Social links replace the whole set.
 
@@ -377,10 +390,13 @@ end
 
 api_instance = LinkyHubApi::ProfileApi.new
 profile_update_request = LinkyHubApi::ProfileUpdateRequest.new # ProfileUpdateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Change the display name, bio or social links. Social links replace the whole set.
-  result = api_instance.profile_update(profile_update_request)
+  result = api_instance.profile_update(profile_update_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ProfileApi->profile_update: #{e}"
@@ -391,12 +407,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> profile_update_with_http_info(profile_update_request)
+> <Array(Object, Integer, Hash)> profile_update_with_http_info(profile_update_request, opts)
 
 ```ruby
 begin
   # Change the display name, bio or social links. Social links replace the whole set.
-  data, status_code, headers = api_instance.profile_update_with_http_info(profile_update_request)
+  data, status_code, headers = api_instance.profile_update_with_http_info(profile_update_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -410,6 +426,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **profile_update_request** | [**ProfileUpdateRequest**](ProfileUpdateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -497,7 +514,7 @@ end
 
 ## profile_username_update
 
-> Object profile_username_update(profile_username_update_request)
+> Object profile_username_update(profile_username_update_request, opts)
 
 Change the username. The page moves to the new address and old links to it stop working.
 
@@ -517,10 +534,13 @@ end
 
 api_instance = LinkyHubApi::ProfileApi.new
 profile_username_update_request = LinkyHubApi::ProfileUsernameUpdateRequest.new({username: 'username_example'}) # ProfileUsernameUpdateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Change the username. The page moves to the new address and old links to it stop working.
-  result = api_instance.profile_username_update(profile_username_update_request)
+  result = api_instance.profile_username_update(profile_username_update_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ProfileApi->profile_username_update: #{e}"
@@ -531,12 +551,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> profile_username_update_with_http_info(profile_username_update_request)
+> <Array(Object, Integer, Hash)> profile_username_update_with_http_info(profile_username_update_request, opts)
 
 ```ruby
 begin
   # Change the username. The page moves to the new address and old links to it stop working.
-  data, status_code, headers = api_instance.profile_username_update_with_http_info(profile_username_update_request)
+  data, status_code, headers = api_instance.profile_username_update_with_http_info(profile_username_update_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -550,6 +570,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **profile_username_update_request** | [**ProfileUsernameUpdateRequest**](ProfileUsernameUpdateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

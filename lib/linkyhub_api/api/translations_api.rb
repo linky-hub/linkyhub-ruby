@@ -22,6 +22,7 @@ module LinkyHubApi
     # Delete a translation.
     # @param locale [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def translations_delete(locale, opts = {})
       data, _status_code, _headers = translations_delete_with_http_info(locale, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Delete a translation.
     # @param locale [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def translations_delete_with_http_info(locale, opts = {})
       if @api_client.config.debugging
@@ -48,6 +50,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "locale" when calling TranslationsApi.translations_delete, the character length must be greater than or equal to 2.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TranslationsApi.translations_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TranslationsApi.translations_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/page/translations/{locale}'.sub('{' + 'locale' + '}', CGI.escape(locale.to_s))
 
@@ -58,6 +68,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -84,6 +95,89 @@ module LinkyHubApi
       data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: TranslationsApi#translations_delete\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+    # @param locale [String] 
+    # @param block_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Object]
+    def translations_get_block(locale, block_id, opts = {})
+      data, _status_code, _headers = translations_get_block_with_http_info(locale, block_id, opts)
+      data
+    end
+
+    # One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+    # @param locale [String] 
+    # @param block_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def translations_get_block_with_http_info(locale, block_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TranslationsApi.translations_get_block ...'
+      end
+      # verify the required parameter 'locale' is set
+      if @api_client.config.client_side_validation && locale.nil?
+        fail ArgumentError, "Missing the required parameter 'locale' when calling TranslationsApi.translations_get_block"
+      end
+      if @api_client.config.client_side_validation && locale.to_s.length > 16
+        fail ArgumentError, 'invalid value for "locale" when calling TranslationsApi.translations_get_block, the character length must be smaller than or equal to 16.'
+      end
+
+      if @api_client.config.client_side_validation && locale.to_s.length < 2
+        fail ArgumentError, 'invalid value for "locale" when calling TranslationsApi.translations_get_block, the character length must be greater than or equal to 2.'
+      end
+
+      # verify the required parameter 'block_id' is set
+      if @api_client.config.client_side_validation && block_id.nil?
+        fail ArgumentError, "Missing the required parameter 'block_id' when calling TranslationsApi.translations_get_block"
+      end
+      if @api_client.config.client_side_validation && block_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "block_id" when calling TranslationsApi.translations_get_block, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && block_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "block_id" when calling TranslationsApi.translations_get_block, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/page/translations/{locale}/blocks/{blockId}'.sub('{' + 'locale' + '}', CGI.escape(locale.to_s)).sub('{' + 'blockId' + '}', CGI.escape(block_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"TranslationsApi.translations_get_block",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TranslationsApi#translations_get_block\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -147,6 +241,7 @@ module LinkyHubApi
     # @param locale [String] 
     # @param translations_save_request [TranslationsSaveRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def translations_save(locale, translations_save_request, opts = {})
       data, _status_code, _headers = translations_save_with_http_info(locale, translations_save_request, opts)
@@ -157,6 +252,7 @@ module LinkyHubApi
     # @param locale [String] 
     # @param translations_save_request [TranslationsSaveRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def translations_save_with_http_info(locale, translations_save_request, opts = {})
       if @api_client.config.debugging
@@ -178,6 +274,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && translations_save_request.nil?
         fail ArgumentError, "Missing the required parameter 'translations_save_request' when calling TranslationsApi.translations_save"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TranslationsApi.translations_save, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TranslationsApi.translations_save, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/page/translations/{locale}'.sub('{' + 'locale' + '}', CGI.escape(locale.to_s))
 
@@ -193,6 +297,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -223,9 +328,115 @@ module LinkyHubApi
       return data, status_code, headers
     end
 
+    # Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+    # @param locale [String] 
+    # @param block_id [String] 
+    # @param translations_set_block_request [TranslationsSetBlockRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Object]
+    def translations_set_block(locale, block_id, translations_set_block_request, opts = {})
+      data, _status_code, _headers = translations_set_block_with_http_info(locale, block_id, translations_set_block_request, opts)
+      data
+    end
+
+    # Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+    # @param locale [String] 
+    # @param block_id [String] 
+    # @param translations_set_block_request [TranslationsSetBlockRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def translations_set_block_with_http_info(locale, block_id, translations_set_block_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TranslationsApi.translations_set_block ...'
+      end
+      # verify the required parameter 'locale' is set
+      if @api_client.config.client_side_validation && locale.nil?
+        fail ArgumentError, "Missing the required parameter 'locale' when calling TranslationsApi.translations_set_block"
+      end
+      if @api_client.config.client_side_validation && locale.to_s.length > 16
+        fail ArgumentError, 'invalid value for "locale" when calling TranslationsApi.translations_set_block, the character length must be smaller than or equal to 16.'
+      end
+
+      if @api_client.config.client_side_validation && locale.to_s.length < 2
+        fail ArgumentError, 'invalid value for "locale" when calling TranslationsApi.translations_set_block, the character length must be greater than or equal to 2.'
+      end
+
+      # verify the required parameter 'block_id' is set
+      if @api_client.config.client_side_validation && block_id.nil?
+        fail ArgumentError, "Missing the required parameter 'block_id' when calling TranslationsApi.translations_set_block"
+      end
+      if @api_client.config.client_side_validation && block_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "block_id" when calling TranslationsApi.translations_set_block, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && block_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "block_id" when calling TranslationsApi.translations_set_block, the character length must be greater than or equal to 1.'
+      end
+
+      # verify the required parameter 'translations_set_block_request' is set
+      if @api_client.config.client_side_validation && translations_set_block_request.nil?
+        fail ArgumentError, "Missing the required parameter 'translations_set_block_request' when calling TranslationsApi.translations_set_block"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TranslationsApi.translations_set_block, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TranslationsApi.translations_set_block, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/page/translations/{locale}/blocks/{blockId}'.sub('{' + 'locale' + '}', CGI.escape(locale.to_s)).sub('{' + 'blockId' + '}', CGI.escape(block_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(translations_set_block_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"TranslationsApi.translations_set_block",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TranslationsApi#translations_set_block\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Set the language the main page is written in.
     # @param translations_set_default_request [TranslationsSetDefaultRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def translations_set_default(translations_set_default_request, opts = {})
       data, _status_code, _headers = translations_set_default_with_http_info(translations_set_default_request, opts)
@@ -235,6 +446,7 @@ module LinkyHubApi
     # Set the language the main page is written in.
     # @param translations_set_default_request [TranslationsSetDefaultRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def translations_set_default_with_http_info(translations_set_default_request, opts = {})
       if @api_client.config.debugging
@@ -244,6 +456,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && translations_set_default_request.nil?
         fail ArgumentError, "Missing the required parameter 'translations_set_default_request' when calling TranslationsApi.translations_set_default"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TranslationsApi.translations_set_default, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TranslationsApi.translations_set_default, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/page/locale'
 
@@ -259,6 +479,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

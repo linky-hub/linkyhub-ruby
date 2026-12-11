@@ -19,10 +19,102 @@ module LinkyHubApi
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
+    # Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing.
+    # @param page_id [String] 
+    # @param pages_apply_request [PagesApplyRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Object]
+    def pages_apply(page_id, pages_apply_request, opts = {})
+      data, _status_code, _headers = pages_apply_with_http_info(page_id, pages_apply_request, opts)
+      data
+    end
+
+    # Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing.
+    # @param page_id [String] 
+    # @param pages_apply_request [PagesApplyRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def pages_apply_with_http_info(page_id, pages_apply_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PagesApi.pages_apply ...'
+      end
+      # verify the required parameter 'page_id' is set
+      if @api_client.config.client_side_validation && page_id.nil?
+        fail ArgumentError, "Missing the required parameter 'page_id' when calling PagesApi.pages_apply"
+      end
+      if @api_client.config.client_side_validation && page_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_apply, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && page_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_apply, the character length must be greater than or equal to 1.'
+      end
+
+      # verify the required parameter 'pages_apply_request' is set
+      if @api_client.config.client_side_validation && pages_apply_request.nil?
+        fail ArgumentError, "Missing the required parameter 'pages_apply_request' when calling PagesApi.pages_apply"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_apply, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_apply, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/pages/{pageId}/apply'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(pages_apply_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PagesApi.pages_apply",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PagesApi#pages_apply\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Replace a page’s theme and blocks with a template’s. The old page is kept as a revision.
     # @param page_id [String] 
     # @param pages_apply_template_request [PagesApplyTemplateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def pages_apply_template(page_id, pages_apply_template_request, opts = {})
       data, _status_code, _headers = pages_apply_template_with_http_info(page_id, pages_apply_template_request, opts)
@@ -33,6 +125,7 @@ module LinkyHubApi
     # @param page_id [String] 
     # @param pages_apply_template_request [PagesApplyTemplateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def pages_apply_template_with_http_info(page_id, pages_apply_template_request, opts = {})
       if @api_client.config.debugging
@@ -54,6 +147,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && pages_apply_template_request.nil?
         fail ArgumentError, "Missing the required parameter 'pages_apply_template_request' when calling PagesApi.pages_apply_template"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_apply_template, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_apply_template, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/pages/{pageId}/template'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
 
@@ -69,6 +170,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -95,6 +197,395 @@ module LinkyHubApi
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: PagesApi#pages_apply_template\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The page’s outgoing click webhook: its URL, and the secret masked (null when none).
+    # @param page_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Object]
+    def pages_click_webhook_get(page_id, opts = {})
+      data, _status_code, _headers = pages_click_webhook_get_with_http_info(page_id, opts)
+      data
+    end
+
+    # The page’s outgoing click webhook: its URL, and the secret masked (null when none).
+    # @param page_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def pages_click_webhook_get_with_http_info(page_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PagesApi.pages_click_webhook_get ...'
+      end
+      # verify the required parameter 'page_id' is set
+      if @api_client.config.client_side_validation && page_id.nil?
+        fail ArgumentError, "Missing the required parameter 'page_id' when calling PagesApi.pages_click_webhook_get"
+      end
+      if @api_client.config.client_side_validation && page_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_click_webhook_get, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && page_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_click_webhook_get, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/pages/{pageId}/click-webhook'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PagesApi.pages_click_webhook_get",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PagesApi#pages_click_webhook_get\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Replace the click webhook’s secret; the new one is returned once and the old one stops working.
+    # @param page_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Object]
+    def pages_click_webhook_rotate(page_id, opts = {})
+      data, _status_code, _headers = pages_click_webhook_rotate_with_http_info(page_id, opts)
+      data
+    end
+
+    # Replace the click webhook’s secret; the new one is returned once and the old one stops working.
+    # @param page_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def pages_click_webhook_rotate_with_http_info(page_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PagesApi.pages_click_webhook_rotate ...'
+      end
+      # verify the required parameter 'page_id' is set
+      if @api_client.config.client_side_validation && page_id.nil?
+        fail ArgumentError, "Missing the required parameter 'page_id' when calling PagesApi.pages_click_webhook_rotate"
+      end
+      if @api_client.config.client_side_validation && page_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_click_webhook_rotate, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && page_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_click_webhook_rotate, the character length must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_click_webhook_rotate, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_click_webhook_rotate, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/pages/{pageId}/click-webhook/rotate'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PagesApi.pages_click_webhook_rotate",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PagesApi#pages_click_webhook_rotate\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Send link clicks on this page to your URL, batched (POST JSON {event:\"link.clicked\", events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256=<hex>. A new secret is returned in full once; null url removes the webhook.
+    # @param page_id [String] 
+    # @param pages_click_webhook_set_request [PagesClickWebhookSetRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Object]
+    def pages_click_webhook_set(page_id, pages_click_webhook_set_request, opts = {})
+      data, _status_code, _headers = pages_click_webhook_set_with_http_info(page_id, pages_click_webhook_set_request, opts)
+      data
+    end
+
+    # Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256&#x3D;&lt;hex&gt;. A new secret is returned in full once; null url removes the webhook.
+    # @param page_id [String] 
+    # @param pages_click_webhook_set_request [PagesClickWebhookSetRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def pages_click_webhook_set_with_http_info(page_id, pages_click_webhook_set_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PagesApi.pages_click_webhook_set ...'
+      end
+      # verify the required parameter 'page_id' is set
+      if @api_client.config.client_side_validation && page_id.nil?
+        fail ArgumentError, "Missing the required parameter 'page_id' when calling PagesApi.pages_click_webhook_set"
+      end
+      if @api_client.config.client_side_validation && page_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_click_webhook_set, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && page_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_click_webhook_set, the character length must be greater than or equal to 1.'
+      end
+
+      # verify the required parameter 'pages_click_webhook_set_request' is set
+      if @api_client.config.client_side_validation && pages_click_webhook_set_request.nil?
+        fail ArgumentError, "Missing the required parameter 'pages_click_webhook_set_request' when calling PagesApi.pages_click_webhook_set"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_click_webhook_set, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_click_webhook_set, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/pages/{pageId}/click-webhook'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(pages_click_webhook_set_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PagesApi.pages_click_webhook_set",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PagesApi#pages_click_webhook_set\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got.
+    # @param page_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Object]
+    def pages_click_webhook_test(page_id, opts = {})
+      data, _status_code, _headers = pages_click_webhook_test_with_http_info(page_id, opts)
+      data
+    end
+
+    # Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got.
+    # @param page_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def pages_click_webhook_test_with_http_info(page_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PagesApi.pages_click_webhook_test ...'
+      end
+      # verify the required parameter 'page_id' is set
+      if @api_client.config.client_side_validation && page_id.nil?
+        fail ArgumentError, "Missing the required parameter 'page_id' when calling PagesApi.pages_click_webhook_test"
+      end
+      if @api_client.config.client_side_validation && page_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_click_webhook_test, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && page_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_click_webhook_test, the character length must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_click_webhook_test, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_click_webhook_test, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/pages/{pageId}/click-webhook/test'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PagesApi.pages_click_webhook_test",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PagesApi#pages_click_webhook_test\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The live page as a spec. Blocks without a key are given one (`link-1`, …) and it is saved, so applying the export changes nothing.
+    # @param page_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Object]
+    def pages_export(page_id, opts = {})
+      data, _status_code, _headers = pages_export_with_http_info(page_id, opts)
+      data
+    end
+
+    # The live page as a spec. Blocks without a key are given one (&#x60;link-1&#x60;, …) and it is saved, so applying the export changes nothing.
+    # @param page_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def pages_export_with_http_info(page_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PagesApi.pages_export ...'
+      end
+      # verify the required parameter 'page_id' is set
+      if @api_client.config.client_side_validation && page_id.nil?
+        fail ArgumentError, "Missing the required parameter 'page_id' when calling PagesApi.pages_export"
+      end
+      if @api_client.config.client_side_validation && page_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_export, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && page_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_export, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/pages/{pageId}/export'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PagesApi.pages_export",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PagesApi#pages_export\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -158,6 +649,7 @@ module LinkyHubApi
     # @param page_id [String] 
     # @param pages_lock_request [PagesLockRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def pages_lock(page_id, pages_lock_request, opts = {})
       data, _status_code, _headers = pages_lock_with_http_info(page_id, pages_lock_request, opts)
@@ -168,6 +660,7 @@ module LinkyHubApi
     # @param page_id [String] 
     # @param pages_lock_request [PagesLockRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def pages_lock_with_http_info(page_id, pages_lock_request, opts = {})
       if @api_client.config.debugging
@@ -189,6 +682,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && pages_lock_request.nil?
         fail ArgumentError, "Missing the required parameter 'pages_lock_request' when calling PagesApi.pages_lock"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_lock, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_lock, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/pages/{pageId}/lock'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
 
@@ -204,6 +705,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -289,9 +791,192 @@ module LinkyHubApi
       return data, status_code, headers
     end
 
+    # Page motion: level (none, subtle, full; reduced-motion visitors always get none), reveal blocks on scroll, scroll progress bar, a skippable intro, a desktop cursor (dot, ring, glow, emoji), a cursor trail and a light/dark switch. Replaces the whole set; omitted keys are off.
+    # @param page_id [String] 
+    # @param pages_motion_request [PagesMotionRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Object]
+    def pages_motion(page_id, pages_motion_request, opts = {})
+      data, _status_code, _headers = pages_motion_with_http_info(page_id, pages_motion_request, opts)
+      data
+    end
+
+    # Page motion: level (none, subtle, full; reduced-motion visitors always get none), reveal blocks on scroll, scroll progress bar, a skippable intro, a desktop cursor (dot, ring, glow, emoji), a cursor trail and a light/dark switch. Replaces the whole set; omitted keys are off.
+    # @param page_id [String] 
+    # @param pages_motion_request [PagesMotionRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def pages_motion_with_http_info(page_id, pages_motion_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PagesApi.pages_motion ...'
+      end
+      # verify the required parameter 'page_id' is set
+      if @api_client.config.client_side_validation && page_id.nil?
+        fail ArgumentError, "Missing the required parameter 'page_id' when calling PagesApi.pages_motion"
+      end
+      if @api_client.config.client_side_validation && page_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_motion, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && page_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_motion, the character length must be greater than or equal to 1.'
+      end
+
+      # verify the required parameter 'pages_motion_request' is set
+      if @api_client.config.client_side_validation && pages_motion_request.nil?
+        fail ArgumentError, "Missing the required parameter 'pages_motion_request' when calling PagesApi.pages_motion"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_motion, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_motion, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/pages/{pageId}/motion'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(pages_motion_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PagesApi.pages_motion",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PagesApi#pages_motion\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path.
+    # @param page_id [String] 
+    # @param pages_plan_request [PagesPlanRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Object]
+    def pages_plan(page_id, pages_plan_request, opts = {})
+      data, _status_code, _headers = pages_plan_with_http_info(page_id, pages_plan_request, opts)
+      data
+    end
+
+    # What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path.
+    # @param page_id [String] 
+    # @param pages_plan_request [PagesPlanRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def pages_plan_with_http_info(page_id, pages_plan_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PagesApi.pages_plan ...'
+      end
+      # verify the required parameter 'page_id' is set
+      if @api_client.config.client_side_validation && page_id.nil?
+        fail ArgumentError, "Missing the required parameter 'page_id' when calling PagesApi.pages_plan"
+      end
+      if @api_client.config.client_side_validation && page_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_plan, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && page_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_plan, the character length must be greater than or equal to 1.'
+      end
+
+      # verify the required parameter 'pages_plan_request' is set
+      if @api_client.config.client_side_validation && pages_plan_request.nil?
+        fail ArgumentError, "Missing the required parameter 'pages_plan_request' when calling PagesApi.pages_plan"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_plan, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_plan, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/pages/{pageId}/plan'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(pages_plan_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PagesApi.pages_plan",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PagesApi#pages_plan\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Put a page on the public internet.
     # @param page_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def pages_publish(page_id, opts = {})
       data, _status_code, _headers = pages_publish_with_http_info(page_id, opts)
@@ -301,6 +986,7 @@ module LinkyHubApi
     # Put a page on the public internet.
     # @param page_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def pages_publish_with_http_info(page_id, opts = {})
       if @api_client.config.debugging
@@ -318,6 +1004,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_publish, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_publish, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_publish, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/pages/{pageId}/publish'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
 
@@ -328,6 +1022,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -354,6 +1049,208 @@ module LinkyHubApi
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: PagesApi#pages_publish\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses.
+    # @param page_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :draft 
+    # @option opts [Integer] :width 
+    # @option opts [Integer] :height 
+    # @option opts [String] :scheme 
+    # @option opts [String] :format 
+    # @option opts [Boolean] :freeze 
+    # @return [Object]
+    def pages_render(page_id, opts = {})
+      data, _status_code, _headers = pages_render_with_http_info(page_id, opts)
+      data
+    end
+
+    # The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses.
+    # @param page_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :draft 
+    # @option opts [Integer] :width 
+    # @option opts [Integer] :height 
+    # @option opts [String] :scheme 
+    # @option opts [String] :format 
+    # @option opts [Boolean] :freeze 
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def pages_render_with_http_info(page_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PagesApi.pages_render ...'
+      end
+      # verify the required parameter 'page_id' is set
+      if @api_client.config.client_side_validation && page_id.nil?
+        fail ArgumentError, "Missing the required parameter 'page_id' when calling PagesApi.pages_render"
+      end
+      if @api_client.config.client_side_validation && page_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_render, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && page_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_render, the character length must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'width'].nil? && opts[:'width'] > 1600
+        fail ArgumentError, 'invalid value for "opts[:"width"]" when calling PagesApi.pages_render, must be smaller than or equal to 1600.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'width'].nil? && opts[:'width'] < 320
+        fail ArgumentError, 'invalid value for "opts[:"width"]" when calling PagesApi.pages_render, must be greater than or equal to 320.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'height'].nil? && opts[:'height'] > 8000
+        fail ArgumentError, 'invalid value for "opts[:"height"]" when calling PagesApi.pages_render, must be smaller than or equal to 8000.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'height'].nil? && opts[:'height'] < 200
+        fail ArgumentError, 'invalid value for "opts[:"height"]" when calling PagesApi.pages_render, must be greater than or equal to 200.'
+      end
+
+      allowable_values = ["light", "dark"]
+      if @api_client.config.client_side_validation && opts[:'scheme'] && !allowable_values.include?(opts[:'scheme'])
+        fail ArgumentError, "invalid value for \"scheme\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["png", "webp"]
+      if @api_client.config.client_side_validation && opts[:'format'] && !allowable_values.include?(opts[:'format'])
+        fail ArgumentError, "invalid value for \"format\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/pages/{pageId}/render'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'draft'] = opts[:'draft'] if !opts[:'draft'].nil?
+      query_params[:'width'] = opts[:'width'] if !opts[:'width'].nil?
+      query_params[:'height'] = opts[:'height'] if !opts[:'height'].nil?
+      query_params[:'scheme'] = opts[:'scheme'] if !opts[:'scheme'].nil?
+      query_params[:'format'] = opts[:'format'] if !opts[:'format'].nil?
+      query_params[:'freeze'] = opts[:'freeze'] if !opts[:'freeze'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PagesApi.pages_render",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PagesApi#pages_render\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Theme per device (mobile < 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+    # @param page_id [String] 
+    # @param pages_responsive_request [PagesResponsiveRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Object]
+    def pages_responsive(page_id, pages_responsive_request, opts = {})
+      data, _status_code, _headers = pages_responsive_with_http_info(page_id, pages_responsive_request, opts)
+      data
+    end
+
+    # Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+    # @param page_id [String] 
+    # @param pages_responsive_request [PagesResponsiveRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def pages_responsive_with_http_info(page_id, pages_responsive_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PagesApi.pages_responsive ...'
+      end
+      # verify the required parameter 'page_id' is set
+      if @api_client.config.client_side_validation && page_id.nil?
+        fail ArgumentError, "Missing the required parameter 'page_id' when calling PagesApi.pages_responsive"
+      end
+      if @api_client.config.client_side_validation && page_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_responsive, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && page_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_responsive, the character length must be greater than or equal to 1.'
+      end
+
+      # verify the required parameter 'pages_responsive_request' is set
+      if @api_client.config.client_side_validation && pages_responsive_request.nil?
+        fail ArgumentError, "Missing the required parameter 'pages_responsive_request' when calling PagesApi.pages_responsive"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_responsive, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_responsive, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/pages/{pageId}/responsive'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(pages_responsive_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PagesApi.pages_responsive",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PagesApi#pages_responsive\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -431,6 +1328,7 @@ module LinkyHubApi
     # @param page_id [String] 
     # @param pages_theme_request [PagesThemeRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def pages_theme(page_id, pages_theme_request, opts = {})
       data, _status_code, _headers = pages_theme_with_http_info(page_id, pages_theme_request, opts)
@@ -441,6 +1339,7 @@ module LinkyHubApi
     # @param page_id [String] 
     # @param pages_theme_request [PagesThemeRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def pages_theme_with_http_info(page_id, pages_theme_request, opts = {})
       if @api_client.config.debugging
@@ -462,6 +1361,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && pages_theme_request.nil?
         fail ArgumentError, "Missing the required parameter 'pages_theme_request' when calling PagesApi.pages_theme"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_theme, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_theme, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/pages/{pageId}/theme'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
 
@@ -477,6 +1384,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -510,6 +1418,7 @@ module LinkyHubApi
     # Take a page offline.
     # @param page_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def pages_unpublish(page_id, opts = {})
       data, _status_code, _headers = pages_unpublish_with_http_info(page_id, opts)
@@ -519,6 +1428,7 @@ module LinkyHubApi
     # Take a page offline.
     # @param page_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def pages_unpublish_with_http_info(page_id, opts = {})
       if @api_client.config.debugging
@@ -536,6 +1446,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "page_id" when calling PagesApi.pages_unpublish, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_unpublish, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_unpublish, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/pages/{pageId}/unpublish'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
 
@@ -546,6 +1464,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -576,20 +1495,22 @@ module LinkyHubApi
       return data, status_code, headers
     end
 
-    # Change a page’s search title and description, custom CSS (Pro), or hide Linky Hub branding (Pro).
+    # Change a page’s search title, description and share image (ogImageUrl), link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro).
     # @param page_id [String] 
     # @param pages_update_request [PagesUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def pages_update(page_id, pages_update_request, opts = {})
       data, _status_code, _headers = pages_update_with_http_info(page_id, pages_update_request, opts)
       data
     end
 
-    # Change a page’s search title and description, custom CSS (Pro), or hide Linky Hub branding (Pro).
+    # Change a page’s search title, description and share image (ogImageUrl), link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro).
     # @param page_id [String] 
     # @param pages_update_request [PagesUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def pages_update_with_http_info(page_id, pages_update_request, opts = {})
       if @api_client.config.debugging
@@ -611,6 +1532,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && pages_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'pages_update_request' when calling PagesApi.pages_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PagesApi.pages_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/pages/{pageId}'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
 
@@ -626,6 +1555,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

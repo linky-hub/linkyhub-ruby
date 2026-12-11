@@ -22,6 +22,7 @@ module LinkyHubApi
     # Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
     # @param ai_bio_request [AiBioRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def ai_bio(ai_bio_request, opts = {})
       data, _status_code, _headers = ai_bio_with_http_info(ai_bio_request, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
     # @param ai_bio_request [AiBioRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def ai_bio_with_http_info(ai_bio_request, opts = {})
       if @api_client.config.debugging
@@ -40,6 +42,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && ai_bio_request.nil?
         fail ArgumentError, "Missing the required parameter 'ai_bio_request' when calling AiApi.ai_bio"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AiApi.ai_bio, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AiApi.ai_bio, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/ai/bio'
 
@@ -55,6 +65,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -87,6 +98,7 @@ module LinkyHubApi
 
     # Review the creator’s page and suggest improvements. Nothing is changed.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def ai_optimize(opts = {})
       data, _status_code, _headers = ai_optimize_with_http_info(opts)
@@ -95,11 +107,20 @@ module LinkyHubApi
 
     # Review the creator’s page and suggest improvements. Nothing is changed.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def ai_optimize_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AiApi.ai_optimize ...'
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AiApi.ai_optimize, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AiApi.ai_optimize, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/ai/optimize'
 
@@ -110,6 +131,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

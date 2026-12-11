@@ -22,6 +22,7 @@ module LinkyHubApi
     # Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
     # @param import_apply_request [ImportApplyRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def import_apply(import_apply_request, opts = {})
       data, _status_code, _headers = import_apply_with_http_info(import_apply_request, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
     # @param import_apply_request [ImportApplyRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def import_apply_with_http_info(import_apply_request, opts = {})
       if @api_client.config.debugging
@@ -40,6 +42,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && import_apply_request.nil?
         fail ArgumentError, "Missing the required parameter 'import_apply_request' when calling ImportApi.import_apply"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ImportApi.import_apply, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ImportApi.import_apply, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/import'
 
@@ -55,6 +65,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -88,6 +99,7 @@ module LinkyHubApi
     # Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
     # @param import_preview_request [ImportPreviewRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def import_preview(import_preview_request, opts = {})
       data, _status_code, _headers = import_preview_with_http_info(import_preview_request, opts)
@@ -97,6 +109,7 @@ module LinkyHubApi
     # Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
     # @param import_preview_request [ImportPreviewRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def import_preview_with_http_info(import_preview_request, opts = {})
       if @api_client.config.debugging
@@ -106,6 +119,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && import_preview_request.nil?
         fail ArgumentError, "Missing the required parameter 'import_preview_request' when calling ImportApi.import_preview"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ImportApi.import_preview, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ImportApi.import_preview, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/import/preview'
 
@@ -121,6 +142,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## links_create
 
-> Object links_create(links_create_request)
+> Object links_create(links_create_request, opts)
 
 Create a short link to a public URL. The slug is generated unless given.
 
@@ -32,10 +32,13 @@ end
 
 api_instance = LinkyHubApi::LinksApi.new
 links_create_request = LinkyHubApi::LinksCreateRequest.new({destination: 'destination_example'}) # LinksCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Create a short link to a public URL. The slug is generated unless given.
-  result = api_instance.links_create(links_create_request)
+  result = api_instance.links_create(links_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling LinksApi->links_create: #{e}"
@@ -46,12 +49,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> links_create_with_http_info(links_create_request)
+> <Array(Object, Integer, Hash)> links_create_with_http_info(links_create_request, opts)
 
 ```ruby
 begin
   # Create a short link to a public URL. The slug is generated unless given.
-  data, status_code, headers = api_instance.links_create_with_http_info(links_create_request)
+  data, status_code, headers = api_instance.links_create_with_http_info(links_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -65,6 +68,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **links_create_request** | [**LinksCreateRequest**](LinksCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -82,7 +86,7 @@ end
 
 ## links_delete
 
-> Object links_delete(link_id)
+> Object links_delete(link_id, opts)
 
 Delete a short link. Anyone following it afterwards gets a 404.
 
@@ -102,10 +106,13 @@ end
 
 api_instance = LinkyHubApi::LinksApi.new
 link_id = 'link_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Delete a short link. Anyone following it afterwards gets a 404.
-  result = api_instance.links_delete(link_id)
+  result = api_instance.links_delete(link_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling LinksApi->links_delete: #{e}"
@@ -116,12 +123,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> links_delete_with_http_info(link_id)
+> <Array(Object, Integer, Hash)> links_delete_with_http_info(link_id, opts)
 
 ```ruby
 begin
   # Delete a short link. Anyone following it afterwards gets a 404.
-  data, status_code, headers = api_instance.links_delete_with_http_info(link_id)
+  data, status_code, headers = api_instance.links_delete_with_http_info(link_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -135,6 +142,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **link_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -219,7 +227,7 @@ This endpoint does not need any parameter.
 
 ## links_update
 
-> Object links_update(link_id, links_update_request)
+> Object links_update(link_id, links_update_request, opts)
 
 Change where a short link points, its title, or switch it off.
 
@@ -240,10 +248,13 @@ end
 api_instance = LinkyHubApi::LinksApi.new
 link_id = 'link_id_example' # String | 
 links_update_request = LinkyHubApi::LinksUpdateRequest.new # LinksUpdateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Change where a short link points, its title, or switch it off.
-  result = api_instance.links_update(link_id, links_update_request)
+  result = api_instance.links_update(link_id, links_update_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling LinksApi->links_update: #{e}"
@@ -254,12 +265,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> links_update_with_http_info(link_id, links_update_request)
+> <Array(Object, Integer, Hash)> links_update_with_http_info(link_id, links_update_request, opts)
 
 ```ruby
 begin
   # Change where a short link points, its title, or switch it off.
-  data, status_code, headers = api_instance.links_update_with_http_info(link_id, links_update_request)
+  data, status_code, headers = api_instance.links_update_with_http_info(link_id, links_update_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -274,6 +285,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **link_id** | **String** |  |  |
 | **links_update_request** | [**LinksUpdateRequest**](LinksUpdateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## experiments_create
 
-> Object experiments_create(experiments_create_request)
+> Object experiments_create(experiments_create_request, opts)
 
 Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
 
@@ -35,10 +35,13 @@ end
 
 api_instance = LinkyHubApi::ExperimentsApi.new
 experiments_create_request = LinkyHubApi::ExperimentsCreateRequest.new({block_id: 'block_id_example', name: 'name_example'}) # ExperimentsCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
-  result = api_instance.experiments_create(experiments_create_request)
+  result = api_instance.experiments_create(experiments_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ExperimentsApi->experiments_create: #{e}"
@@ -49,12 +52,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> experiments_create_with_http_info(experiments_create_request)
+> <Array(Object, Integer, Hash)> experiments_create_with_http_info(experiments_create_request, opts)
 
 ```ruby
 begin
   # Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
-  data, status_code, headers = api_instance.experiments_create_with_http_info(experiments_create_request)
+  data, status_code, headers = api_instance.experiments_create_with_http_info(experiments_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -68,6 +71,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **experiments_create_request** | [**ExperimentsCreateRequest**](ExperimentsCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -85,7 +89,7 @@ end
 
 ## experiments_delete
 
-> Object experiments_delete(experiment_id)
+> Object experiments_delete(experiment_id, opts)
 
 Delete a test and its numbers. The block keeps its current settings.
 
@@ -105,10 +109,13 @@ end
 
 api_instance = LinkyHubApi::ExperimentsApi.new
 experiment_id = 'experiment_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Delete a test and its numbers. The block keeps its current settings.
-  result = api_instance.experiments_delete(experiment_id)
+  result = api_instance.experiments_delete(experiment_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ExperimentsApi->experiments_delete: #{e}"
@@ -119,12 +126,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> experiments_delete_with_http_info(experiment_id)
+> <Array(Object, Integer, Hash)> experiments_delete_with_http_info(experiment_id, opts)
 
 ```ruby
 begin
   # Delete a test and its numbers. The block keeps its current settings.
-  data, status_code, headers = api_instance.experiments_delete_with_http_info(experiment_id)
+  data, status_code, headers = api_instance.experiments_delete_with_http_info(experiment_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -138,6 +145,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **experiment_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -222,7 +230,7 @@ This endpoint does not need any parameter.
 
 ## experiments_promote
 
-> Object experiments_promote(experiment_id, experiments_promote_request)
+> Object experiments_promote(experiment_id, experiments_promote_request, opts)
 
 Make a variant the block’s real settings and stop the test.
 
@@ -243,10 +251,13 @@ end
 api_instance = LinkyHubApi::ExperimentsApi.new
 experiment_id = 'experiment_id_example' # String | 
 experiments_promote_request = LinkyHubApi::ExperimentsPromoteRequest.new({variant_id: 'variant_id_example'}) # ExperimentsPromoteRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Make a variant the block’s real settings and stop the test.
-  result = api_instance.experiments_promote(experiment_id, experiments_promote_request)
+  result = api_instance.experiments_promote(experiment_id, experiments_promote_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ExperimentsApi->experiments_promote: #{e}"
@@ -257,12 +268,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> experiments_promote_with_http_info(experiment_id, experiments_promote_request)
+> <Array(Object, Integer, Hash)> experiments_promote_with_http_info(experiment_id, experiments_promote_request, opts)
 
 ```ruby
 begin
   # Make a variant the block’s real settings and stop the test.
-  data, status_code, headers = api_instance.experiments_promote_with_http_info(experiment_id, experiments_promote_request)
+  data, status_code, headers = api_instance.experiments_promote_with_http_info(experiment_id, experiments_promote_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -277,6 +288,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **experiment_id** | **String** |  |  |
 | **experiments_promote_request** | [**ExperimentsPromoteRequest**](ExperimentsPromoteRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -294,7 +306,7 @@ end
 
 ## experiments_start
 
-> Object experiments_start(experiment_id)
+> Object experiments_start(experiment_id, opts)
 
 Start (or resume) showing the variants to visitors.
 
@@ -314,10 +326,13 @@ end
 
 api_instance = LinkyHubApi::ExperimentsApi.new
 experiment_id = 'experiment_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Start (or resume) showing the variants to visitors.
-  result = api_instance.experiments_start(experiment_id)
+  result = api_instance.experiments_start(experiment_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ExperimentsApi->experiments_start: #{e}"
@@ -328,12 +343,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> experiments_start_with_http_info(experiment_id)
+> <Array(Object, Integer, Hash)> experiments_start_with_http_info(experiment_id, opts)
 
 ```ruby
 begin
   # Start (or resume) showing the variants to visitors.
-  data, status_code, headers = api_instance.experiments_start_with_http_info(experiment_id)
+  data, status_code, headers = api_instance.experiments_start_with_http_info(experiment_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -347,6 +362,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **experiment_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -364,7 +380,7 @@ end
 
 ## experiments_stop
 
-> Object experiments_stop(experiment_id)
+> Object experiments_stop(experiment_id, opts)
 
 Stop the test; every visitor sees the block as it is.
 
@@ -384,10 +400,13 @@ end
 
 api_instance = LinkyHubApi::ExperimentsApi.new
 experiment_id = 'experiment_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Stop the test; every visitor sees the block as it is.
-  result = api_instance.experiments_stop(experiment_id)
+  result = api_instance.experiments_stop(experiment_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ExperimentsApi->experiments_stop: #{e}"
@@ -398,12 +417,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> experiments_stop_with_http_info(experiment_id)
+> <Array(Object, Integer, Hash)> experiments_stop_with_http_info(experiment_id, opts)
 
 ```ruby
 begin
   # Stop the test; every visitor sees the block as it is.
-  data, status_code, headers = api_instance.experiments_stop_with_http_info(experiment_id)
+  data, status_code, headers = api_instance.experiments_stop_with_http_info(experiment_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -417,6 +436,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **experiment_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -434,7 +454,7 @@ end
 
 ## experiments_update_variant
 
-> Object experiments_update_variant(variant_id, experiments_update_variant_request)
+> Object experiments_update_variant(variant_id, experiments_update_variant_request, opts)
 
 Change a variant’s block settings and its share of traffic.
 
@@ -455,10 +475,13 @@ end
 api_instance = LinkyHubApi::ExperimentsApi.new
 variant_id = 'variant_id_example' # String | 
 experiments_update_variant_request = LinkyHubApi::ExperimentsUpdateVariantRequest.new({settings: 3.56, weight: 37}) # ExperimentsUpdateVariantRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Change a variant’s block settings and its share of traffic.
-  result = api_instance.experiments_update_variant(variant_id, experiments_update_variant_request)
+  result = api_instance.experiments_update_variant(variant_id, experiments_update_variant_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ExperimentsApi->experiments_update_variant: #{e}"
@@ -469,12 +492,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> experiments_update_variant_with_http_info(variant_id, experiments_update_variant_request)
+> <Array(Object, Integer, Hash)> experiments_update_variant_with_http_info(variant_id, experiments_update_variant_request, opts)
 
 ```ruby
 begin
   # Change a variant’s block settings and its share of traffic.
-  data, status_code, headers = api_instance.experiments_update_variant_with_http_info(variant_id, experiments_update_variant_request)
+  data, status_code, headers = api_instance.experiments_update_variant_with_http_info(variant_id, experiments_update_variant_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -489,6 +512,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **variant_id** | **String** |  |  |
 | **experiments_update_variant_request** | [**ExperimentsUpdateVariantRequest**](ExperimentsUpdateVariantRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

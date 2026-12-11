@@ -22,6 +22,7 @@ module LinkyHubApi
     # Remove a provider’s pixel from the page.
     # @param provider [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def pixels_delete(provider, opts = {})
       data, _status_code, _headers = pixels_delete_with_http_info(provider, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Remove a provider’s pixel from the page.
     # @param provider [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def pixels_delete_with_http_info(provider, opts = {})
       if @api_client.config.debugging
@@ -45,6 +47,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PixelsApi.pixels_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PixelsApi.pixels_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/pixels/{provider}'.sub('{' + 'provider' + '}', CGI.escape(provider.to_s))
 
@@ -55,6 +65,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -144,6 +155,7 @@ module LinkyHubApi
     # @param provider [String] 
     # @param pixels_set_request [PixelsSetRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def pixels_set(provider, pixels_set_request, opts = {})
       data, _status_code, _headers = pixels_set_with_http_info(provider, pixels_set_request, opts)
@@ -154,6 +166,7 @@ module LinkyHubApi
     # @param provider [String] 
     # @param pixels_set_request [PixelsSetRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def pixels_set_with_http_info(provider, pixels_set_request, opts = {})
       if @api_client.config.debugging
@@ -172,6 +185,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && pixels_set_request.nil?
         fail ArgumentError, "Missing the required parameter 'pixels_set_request' when calling PixelsApi.pixels_set"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PixelsApi.pixels_set, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PixelsApi.pixels_set, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/pixels/{provider}'.sub('{' + 'provider' + '}', CGI.escape(provider.to_s))
 
@@ -187,6 +208,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

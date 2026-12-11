@@ -11,7 +11,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## subscribers_delete
 
-> Object subscribers_delete(subscriber_id)
+> Object subscribers_delete(subscriber_id, opts)
 
 Remove someone from the email list.
 
@@ -31,10 +31,13 @@ end
 
 api_instance = LinkyHubApi::SubscribersApi.new
 subscriber_id = 'subscriber_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Remove someone from the email list.
-  result = api_instance.subscribers_delete(subscriber_id)
+  result = api_instance.subscribers_delete(subscriber_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling SubscribersApi->subscribers_delete: #{e}"
@@ -45,12 +48,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> subscribers_delete_with_http_info(subscriber_id)
+> <Array(Object, Integer, Hash)> subscribers_delete_with_http_info(subscriber_id, opts)
 
 ```ruby
 begin
   # Remove someone from the email list.
-  data, status_code, headers = api_instance.subscribers_delete_with_http_info(subscriber_id)
+  data, status_code, headers = api_instance.subscribers_delete_with_http_info(subscriber_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -64,6 +67,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **subscriber_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

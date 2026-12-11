@@ -17,10 +17,14 @@ module LinkyHubApi
   class PagesThemeRequest < ApiModelBase
     attr_accessor :theme
 
+    # Write the theme into the page’s draft instead of the live page; see drafts.publish.
+    attr_accessor :draft
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'theme' => :'theme'
+        :'theme' => :'theme',
+        :'draft' => :'draft'
       }
     end
 
@@ -37,7 +41,8 @@ module LinkyHubApi
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'theme' => :'PagesThemeRequestTheme'
+        :'theme' => :'PagesThemeRequestTheme',
+        :'draft' => :'Boolean'
       }
     end
 
@@ -67,6 +72,10 @@ module LinkyHubApi
         self.theme = attributes[:'theme']
       else
         self.theme = nil
+      end
+
+      if attributes.key?(:'draft')
+        self.draft = attributes[:'draft']
       end
     end
 
@@ -105,7 +114,8 @@ module LinkyHubApi
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          theme == o.theme
+          theme == o.theme &&
+          draft == o.draft
     end
 
     # @see the `==` method
@@ -117,7 +127,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [theme].hash
+      [theme, draft].hash
     end
 
     # Builds the object from hash

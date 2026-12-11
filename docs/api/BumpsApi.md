@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## bumps_create
 
-> Object bumps_create(bumps_create_request)
+> Object bumps_create(bumps_create_request, opts)
 
 Offer one of the creator’s products as a checkout add-on.
 
@@ -32,10 +32,13 @@ end
 
 api_instance = LinkyHubApi::BumpsApi.new
 bumps_create_request = LinkyHubApi::BumpsCreateRequest.new({product_id: 'product_id_example', headline: 'headline_example', discount_percent: 37}) # BumpsCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Offer one of the creator’s products as a checkout add-on.
-  result = api_instance.bumps_create(bumps_create_request)
+  result = api_instance.bumps_create(bumps_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling BumpsApi->bumps_create: #{e}"
@@ -46,12 +49,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> bumps_create_with_http_info(bumps_create_request)
+> <Array(Object, Integer, Hash)> bumps_create_with_http_info(bumps_create_request, opts)
 
 ```ruby
 begin
   # Offer one of the creator’s products as a checkout add-on.
-  data, status_code, headers = api_instance.bumps_create_with_http_info(bumps_create_request)
+  data, status_code, headers = api_instance.bumps_create_with_http_info(bumps_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -65,6 +68,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **bumps_create_request** | [**BumpsCreateRequest**](BumpsCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -82,7 +86,7 @@ end
 
 ## bumps_delete
 
-> Object bumps_delete(bump_id)
+> Object bumps_delete(bump_id, opts)
 
 Delete an order bump.
 
@@ -102,10 +106,13 @@ end
 
 api_instance = LinkyHubApi::BumpsApi.new
 bump_id = 'bump_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Delete an order bump.
-  result = api_instance.bumps_delete(bump_id)
+  result = api_instance.bumps_delete(bump_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling BumpsApi->bumps_delete: #{e}"
@@ -116,12 +123,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> bumps_delete_with_http_info(bump_id)
+> <Array(Object, Integer, Hash)> bumps_delete_with_http_info(bump_id, opts)
 
 ```ruby
 begin
   # Delete an order bump.
-  data, status_code, headers = api_instance.bumps_delete_with_http_info(bump_id)
+  data, status_code, headers = api_instance.bumps_delete_with_http_info(bump_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -135,6 +142,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **bump_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -219,7 +227,7 @@ This endpoint does not need any parameter.
 
 ## bumps_update
 
-> Object bumps_update(bump_id, discounts_update_request)
+> Object bumps_update(bump_id, discounts_update_request, opts)
 
 Switch an order bump on or off.
 
@@ -240,10 +248,13 @@ end
 api_instance = LinkyHubApi::BumpsApi.new
 bump_id = 'bump_id_example' # String | 
 discounts_update_request = LinkyHubApi::DiscountsUpdateRequest.new({is_active: false}) # DiscountsUpdateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Switch an order bump on or off.
-  result = api_instance.bumps_update(bump_id, discounts_update_request)
+  result = api_instance.bumps_update(bump_id, discounts_update_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling BumpsApi->bumps_update: #{e}"
@@ -254,12 +265,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> bumps_update_with_http_info(bump_id, discounts_update_request)
+> <Array(Object, Integer, Hash)> bumps_update_with_http_info(bump_id, discounts_update_request, opts)
 
 ```ruby
 begin
   # Switch an order bump on or off.
-  data, status_code, headers = api_instance.bumps_update_with_http_info(bump_id, discounts_update_request)
+  data, status_code, headers = api_instance.bumps_update_with_http_info(bump_id, discounts_update_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -274,6 +285,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **bump_id** | **String** |  |  |
 | **discounts_update_request** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

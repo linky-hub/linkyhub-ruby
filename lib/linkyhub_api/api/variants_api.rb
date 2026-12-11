@@ -23,6 +23,7 @@ module LinkyHubApi
     # @param product_id [String] 
     # @param products_create_request_variants_inner [ProductsCreateRequestVariantsInner] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def variants_create(product_id, products_create_request_variants_inner, opts = {})
       data, _status_code, _headers = variants_create_with_http_info(product_id, products_create_request_variants_inner, opts)
@@ -33,6 +34,7 @@ module LinkyHubApi
     # @param product_id [String] 
     # @param products_create_request_variants_inner [ProductsCreateRequestVariantsInner] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def variants_create_with_http_info(product_id, products_create_request_variants_inner, opts = {})
       if @api_client.config.debugging
@@ -54,6 +56,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && products_create_request_variants_inner.nil?
         fail ArgumentError, "Missing the required parameter 'products_create_request_variants_inner' when calling VariantsApi.variants_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling VariantsApi.variants_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling VariantsApi.variants_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/products/{productId}/variants'.sub('{' + 'productId' + '}', CGI.escape(product_id.to_s))
 
@@ -69,6 +79,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -102,6 +113,7 @@ module LinkyHubApi
     # Delete a variant. Past orders keep their amounts.
     # @param variant_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def variants_delete(variant_id, opts = {})
       data, _status_code, _headers = variants_delete_with_http_info(variant_id, opts)
@@ -111,6 +123,7 @@ module LinkyHubApi
     # Delete a variant. Past orders keep their amounts.
     # @param variant_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def variants_delete_with_http_info(variant_id, opts = {})
       if @api_client.config.debugging
@@ -128,6 +141,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "variant_id" when calling VariantsApi.variants_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling VariantsApi.variants_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling VariantsApi.variants_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/variants/{variantId}'.sub('{' + 'variantId' + '}', CGI.escape(variant_id.to_s))
 
@@ -138,6 +159,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -172,6 +194,7 @@ module LinkyHubApi
     # @param variant_id [String] 
     # @param inventory_set_request [InventorySetRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def variants_inventory(variant_id, inventory_set_request, opts = {})
       data, _status_code, _headers = variants_inventory_with_http_info(variant_id, inventory_set_request, opts)
@@ -182,6 +205,7 @@ module LinkyHubApi
     # @param variant_id [String] 
     # @param inventory_set_request [InventorySetRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def variants_inventory_with_http_info(variant_id, inventory_set_request, opts = {})
       if @api_client.config.debugging
@@ -203,6 +227,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && inventory_set_request.nil?
         fail ArgumentError, "Missing the required parameter 'inventory_set_request' when calling VariantsApi.variants_inventory"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling VariantsApi.variants_inventory, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling VariantsApi.variants_inventory, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/variants/{variantId}/inventory'.sub('{' + 'variantId' + '}', CGI.escape(variant_id.to_s))
 
@@ -218,6 +250,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -252,6 +285,7 @@ module LinkyHubApi
     # @param variant_id [String] 
     # @param variants_update_request [VariantsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def variants_update(variant_id, variants_update_request, opts = {})
       data, _status_code, _headers = variants_update_with_http_info(variant_id, variants_update_request, opts)
@@ -262,6 +296,7 @@ module LinkyHubApi
     # @param variant_id [String] 
     # @param variants_update_request [VariantsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def variants_update_with_http_info(variant_id, variants_update_request, opts = {})
       if @api_client.config.debugging
@@ -283,6 +318,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && variants_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'variants_update_request' when calling VariantsApi.variants_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling VariantsApi.variants_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling VariantsApi.variants_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/variants/{variantId}'.sub('{' + 'variantId' + '}', CGI.escape(variant_id.to_s))
 
@@ -298,6 +341,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

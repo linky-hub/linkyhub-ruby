@@ -20,17 +20,28 @@ module LinkyHubApi
 
     attr_accessor :hidden
 
+    attr_accessor :style
+
     attr_accessor :visible_from
 
     attr_accessor :visible_until
+
+    # Validate the settings only; changes nothing.
+    attr_accessor :dry_run
+
+    # Allow emptying the type’s required content (see blocks.create).
+    attr_accessor :allow_empty
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'settings' => :'settings',
         :'hidden' => :'hidden',
+        :'style' => :'style',
         :'visible_from' => :'visibleFrom',
-        :'visible_until' => :'visibleUntil'
+        :'visible_until' => :'visibleUntil',
+        :'dry_run' => :'dryRun',
+        :'allow_empty' => :'allowEmpty'
       }
     end
 
@@ -49,8 +60,11 @@ module LinkyHubApi
       {
         :'settings' => :'Object',
         :'hidden' => :'Boolean',
+        :'style' => :'BlocksUpdateRequestStyle',
         :'visible_from' => :'Time',
-        :'visible_until' => :'Time'
+        :'visible_until' => :'Time',
+        :'dry_run' => :'Boolean',
+        :'allow_empty' => :'Boolean'
       }
     end
 
@@ -58,7 +72,7 @@ module LinkyHubApi
     def self.openapi_nullable
       Set.new([
         :'visible_from',
-        :'visible_until'
+        :'visible_until',
       ])
     end
 
@@ -86,12 +100,24 @@ module LinkyHubApi
         self.hidden = attributes[:'hidden']
       end
 
+      if attributes.key?(:'style')
+        self.style = attributes[:'style']
+      end
+
       if attributes.key?(:'visible_from')
         self.visible_from = attributes[:'visible_from']
       end
 
       if attributes.key?(:'visible_until')
         self.visible_until = attributes[:'visible_until']
+      end
+
+      if attributes.key?(:'dry_run')
+        self.dry_run = attributes[:'dry_run']
+      end
+
+      if attributes.key?(:'allow_empty')
+        self.allow_empty = attributes[:'allow_empty']
       end
     end
 
@@ -117,8 +143,11 @@ module LinkyHubApi
       self.class == o.class &&
           settings == o.settings &&
           hidden == o.hidden &&
+          style == o.style &&
           visible_from == o.visible_from &&
-          visible_until == o.visible_until
+          visible_until == o.visible_until &&
+          dry_run == o.dry_run &&
+          allow_empty == o.allow_empty
     end
 
     # @see the `==` method
@@ -130,7 +159,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [settings, hidden, visible_from, visible_until].hash
+      [settings, hidden, style, visible_from, visible_until, dry_run, allow_empty].hash
     end
 
     # Builds the object from hash

@@ -22,6 +22,7 @@ module LinkyHubApi
     # Create a short link to a public URL. The slug is generated unless given.
     # @param links_create_request [LinksCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def links_create(links_create_request, opts = {})
       data, _status_code, _headers = links_create_with_http_info(links_create_request, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Create a short link to a public URL. The slug is generated unless given.
     # @param links_create_request [LinksCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def links_create_with_http_info(links_create_request, opts = {})
       if @api_client.config.debugging
@@ -40,6 +42,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && links_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'links_create_request' when calling LinksApi.links_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LinksApi.links_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LinksApi.links_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/links'
 
@@ -55,6 +65,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -88,6 +99,7 @@ module LinkyHubApi
     # Delete a short link. Anyone following it afterwards gets a 404.
     # @param link_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def links_delete(link_id, opts = {})
       data, _status_code, _headers = links_delete_with_http_info(link_id, opts)
@@ -97,6 +109,7 @@ module LinkyHubApi
     # Delete a short link. Anyone following it afterwards gets a 404.
     # @param link_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def links_delete_with_http_info(link_id, opts = {})
       if @api_client.config.debugging
@@ -114,6 +127,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "link_id" when calling LinksApi.links_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LinksApi.links_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LinksApi.links_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/links/{linkId}'.sub('{' + 'linkId' + '}', CGI.escape(link_id.to_s))
 
@@ -124,6 +145,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -213,6 +235,7 @@ module LinkyHubApi
     # @param link_id [String] 
     # @param links_update_request [LinksUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def links_update(link_id, links_update_request, opts = {})
       data, _status_code, _headers = links_update_with_http_info(link_id, links_update_request, opts)
@@ -223,6 +246,7 @@ module LinkyHubApi
     # @param link_id [String] 
     # @param links_update_request [LinksUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def links_update_with_http_info(link_id, links_update_request, opts = {})
       if @api_client.config.debugging
@@ -244,6 +268,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && links_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'links_update_request' when calling LinksApi.links_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LinksApi.links_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LinksApi.links_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/links/{linkId}'.sub('{' + 'linkId' + '}', CGI.escape(link_id.to_s))
 
@@ -259,6 +291,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

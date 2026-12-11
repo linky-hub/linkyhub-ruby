@@ -23,12 +23,23 @@ module LinkyHubApi
     # Checked against the block type’s schema.
     attr_accessor :settings
 
+    attr_accessor :style
+
+    # Validate only: returns the settings as they would be saved, and creates nothing.
+    attr_accessor :dry_run
+
+    # Allow a block whose required content (e.g. SOCIAL items, GALLERY images) is empty. Off by default: such blocks render nothing.
+    attr_accessor :allow_empty
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'type' => :'type',
         :'after_block_id' => :'afterBlockId',
-        :'settings' => :'settings'
+        :'settings' => :'settings',
+        :'style' => :'style',
+        :'dry_run' => :'dryRun',
+        :'allow_empty' => :'allowEmpty'
       }
     end
 
@@ -47,7 +58,10 @@ module LinkyHubApi
       {
         :'type' => :'String',
         :'after_block_id' => :'String',
-        :'settings' => :'Object'
+        :'settings' => :'Object',
+        :'style' => :'BlocksCreateRequestStyle',
+        :'dry_run' => :'Boolean',
+        :'allow_empty' => :'Boolean'
       }
     end
 
@@ -85,6 +99,18 @@ module LinkyHubApi
 
       if attributes.key?(:'settings')
         self.settings = attributes[:'settings']
+      end
+
+      if attributes.key?(:'style')
+        self.style = attributes[:'style']
+      end
+
+      if attributes.key?(:'dry_run')
+        self.dry_run = attributes[:'dry_run']
+      end
+
+      if attributes.key?(:'allow_empty')
+        self.allow_empty = attributes[:'allow_empty']
       end
     end
 
@@ -162,7 +188,10 @@ module LinkyHubApi
       self.class == o.class &&
           type == o.type &&
           after_block_id == o.after_block_id &&
-          settings == o.settings
+          settings == o.settings &&
+          style == o.style &&
+          dry_run == o.dry_run &&
+          allow_empty == o.allow_empty
     end
 
     # @see the `==` method
@@ -174,7 +203,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [type, after_block_id, settings].hash
+      [type, after_block_id, settings, style, dry_run, allow_empty].hash
     end
 
     # Builds the object from hash

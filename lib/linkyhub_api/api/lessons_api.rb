@@ -23,6 +23,7 @@ module LinkyHubApi
     # @param product_id [String] 
     # @param lessons_create_request [LessonsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def lessons_create(product_id, lessons_create_request, opts = {})
       data, _status_code, _headers = lessons_create_with_http_info(product_id, lessons_create_request, opts)
@@ -33,6 +34,7 @@ module LinkyHubApi
     # @param product_id [String] 
     # @param lessons_create_request [LessonsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def lessons_create_with_http_info(product_id, lessons_create_request, opts = {})
       if @api_client.config.debugging
@@ -54,6 +56,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && lessons_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'lessons_create_request' when calling LessonsApi.lessons_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LessonsApi.lessons_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LessonsApi.lessons_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/products/{productId}/lessons'.sub('{' + 'productId' + '}', CGI.escape(product_id.to_s))
 
@@ -69,6 +79,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -102,6 +113,7 @@ module LinkyHubApi
     # Delete a lesson.
     # @param lesson_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def lessons_delete(lesson_id, opts = {})
       data, _status_code, _headers = lessons_delete_with_http_info(lesson_id, opts)
@@ -111,6 +123,7 @@ module LinkyHubApi
     # Delete a lesson.
     # @param lesson_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def lessons_delete_with_http_info(lesson_id, opts = {})
       if @api_client.config.debugging
@@ -128,6 +141,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "lesson_id" when calling LessonsApi.lessons_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LessonsApi.lessons_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LessonsApi.lessons_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/lessons/{lessonId}'.sub('{' + 'lessonId' + '}', CGI.escape(lesson_id.to_s))
 
@@ -138,6 +159,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -241,6 +263,7 @@ module LinkyHubApi
     # @param lesson_id [String] 
     # @param lessons_move_request [LessonsMoveRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def lessons_move(lesson_id, lessons_move_request, opts = {})
       data, _status_code, _headers = lessons_move_with_http_info(lesson_id, lessons_move_request, opts)
@@ -251,6 +274,7 @@ module LinkyHubApi
     # @param lesson_id [String] 
     # @param lessons_move_request [LessonsMoveRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def lessons_move_with_http_info(lesson_id, lessons_move_request, opts = {})
       if @api_client.config.debugging
@@ -272,6 +296,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && lessons_move_request.nil?
         fail ArgumentError, "Missing the required parameter 'lessons_move_request' when calling LessonsApi.lessons_move"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LessonsApi.lessons_move, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LessonsApi.lessons_move, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/lessons/{lessonId}/move'.sub('{' + 'lessonId' + '}', CGI.escape(lesson_id.to_s))
 
@@ -287,6 +319,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -321,6 +354,7 @@ module LinkyHubApi
     # @param lesson_id [String] 
     # @param lessons_update_request [LessonsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def lessons_update(lesson_id, lessons_update_request, opts = {})
       data, _status_code, _headers = lessons_update_with_http_info(lesson_id, lessons_update_request, opts)
@@ -331,6 +365,7 @@ module LinkyHubApi
     # @param lesson_id [String] 
     # @param lessons_update_request [LessonsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def lessons_update_with_http_info(lesson_id, lessons_update_request, opts = {})
       if @api_client.config.debugging
@@ -352,6 +387,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && lessons_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'lessons_update_request' when calling LessonsApi.lessons_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LessonsApi.lessons_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LessonsApi.lessons_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/lessons/{lessonId}'.sub('{' + 'lessonId' + '}', CGI.escape(lesson_id.to_s))
 
@@ -367,6 +410,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

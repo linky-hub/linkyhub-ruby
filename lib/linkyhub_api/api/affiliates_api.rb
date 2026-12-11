@@ -77,6 +77,7 @@ module LinkyHubApi
     # Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
     # @param affiliate_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def affiliates_mark_paid(affiliate_id, opts = {})
       data, _status_code, _headers = affiliates_mark_paid_with_http_info(affiliate_id, opts)
@@ -86,6 +87,7 @@ module LinkyHubApi
     # Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
     # @param affiliate_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def affiliates_mark_paid_with_http_info(affiliate_id, opts = {})
       if @api_client.config.debugging
@@ -103,6 +105,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "affiliate_id" when calling AffiliatesApi.affiliates_mark_paid, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AffiliatesApi.affiliates_mark_paid, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AffiliatesApi.affiliates_mark_paid, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/affiliates/{affiliateId}/mark-paid'.sub('{' + 'affiliateId' + '}', CGI.escape(affiliate_id.to_s))
 
@@ -113,6 +123,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -201,6 +212,7 @@ module LinkyHubApi
     # Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
     # @param affiliates_program_set_request [AffiliatesProgramSetRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def affiliates_program_set(affiliates_program_set_request, opts = {})
       data, _status_code, _headers = affiliates_program_set_with_http_info(affiliates_program_set_request, opts)
@@ -210,6 +222,7 @@ module LinkyHubApi
     # Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
     # @param affiliates_program_set_request [AffiliatesProgramSetRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def affiliates_program_set_with_http_info(affiliates_program_set_request, opts = {})
       if @api_client.config.debugging
@@ -219,6 +232,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && affiliates_program_set_request.nil?
         fail ArgumentError, "Missing the required parameter 'affiliates_program_set_request' when calling AffiliatesApi.affiliates_program_set"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AffiliatesApi.affiliates_program_set, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AffiliatesApi.affiliates_program_set, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/affiliates/program'
 
@@ -234,6 +255,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -268,6 +290,7 @@ module LinkyHubApi
     # @param affiliate_id [String] 
     # @param affiliates_update_request [AffiliatesUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def affiliates_update(affiliate_id, affiliates_update_request, opts = {})
       data, _status_code, _headers = affiliates_update_with_http_info(affiliate_id, affiliates_update_request, opts)
@@ -278,6 +301,7 @@ module LinkyHubApi
     # @param affiliate_id [String] 
     # @param affiliates_update_request [AffiliatesUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def affiliates_update_with_http_info(affiliate_id, affiliates_update_request, opts = {})
       if @api_client.config.debugging
@@ -299,6 +323,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && affiliates_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'affiliates_update_request' when calling AffiliatesApi.affiliates_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AffiliatesApi.affiliates_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AffiliatesApi.affiliates_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/affiliates/{affiliateId}'.sub('{' + 'affiliateId' + '}', CGI.escape(affiliate_id.to_s))
 
@@ -314,6 +346,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

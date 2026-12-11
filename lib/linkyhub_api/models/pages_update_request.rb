@@ -19,17 +19,24 @@ module LinkyHubApi
 
     attr_accessor :seo_description
 
+    # Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card.
+    attr_accessor :og_image_url
+
     attr_accessor :custom_css
 
     attr_accessor :hide_branding
+
+    attr_accessor :link_settings
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'seo_title' => :'seoTitle',
         :'seo_description' => :'seoDescription',
+        :'og_image_url' => :'ogImageUrl',
         :'custom_css' => :'customCss',
-        :'hide_branding' => :'hideBranding'
+        :'hide_branding' => :'hideBranding',
+        :'link_settings' => :'linkSettings'
       }
     end
 
@@ -48,8 +55,10 @@ module LinkyHubApi
       {
         :'seo_title' => :'String',
         :'seo_description' => :'String',
+        :'og_image_url' => :'String',
         :'custom_css' => :'String',
-        :'hide_branding' => :'Boolean'
+        :'hide_branding' => :'Boolean',
+        :'link_settings' => :'PagesUpdateRequestLinkSettings'
       }
     end
 
@@ -58,6 +67,7 @@ module LinkyHubApi
       Set.new([
         :'seo_title',
         :'seo_description',
+        :'og_image_url',
         :'custom_css',
       ])
     end
@@ -86,12 +96,20 @@ module LinkyHubApi
         self.seo_description = attributes[:'seo_description']
       end
 
+      if attributes.key?(:'og_image_url')
+        self.og_image_url = attributes[:'og_image_url']
+      end
+
       if attributes.key?(:'custom_css')
         self.custom_css = attributes[:'custom_css']
       end
 
       if attributes.key?(:'hide_branding')
         self.hide_branding = attributes[:'hide_branding']
+      end
+
+      if attributes.key?(:'link_settings')
+        self.link_settings = attributes[:'link_settings']
       end
     end
 
@@ -108,6 +126,10 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "seo_description", the character length must be smaller than or equal to 300.')
       end
 
+      if !@og_image_url.nil? && @og_image_url.to_s.length > 2048
+        invalid_properties.push('invalid value for "og_image_url", the character length must be smaller than or equal to 2048.')
+      end
+
       if !@custom_css.nil? && @custom_css.to_s.length > 20000
         invalid_properties.push('invalid value for "custom_css", the character length must be smaller than or equal to 20000.')
       end
@@ -121,6 +143,7 @@ module LinkyHubApi
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if !@seo_title.nil? && @seo_title.to_s.length > 120
       return false if !@seo_description.nil? && @seo_description.to_s.length > 300
+      return false if !@og_image_url.nil? && @og_image_url.to_s.length > 2048
       return false if !@custom_css.nil? && @custom_css.to_s.length > 20000
       true
     end
@@ -146,6 +169,16 @@ module LinkyHubApi
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] og_image_url Value to be assigned
+    def og_image_url=(og_image_url)
+      if !og_image_url.nil? && og_image_url.to_s.length > 2048
+        fail ArgumentError, 'invalid value for "og_image_url", the character length must be smaller than or equal to 2048.'
+      end
+
+      @og_image_url = og_image_url
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] custom_css Value to be assigned
     def custom_css=(custom_css)
       if !custom_css.nil? && custom_css.to_s.length > 20000
@@ -162,8 +195,10 @@ module LinkyHubApi
       self.class == o.class &&
           seo_title == o.seo_title &&
           seo_description == o.seo_description &&
+          og_image_url == o.og_image_url &&
           custom_css == o.custom_css &&
-          hide_branding == o.hide_branding
+          hide_branding == o.hide_branding &&
+          link_settings == o.link_settings
     end
 
     # @see the `==` method
@@ -175,7 +210,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [seo_title, seo_description, custom_css, hide_branding].hash
+      [seo_title, seo_description, og_image_url, custom_css, hide_branding, link_settings].hash
     end
 
     # Builds the object from hash

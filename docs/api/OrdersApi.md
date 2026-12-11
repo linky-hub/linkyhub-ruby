@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## orders_fulfil
 
-> Object orders_fulfil(order_id, orders_fulfil_request)
+> Object orders_fulfil(order_id, orders_fulfil_request, opts)
 
 Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
 
@@ -36,10 +36,13 @@ end
 api_instance = LinkyHubApi::OrdersApi.new
 order_id = 'order_id_example' # String | 
 orders_fulfil_request = LinkyHubApi::OrdersFulfilRequest.new # OrdersFulfilRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
-  result = api_instance.orders_fulfil(order_id, orders_fulfil_request)
+  result = api_instance.orders_fulfil(order_id, orders_fulfil_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling OrdersApi->orders_fulfil: #{e}"
@@ -50,12 +53,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> orders_fulfil_with_http_info(order_id, orders_fulfil_request)
+> <Array(Object, Integer, Hash)> orders_fulfil_with_http_info(order_id, orders_fulfil_request, opts)
 
 ```ruby
 begin
   # Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
-  data, status_code, headers = api_instance.orders_fulfil_with_http_info(order_id, orders_fulfil_request)
+  data, status_code, headers = api_instance.orders_fulfil_with_http_info(order_id, orders_fulfil_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -70,6 +73,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **order_id** | **String** |  |  |
 | **orders_fulfil_request** | [**OrdersFulfilRequest**](OrdersFulfilRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -157,7 +161,7 @@ end
 
 ## orders_grant_downloads
 
-> Object orders_grant_downloads(order_id, orders_grant_downloads_request)
+> Object orders_grant_downloads(order_id, orders_grant_downloads_request, opts)
 
 Give a buyer more downloads and a fresh 30-day window.
 
@@ -178,10 +182,13 @@ end
 api_instance = LinkyHubApi::OrdersApi.new
 order_id = 'order_id_example' # String | 
 orders_grant_downloads_request = LinkyHubApi::OrdersGrantDownloadsRequest.new # OrdersGrantDownloadsRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Give a buyer more downloads and a fresh 30-day window.
-  result = api_instance.orders_grant_downloads(order_id, orders_grant_downloads_request)
+  result = api_instance.orders_grant_downloads(order_id, orders_grant_downloads_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling OrdersApi->orders_grant_downloads: #{e}"
@@ -192,12 +199,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> orders_grant_downloads_with_http_info(order_id, orders_grant_downloads_request)
+> <Array(Object, Integer, Hash)> orders_grant_downloads_with_http_info(order_id, orders_grant_downloads_request, opts)
 
 ```ruby
 begin
   # Give a buyer more downloads and a fresh 30-day window.
-  data, status_code, headers = api_instance.orders_grant_downloads_with_http_info(order_id, orders_grant_downloads_request)
+  data, status_code, headers = api_instance.orders_grant_downloads_with_http_info(order_id, orders_grant_downloads_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -212,6 +219,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **order_id** | **String** |  |  |
 | **orders_grant_downloads_request** | [**OrdersGrantDownloadsRequest**](OrdersGrantDownloadsRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -455,7 +463,7 @@ end
 
 ## orders_resend_receipt
 
-> Object orders_resend_receipt(order_id)
+> Object orders_resend_receipt(order_id, opts)
 
 Email the buyer their receipt again.
 
@@ -475,10 +483,13 @@ end
 
 api_instance = LinkyHubApi::OrdersApi.new
 order_id = 'order_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Email the buyer their receipt again.
-  result = api_instance.orders_resend_receipt(order_id)
+  result = api_instance.orders_resend_receipt(order_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling OrdersApi->orders_resend_receipt: #{e}"
@@ -489,12 +500,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> orders_resend_receipt_with_http_info(order_id)
+> <Array(Object, Integer, Hash)> orders_resend_receipt_with_http_info(order_id, opts)
 
 ```ruby
 begin
   # Email the buyer their receipt again.
-  data, status_code, headers = api_instance.orders_resend_receipt_with_http_info(order_id)
+  data, status_code, headers = api_instance.orders_resend_receipt_with_http_info(order_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -508,6 +519,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **order_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

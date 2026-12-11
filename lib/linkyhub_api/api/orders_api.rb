@@ -23,6 +23,7 @@ module LinkyHubApi
     # @param order_id [String] 
     # @param orders_fulfil_request [OrdersFulfilRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def orders_fulfil(order_id, orders_fulfil_request, opts = {})
       data, _status_code, _headers = orders_fulfil_with_http_info(order_id, orders_fulfil_request, opts)
@@ -33,6 +34,7 @@ module LinkyHubApi
     # @param order_id [String] 
     # @param orders_fulfil_request [OrdersFulfilRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def orders_fulfil_with_http_info(order_id, orders_fulfil_request, opts = {})
       if @api_client.config.debugging
@@ -54,6 +56,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && orders_fulfil_request.nil?
         fail ArgumentError, "Missing the required parameter 'orders_fulfil_request' when calling OrdersApi.orders_fulfil"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling OrdersApi.orders_fulfil, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling OrdersApi.orders_fulfil, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/orders/{orderId}/fulfil'.sub('{' + 'orderId' + '}', CGI.escape(order_id.to_s))
 
@@ -69,6 +79,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -172,6 +183,7 @@ module LinkyHubApi
     # @param order_id [String] 
     # @param orders_grant_downloads_request [OrdersGrantDownloadsRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def orders_grant_downloads(order_id, orders_grant_downloads_request, opts = {})
       data, _status_code, _headers = orders_grant_downloads_with_http_info(order_id, orders_grant_downloads_request, opts)
@@ -182,6 +194,7 @@ module LinkyHubApi
     # @param order_id [String] 
     # @param orders_grant_downloads_request [OrdersGrantDownloadsRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def orders_grant_downloads_with_http_info(order_id, orders_grant_downloads_request, opts = {})
       if @api_client.config.debugging
@@ -203,6 +216,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && orders_grant_downloads_request.nil?
         fail ArgumentError, "Missing the required parameter 'orders_grant_downloads_request' when calling OrdersApi.orders_grant_downloads"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling OrdersApi.orders_grant_downloads, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling OrdersApi.orders_grant_downloads, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/orders/{orderId}/grant-downloads'.sub('{' + 'orderId' + '}', CGI.escape(order_id.to_s))
 
@@ -218,6 +239,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -504,6 +526,7 @@ module LinkyHubApi
     # Email the buyer their receipt again.
     # @param order_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def orders_resend_receipt(order_id, opts = {})
       data, _status_code, _headers = orders_resend_receipt_with_http_info(order_id, opts)
@@ -513,6 +536,7 @@ module LinkyHubApi
     # Email the buyer their receipt again.
     # @param order_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def orders_resend_receipt_with_http_info(order_id, opts = {})
       if @api_client.config.debugging
@@ -530,6 +554,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "order_id" when calling OrdersApi.orders_resend_receipt, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling OrdersApi.orders_resend_receipt, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling OrdersApi.orders_resend_receipt, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/orders/{orderId}/resend-receipt'.sub('{' + 'orderId' + '}', CGI.escape(order_id.to_s))
 
@@ -540,6 +572,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## invoices_create
 
-> Object invoices_create(invoices_create_request)
+> Object invoices_create(invoices_create_request, opts)
 
 Create a one-line draft invoice.
 
@@ -35,10 +35,13 @@ end
 
 api_instance = LinkyHubApi::InvoicesApi.new
 invoices_create_request = LinkyHubApi::InvoicesCreateRequest.new({client_name: 'client_name_example', client_email: 'client_email_example', description: 'description_example', amount_cents: 37}) # InvoicesCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Create a one-line draft invoice.
-  result = api_instance.invoices_create(invoices_create_request)
+  result = api_instance.invoices_create(invoices_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling InvoicesApi->invoices_create: #{e}"
@@ -49,12 +52,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> invoices_create_with_http_info(invoices_create_request)
+> <Array(Object, Integer, Hash)> invoices_create_with_http_info(invoices_create_request, opts)
 
 ```ruby
 begin
   # Create a one-line draft invoice.
-  data, status_code, headers = api_instance.invoices_create_with_http_info(invoices_create_request)
+  data, status_code, headers = api_instance.invoices_create_with_http_info(invoices_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -68,6 +71,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **invoices_create_request** | [**InvoicesCreateRequest**](InvoicesCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -85,7 +89,7 @@ end
 
 ## invoices_delete
 
-> Object invoices_delete(invoice_id)
+> Object invoices_delete(invoice_id, opts)
 
 Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
 
@@ -105,10 +109,13 @@ end
 
 api_instance = LinkyHubApi::InvoicesApi.new
 invoice_id = 'invoice_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
-  result = api_instance.invoices_delete(invoice_id)
+  result = api_instance.invoices_delete(invoice_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling InvoicesApi->invoices_delete: #{e}"
@@ -119,12 +126,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> invoices_delete_with_http_info(invoice_id)
+> <Array(Object, Integer, Hash)> invoices_delete_with_http_info(invoice_id, opts)
 
 ```ruby
 begin
   # Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
-  data, status_code, headers = api_instance.invoices_delete_with_http_info(invoice_id)
+  data, status_code, headers = api_instance.invoices_delete_with_http_info(invoice_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -138,6 +145,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **invoice_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -292,7 +300,7 @@ This endpoint does not need any parameter.
 
 ## invoices_replace
 
-> Object invoices_replace(invoice_id, invoices_replace_request)
+> Object invoices_replace(invoice_id, invoices_replace_request, opts)
 
 Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
 
@@ -313,10 +321,13 @@ end
 api_instance = LinkyHubApi::InvoicesApi.new
 invoice_id = 'invoice_id_example' # String | 
 invoices_replace_request = LinkyHubApi::InvoicesReplaceRequest.new({client_name: 'client_name_example', client_email: 'client_email_example', line_items: [LinkyHubApi::InvoicesReplaceRequestLineItemsInner.new({description: 'description_example', quantity: 3.56, unit_price_cents: 37})]}) # InvoicesReplaceRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
-  result = api_instance.invoices_replace(invoice_id, invoices_replace_request)
+  result = api_instance.invoices_replace(invoice_id, invoices_replace_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling InvoicesApi->invoices_replace: #{e}"
@@ -327,12 +338,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> invoices_replace_with_http_info(invoice_id, invoices_replace_request)
+> <Array(Object, Integer, Hash)> invoices_replace_with_http_info(invoice_id, invoices_replace_request, opts)
 
 ```ruby
 begin
   # Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
-  data, status_code, headers = api_instance.invoices_replace_with_http_info(invoice_id, invoices_replace_request)
+  data, status_code, headers = api_instance.invoices_replace_with_http_info(invoice_id, invoices_replace_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -347,6 +358,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **invoice_id** | **String** |  |  |
 | **invoices_replace_request** | [**InvoicesReplaceRequest**](InvoicesReplaceRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -364,7 +376,7 @@ end
 
 ## invoices_send
 
-> Object invoices_send(invoice_id)
+> Object invoices_send(invoice_id, opts)
 
 Mark an invoice sent and email the client its link.
 
@@ -384,10 +396,13 @@ end
 
 api_instance = LinkyHubApi::InvoicesApi.new
 invoice_id = 'invoice_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Mark an invoice sent and email the client its link.
-  result = api_instance.invoices_send(invoice_id)
+  result = api_instance.invoices_send(invoice_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling InvoicesApi->invoices_send: #{e}"
@@ -398,12 +413,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> invoices_send_with_http_info(invoice_id)
+> <Array(Object, Integer, Hash)> invoices_send_with_http_info(invoice_id, opts)
 
 ```ruby
 begin
   # Mark an invoice sent and email the client its link.
-  data, status_code, headers = api_instance.invoices_send_with_http_info(invoice_id)
+  data, status_code, headers = api_instance.invoices_send_with_http_info(invoice_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -417,6 +432,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **invoice_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -434,7 +450,7 @@ end
 
 ## invoices_update
 
-> Object invoices_update(invoice_id, invoices_update_request)
+> Object invoices_update(invoice_id, invoices_update_request, opts)
 
 Mark an invoice paid or void.
 
@@ -455,10 +471,13 @@ end
 api_instance = LinkyHubApi::InvoicesApi.new
 invoice_id = 'invoice_id_example' # String | 
 invoices_update_request = LinkyHubApi::InvoicesUpdateRequest.new({status: 'PAID'}) # InvoicesUpdateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Mark an invoice paid or void.
-  result = api_instance.invoices_update(invoice_id, invoices_update_request)
+  result = api_instance.invoices_update(invoice_id, invoices_update_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling InvoicesApi->invoices_update: #{e}"
@@ -469,12 +488,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> invoices_update_with_http_info(invoice_id, invoices_update_request)
+> <Array(Object, Integer, Hash)> invoices_update_with_http_info(invoice_id, invoices_update_request, opts)
 
 ```ruby
 begin
   # Mark an invoice paid or void.
-  data, status_code, headers = api_instance.invoices_update_with_http_info(invoice_id, invoices_update_request)
+  data, status_code, headers = api_instance.invoices_update_with_http_info(invoice_id, invoices_update_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -489,6 +508,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **invoice_id** | **String** |  |  |
 | **invoices_update_request** | [**InvoicesUpdateRequest**](InvoicesUpdateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
