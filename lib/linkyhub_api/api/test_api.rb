@@ -22,6 +22,7 @@ module LinkyHubApi
     # Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
     # @param test_orders_create_request [TestOrdersCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def test_orders_create(test_orders_create_request, opts = {})
       data, _status_code, _headers = test_orders_create_with_http_info(test_orders_create_request, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
     # @param test_orders_create_request [TestOrdersCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def test_orders_create_with_http_info(test_orders_create_request, opts = {})
       if @api_client.config.debugging
@@ -40,6 +42,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && test_orders_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'test_orders_create_request' when calling TestApi.test_orders_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TestApi.test_orders_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TestApi.test_orders_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/test/orders'
 
@@ -55,6 +65,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -89,6 +100,7 @@ module LinkyHubApi
     # @param order_id [String] 
     # @param orders_refund_request [OrdersRefundRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def test_orders_refund(order_id, orders_refund_request, opts = {})
       data, _status_code, _headers = test_orders_refund_with_http_info(order_id, orders_refund_request, opts)
@@ -99,6 +111,7 @@ module LinkyHubApi
     # @param order_id [String] 
     # @param orders_refund_request [OrdersRefundRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def test_orders_refund_with_http_info(order_id, orders_refund_request, opts = {})
       if @api_client.config.debugging
@@ -120,6 +133,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && orders_refund_request.nil?
         fail ArgumentError, "Missing the required parameter 'orders_refund_request' when calling TestApi.test_orders_refund"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TestApi.test_orders_refund, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TestApi.test_orders_refund, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/test/orders/{orderId}/refunds'.sub('{' + 'orderId' + '}', CGI.escape(order_id.to_s))
 
@@ -135,6 +156,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## broadcasts_cancel
 
-> Object broadcasts_cancel(broadcast_id)
+> Object broadcasts_cancel(broadcast_id, opts)
 
 Stop a broadcast that has not started going out.
 
@@ -35,10 +35,13 @@ end
 
 api_instance = LinkyHubApi::BroadcastsApi.new
 broadcast_id = 'broadcast_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Stop a broadcast that has not started going out.
-  result = api_instance.broadcasts_cancel(broadcast_id)
+  result = api_instance.broadcasts_cancel(broadcast_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling BroadcastsApi->broadcasts_cancel: #{e}"
@@ -49,12 +52,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> broadcasts_cancel_with_http_info(broadcast_id)
+> <Array(Object, Integer, Hash)> broadcasts_cancel_with_http_info(broadcast_id, opts)
 
 ```ruby
 begin
   # Stop a broadcast that has not started going out.
-  data, status_code, headers = api_instance.broadcasts_cancel_with_http_info(broadcast_id)
+  data, status_code, headers = api_instance.broadcasts_cancel_with_http_info(broadcast_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -68,6 +71,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **broadcast_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -85,7 +89,7 @@ end
 
 ## broadcasts_create
 
-> Object broadcasts_create(broadcasts_create_request)
+> Object broadcasts_create(broadcasts_create_request, opts)
 
 Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
 
@@ -105,10 +109,13 @@ end
 
 api_instance = LinkyHubApi::BroadcastsApi.new
 broadcasts_create_request = LinkyHubApi::BroadcastsCreateRequest.new({subject: 'subject_example', body_text: 'body_text_example'}) # BroadcastsCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
-  result = api_instance.broadcasts_create(broadcasts_create_request)
+  result = api_instance.broadcasts_create(broadcasts_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling BroadcastsApi->broadcasts_create: #{e}"
@@ -119,12 +126,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> broadcasts_create_with_http_info(broadcasts_create_request)
+> <Array(Object, Integer, Hash)> broadcasts_create_with_http_info(broadcasts_create_request, opts)
 
 ```ruby
 begin
   # Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
-  data, status_code, headers = api_instance.broadcasts_create_with_http_info(broadcasts_create_request)
+  data, status_code, headers = api_instance.broadcasts_create_with_http_info(broadcasts_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -138,6 +145,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **broadcasts_create_request** | [**BroadcastsCreateRequest**](BroadcastsCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -292,7 +300,7 @@ This endpoint does not need any parameter.
 
 ## broadcasts_schedule
 
-> Object broadcasts_schedule(broadcast_id, broadcasts_schedule_request)
+> Object broadcasts_schedule(broadcast_id, broadcasts_schedule_request, opts)
 
 Send a broadcast now, or at a time. It goes to every subscribed address.
 
@@ -313,10 +321,13 @@ end
 api_instance = LinkyHubApi::BroadcastsApi.new
 broadcast_id = 'broadcast_id_example' # String | 
 broadcasts_schedule_request = LinkyHubApi::BroadcastsScheduleRequest.new # BroadcastsScheduleRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Send a broadcast now, or at a time. It goes to every subscribed address.
-  result = api_instance.broadcasts_schedule(broadcast_id, broadcasts_schedule_request)
+  result = api_instance.broadcasts_schedule(broadcast_id, broadcasts_schedule_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling BroadcastsApi->broadcasts_schedule: #{e}"
@@ -327,12 +338,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> broadcasts_schedule_with_http_info(broadcast_id, broadcasts_schedule_request)
+> <Array(Object, Integer, Hash)> broadcasts_schedule_with_http_info(broadcast_id, broadcasts_schedule_request, opts)
 
 ```ruby
 begin
   # Send a broadcast now, or at a time. It goes to every subscribed address.
-  data, status_code, headers = api_instance.broadcasts_schedule_with_http_info(broadcast_id, broadcasts_schedule_request)
+  data, status_code, headers = api_instance.broadcasts_schedule_with_http_info(broadcast_id, broadcasts_schedule_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -347,6 +358,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **broadcast_id** | **String** |  |  |
 | **broadcasts_schedule_request** | [**BroadcastsScheduleRequest**](BroadcastsScheduleRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -364,7 +376,7 @@ end
 
 ## broadcasts_test
 
-> Object broadcasts_test(broadcast_id)
+> Object broadcasts_test(broadcast_id, opts)
 
 Email a broadcast to the creator’s own address only, marked as a test.
 
@@ -384,10 +396,13 @@ end
 
 api_instance = LinkyHubApi::BroadcastsApi.new
 broadcast_id = 'broadcast_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Email a broadcast to the creator’s own address only, marked as a test.
-  result = api_instance.broadcasts_test(broadcast_id)
+  result = api_instance.broadcasts_test(broadcast_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling BroadcastsApi->broadcasts_test: #{e}"
@@ -398,12 +413,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> broadcasts_test_with_http_info(broadcast_id)
+> <Array(Object, Integer, Hash)> broadcasts_test_with_http_info(broadcast_id, opts)
 
 ```ruby
 begin
   # Email a broadcast to the creator’s own address only, marked as a test.
-  data, status_code, headers = api_instance.broadcasts_test_with_http_info(broadcast_id)
+  data, status_code, headers = api_instance.broadcasts_test_with_http_info(broadcast_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -417,6 +432,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **broadcast_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -434,7 +450,7 @@ end
 
 ## broadcasts_update
 
-> Object broadcasts_update(broadcast_id, broadcasts_update_request)
+> Object broadcasts_update(broadcast_id, broadcasts_update_request, opts)
 
 Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
 
@@ -455,10 +471,13 @@ end
 api_instance = LinkyHubApi::BroadcastsApi.new
 broadcast_id = 'broadcast_id_example' # String | 
 broadcasts_update_request = LinkyHubApi::BroadcastsUpdateRequest.new # BroadcastsUpdateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
-  result = api_instance.broadcasts_update(broadcast_id, broadcasts_update_request)
+  result = api_instance.broadcasts_update(broadcast_id, broadcasts_update_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling BroadcastsApi->broadcasts_update: #{e}"
@@ -469,12 +488,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> broadcasts_update_with_http_info(broadcast_id, broadcasts_update_request)
+> <Array(Object, Integer, Hash)> broadcasts_update_with_http_info(broadcast_id, broadcasts_update_request, opts)
 
 ```ruby
 begin
   # Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
-  data, status_code, headers = api_instance.broadcasts_update_with_http_info(broadcast_id, broadcasts_update_request)
+  data, status_code, headers = api_instance.broadcasts_update_with_http_info(broadcast_id, broadcasts_update_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -489,6 +508,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **broadcast_id** | **String** |  |  |
 | **broadcasts_update_request** | [**BroadcastsUpdateRequest**](BroadcastsUpdateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

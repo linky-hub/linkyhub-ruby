@@ -127,7 +127,7 @@ module LinkyHubApi
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @platform.nil?
-      platform_validator = EnumAttributeValidator.new('String', ["INSTAGRAM", "TIKTOK", "YOUTUBE", "TWITTER", "DISCORD", "GITHUB", "LINKEDIN", "SPOTIFY", "TWITCH", "FACEBOOK", "THREADS", "SNAPCHAT", "PINTEREST", "REDDIT", "TUMBLR", "BLUESKY", "MASTODON", "WHATSAPP", "TELEGRAM", "SIGNAL", "APPLE_MUSIC", "SOUNDCLOUD", "BANDCAMP", "AUDIOMACK", "DEEZER", "TIDAL", "PATREON", "KOFI", "BUYMEACOFFEE", "SUBSTACK", "MEDIUM", "BEHANCE", "DRIBBBLE", "ETSY", "SHOPIFY", "AMAZON", "KICKSTARTER", "VIMEO", "RUMBLE", "KICK", "STEAM", "XBOX", "PLAYSTATION", "ROBLOX", "STRAVA", "GOODREADS", "IMDB", "CAMEO", "CALENDLY", "EMAIL", "PHONE", "WEBSITE"])
+      platform_validator = EnumAttributeValidator.new('String', ["INSTAGRAM", "TIKTOK", "YOUTUBE", "TWITTER", "DISCORD", "GITHUB", "LINKEDIN", "SPOTIFY", "TWITCH", "FACEBOOK", "THREADS", "SNAPCHAT", "PINTEREST", "REDDIT", "TUMBLR", "DAILYMOTION", "BLUESKY", "MASTODON", "WHATSAPP", "TELEGRAM", "SIGNAL", "APPLE_MUSIC", "SOUNDCLOUD", "BANDCAMP", "AUDIOMACK", "DEEZER", "TIDAL", "PATREON", "KOFI", "BUYMEACOFFEE", "SUBSTACK", "MEDIUM", "BEHANCE", "DRIBBBLE", "ETSY", "SHOPIFY", "AMAZON", "KICKSTARTER", "EBAY", "POSHMARK", "MERCARI", "DEPOP", "GRAILED", "VINTED", "VIMEO", "RUMBLE", "KICK", "STEAM", "XBOX", "PLAYSTATION", "ROBLOX", "STRAVA", "GOODREADS", "IMDB", "CAMEO", "CALENDLY", "WHOP", "APP_STORE", "GOOGLE_PLAY", "CHROME_EXTENSION", "EDGE_ADDON", "FIREFOX_ADDON", "EMAIL", "PHONE", "WEBSITE"])
       return false unless platform_validator.valid?(@platform)
       return false if @url.nil?
       return false if @url.to_s.length > 2048
@@ -137,7 +137,7 @@ module LinkyHubApi
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] platform Object to be assigned
     def platform=(platform)
-      validator = EnumAttributeValidator.new('String', ["INSTAGRAM", "TIKTOK", "YOUTUBE", "TWITTER", "DISCORD", "GITHUB", "LINKEDIN", "SPOTIFY", "TWITCH", "FACEBOOK", "THREADS", "SNAPCHAT", "PINTEREST", "REDDIT", "TUMBLR", "BLUESKY", "MASTODON", "WHATSAPP", "TELEGRAM", "SIGNAL", "APPLE_MUSIC", "SOUNDCLOUD", "BANDCAMP", "AUDIOMACK", "DEEZER", "TIDAL", "PATREON", "KOFI", "BUYMEACOFFEE", "SUBSTACK", "MEDIUM", "BEHANCE", "DRIBBBLE", "ETSY", "SHOPIFY", "AMAZON", "KICKSTARTER", "VIMEO", "RUMBLE", "KICK", "STEAM", "XBOX", "PLAYSTATION", "ROBLOX", "STRAVA", "GOODREADS", "IMDB", "CAMEO", "CALENDLY", "EMAIL", "PHONE", "WEBSITE"])
+      validator = EnumAttributeValidator.new('String', ["INSTAGRAM", "TIKTOK", "YOUTUBE", "TWITTER", "DISCORD", "GITHUB", "LINKEDIN", "SPOTIFY", "TWITCH", "FACEBOOK", "THREADS", "SNAPCHAT", "PINTEREST", "REDDIT", "TUMBLR", "DAILYMOTION", "BLUESKY", "MASTODON", "WHATSAPP", "TELEGRAM", "SIGNAL", "APPLE_MUSIC", "SOUNDCLOUD", "BANDCAMP", "AUDIOMACK", "DEEZER", "TIDAL", "PATREON", "KOFI", "BUYMEACOFFEE", "SUBSTACK", "MEDIUM", "BEHANCE", "DRIBBBLE", "ETSY", "SHOPIFY", "AMAZON", "KICKSTARTER", "EBAY", "POSHMARK", "MERCARI", "DEPOP", "GRAILED", "VINTED", "VIMEO", "RUMBLE", "KICK", "STEAM", "XBOX", "PLAYSTATION", "ROBLOX", "STRAVA", "GOODREADS", "IMDB", "CAMEO", "CALENDLY", "WHOP", "APP_STORE", "GOOGLE_PLAY", "CHROME_EXTENSION", "EDGE_ADDON", "FIREFOX_ADDON", "EMAIL", "PHONE", "WEBSITE"])
       unless validator.valid?(platform)
         fail ArgumentError, "invalid value for \"platform\", must be one of #{validator.allowable_values}."
       end

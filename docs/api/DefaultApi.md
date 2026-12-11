@@ -6,6 +6,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 | ------ | ------------ | ----------- |
 | [**webhook_event_registration**](DefaultApi.md#webhook_event_registration) | **POST** /event.registration | Delivered by Atlas as &#x60;event.registration&#x60; to apps granted events:read. |
 | [**webhook_inventory_low**](DefaultApi.md#webhook_inventory_low) | **POST** /inventory.low | Delivered by Atlas as &#x60;inventory.low&#x60; to apps granted products:read. |
+| [**webhook_link_clicked**](DefaultApi.md#webhook_link_clicked) | **POST** /link.clicked | Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read. |
 | [**webhook_order_fulfilled**](DefaultApi.md#webhook_order_fulfilled) | **POST** /order.fulfilled | Delivered by Atlas as &#x60;order.fulfilled&#x60; to apps granted orders:read. |
 | [**webhook_order_paid**](DefaultApi.md#webhook_order_paid) | **POST** /order.paid | Delivered by Atlas as &#x60;order.paid&#x60; to apps granted orders:read. |
 | [**webhook_order_refunded**](DefaultApi.md#webhook_order_refunded) | **POST** /order.refunded | Delivered by Atlas as &#x60;order.refunded&#x60; to apps granted orders:read. |
@@ -116,6 +117,69 @@ begin
   p data # => nil
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling DefaultApi->webhook_inventory_low_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_order_paid_request** | [**WebhookOrderPaidRequest**](WebhookOrderPaidRequest.md) |  | [optional] |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## webhook_link_clicked
+
+> webhook_link_clicked(opts)
+
+Delivered by Atlas as `link.clicked` to apps granted analytics:read.
+
+### Examples
+
+```ruby
+require 'time'
+require 'linkyhub_api'
+
+api_instance = LinkyHubApi::DefaultApi.new
+opts = {
+  webhook_order_paid_request:  # WebhookOrderPaidRequest | 
+}
+
+begin
+  # Delivered by Atlas as `link.clicked` to apps granted analytics:read.
+  api_instance.webhook_link_clicked(opts)
+rescue LinkyHubApi::ApiError => e
+  puts "Error when calling DefaultApi->webhook_link_clicked: #{e}"
+end
+```
+
+#### Using the webhook_link_clicked_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> webhook_link_clicked_with_http_info(opts)
+
+```ruby
+begin
+  # Delivered by Atlas as `link.clicked` to apps granted analytics:read.
+  data, status_code, headers = api_instance.webhook_link_clicked_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue LinkyHubApi::ApiError => e
+  puts "Error when calling DefaultApi->webhook_link_clicked_with_http_info: #{e}"
 end
 ```
 

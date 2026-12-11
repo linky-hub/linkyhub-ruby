@@ -77,6 +77,7 @@ module LinkyHubApi
     # Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
     # @param bookings_availability_set_request [BookingsAvailabilitySetRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def bookings_availability_set(bookings_availability_set_request, opts = {})
       data, _status_code, _headers = bookings_availability_set_with_http_info(bookings_availability_set_request, opts)
@@ -86,6 +87,7 @@ module LinkyHubApi
     # Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
     # @param bookings_availability_set_request [BookingsAvailabilitySetRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def bookings_availability_set_with_http_info(bookings_availability_set_request, opts = {})
       if @api_client.config.debugging
@@ -95,6 +97,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && bookings_availability_set_request.nil?
         fail ArgumentError, "Missing the required parameter 'bookings_availability_set_request' when calling BookingsApi.bookings_availability_set"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BookingsApi.bookings_availability_set, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BookingsApi.bookings_availability_set, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/bookings/availability'
 
@@ -110,6 +120,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

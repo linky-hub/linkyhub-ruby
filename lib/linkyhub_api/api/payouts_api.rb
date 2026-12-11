@@ -74,8 +74,141 @@ module LinkyHubApi
       return data, status_code, headers
     end
 
+    # Stop taking PayPal payments. Personal API keys only.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Object]
+    def payouts_paypal_disconnect(opts = {})
+      data, _status_code, _headers = payouts_paypal_disconnect_with_http_info(opts)
+      data
+    end
+
+    # Stop taking PayPal payments. Personal API keys only.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def payouts_paypal_disconnect_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PayoutsApi.payouts_paypal_disconnect ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PayoutsApi.payouts_paypal_disconnect, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PayoutsApi.payouts_paypal_disconnect, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/payouts/paypal'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PayoutsApi.payouts_paypal_disconnect",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PayoutsApi#payouts_paypal_disconnect\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A PayPal onboarding link to take PayPal payments. Open it in a browser. Personal API keys only.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [PayoutsStripeOnboarding200Response]
+    def payouts_paypal_onboarding(opts = {})
+      data, _status_code, _headers = payouts_paypal_onboarding_with_http_info(opts)
+      data
+    end
+
+    # A PayPal onboarding link to take PayPal payments. Open it in a browser. Personal API keys only.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(PayoutsStripeOnboarding200Response, Integer, Hash)>] PayoutsStripeOnboarding200Response data, response status code and response headers
+    def payouts_paypal_onboarding_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PayoutsApi.payouts_paypal_onboarding ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PayoutsApi.payouts_paypal_onboarding, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PayoutsApi.payouts_paypal_onboarding, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/payouts/paypal/onboarding'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'PayoutsStripeOnboarding200Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PayoutsApi.payouts_paypal_onboarding",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PayoutsApi#payouts_paypal_onboarding\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Re-read payout status from Stripe and PayPal, then read it with payouts.get. Changes nothing else.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def payouts_refresh(opts = {})
       data, _status_code, _headers = payouts_refresh_with_http_info(opts)
@@ -84,11 +217,20 @@ module LinkyHubApi
 
     # Re-read payout status from Stripe and PayPal, then read it with payouts.get. Changes nothing else.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def payouts_refresh_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: PayoutsApi.payouts_refresh ...'
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PayoutsApi.payouts_refresh, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PayoutsApi.payouts_refresh, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/payouts/refresh'
 
@@ -99,6 +241,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -125,6 +268,138 @@ module LinkyHubApi
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: PayoutsApi#payouts_refresh\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A one-time sign-in link to the creator’s Stripe Express dashboard. Personal API keys only.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [PayoutsStripeOnboarding200Response]
+    def payouts_stripe_dashboard(opts = {})
+      data, _status_code, _headers = payouts_stripe_dashboard_with_http_info(opts)
+      data
+    end
+
+    # A one-time sign-in link to the creator’s Stripe Express dashboard. Personal API keys only.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(PayoutsStripeOnboarding200Response, Integer, Hash)>] PayoutsStripeOnboarding200Response data, response status code and response headers
+    def payouts_stripe_dashboard_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PayoutsApi.payouts_stripe_dashboard ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PayoutsApi.payouts_stripe_dashboard, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PayoutsApi.payouts_stripe_dashboard, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/payouts/stripe/dashboard-link'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'PayoutsStripeOnboarding200Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PayoutsApi.payouts_stripe_dashboard",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PayoutsApi#payouts_stripe_dashboard\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A one-time Stripe onboarding link to set up or finish card payouts. Open it in a browser. Personal API keys only.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [PayoutsStripeOnboarding200Response]
+    def payouts_stripe_onboarding(opts = {})
+      data, _status_code, _headers = payouts_stripe_onboarding_with_http_info(opts)
+      data
+    end
+
+    # A one-time Stripe onboarding link to set up or finish card payouts. Open it in a browser. Personal API keys only.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(PayoutsStripeOnboarding200Response, Integer, Hash)>] PayoutsStripeOnboarding200Response data, response status code and response headers
+    def payouts_stripe_onboarding_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PayoutsApi.payouts_stripe_onboarding ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PayoutsApi.payouts_stripe_onboarding, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PayoutsApi.payouts_stripe_onboarding, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/payouts/stripe/onboarding'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'PayoutsStripeOnboarding200Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PayoutsApi.payouts_stripe_onboarding",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PayoutsApi#payouts_stripe_onboarding\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

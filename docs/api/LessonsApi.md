@@ -13,7 +13,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## lessons_create
 
-> Object lessons_create(product_id, lessons_create_request)
+> Object lessons_create(product_id, lessons_create_request, opts)
 
 Add a lesson at the end. A digital download becomes a course.
 
@@ -34,10 +34,13 @@ end
 api_instance = LinkyHubApi::LessonsApi.new
 product_id = 'product_id_example' # String | 
 lessons_create_request = LinkyHubApi::LessonsCreateRequest.new({title: 'title_example'}) # LessonsCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Add a lesson at the end. A digital download becomes a course.
-  result = api_instance.lessons_create(product_id, lessons_create_request)
+  result = api_instance.lessons_create(product_id, lessons_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling LessonsApi->lessons_create: #{e}"
@@ -48,12 +51,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> lessons_create_with_http_info(product_id, lessons_create_request)
+> <Array(Object, Integer, Hash)> lessons_create_with_http_info(product_id, lessons_create_request, opts)
 
 ```ruby
 begin
   # Add a lesson at the end. A digital download becomes a course.
-  data, status_code, headers = api_instance.lessons_create_with_http_info(product_id, lessons_create_request)
+  data, status_code, headers = api_instance.lessons_create_with_http_info(product_id, lessons_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -68,6 +71,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **product_id** | **String** |  |  |
 | **lessons_create_request** | [**LessonsCreateRequest**](LessonsCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -85,7 +89,7 @@ end
 
 ## lessons_delete
 
-> Object lessons_delete(lesson_id)
+> Object lessons_delete(lesson_id, opts)
 
 Delete a lesson.
 
@@ -105,10 +109,13 @@ end
 
 api_instance = LinkyHubApi::LessonsApi.new
 lesson_id = 'lesson_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Delete a lesson.
-  result = api_instance.lessons_delete(lesson_id)
+  result = api_instance.lessons_delete(lesson_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling LessonsApi->lessons_delete: #{e}"
@@ -119,12 +126,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> lessons_delete_with_http_info(lesson_id)
+> <Array(Object, Integer, Hash)> lessons_delete_with_http_info(lesson_id, opts)
 
 ```ruby
 begin
   # Delete a lesson.
-  data, status_code, headers = api_instance.lessons_delete_with_http_info(lesson_id)
+  data, status_code, headers = api_instance.lessons_delete_with_http_info(lesson_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -138,6 +145,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **lesson_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -225,7 +233,7 @@ end
 
 ## lessons_move
 
-> Object lessons_move(lesson_id, lessons_move_request)
+> Object lessons_move(lesson_id, lessons_move_request, opts)
 
 Move a lesson between two others of the same course (null for either end).
 
@@ -246,10 +254,13 @@ end
 api_instance = LinkyHubApi::LessonsApi.new
 lesson_id = 'lesson_id_example' # String | 
 lessons_move_request = LinkyHubApi::LessonsMoveRequest.new({before_id: 'before_id_example', after_id: 'after_id_example'}) # LessonsMoveRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Move a lesson between two others of the same course (null for either end).
-  result = api_instance.lessons_move(lesson_id, lessons_move_request)
+  result = api_instance.lessons_move(lesson_id, lessons_move_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling LessonsApi->lessons_move: #{e}"
@@ -260,12 +271,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> lessons_move_with_http_info(lesson_id, lessons_move_request)
+> <Array(Object, Integer, Hash)> lessons_move_with_http_info(lesson_id, lessons_move_request, opts)
 
 ```ruby
 begin
   # Move a lesson between two others of the same course (null for either end).
-  data, status_code, headers = api_instance.lessons_move_with_http_info(lesson_id, lessons_move_request)
+  data, status_code, headers = api_instance.lessons_move_with_http_info(lesson_id, lessons_move_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -280,6 +291,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **lesson_id** | **String** |  |  |
 | **lessons_move_request** | [**LessonsMoveRequest**](LessonsMoveRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -297,7 +309,7 @@ end
 
 ## lessons_update
 
-> Object lessons_update(lesson_id, lessons_update_request)
+> Object lessons_update(lesson_id, lessons_update_request, opts)
 
 Change a lesson. Only the fields sent change; null clears body or video.
 
@@ -318,10 +330,13 @@ end
 api_instance = LinkyHubApi::LessonsApi.new
 lesson_id = 'lesson_id_example' # String | 
 lessons_update_request = LinkyHubApi::LessonsUpdateRequest.new # LessonsUpdateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Change a lesson. Only the fields sent change; null clears body or video.
-  result = api_instance.lessons_update(lesson_id, lessons_update_request)
+  result = api_instance.lessons_update(lesson_id, lessons_update_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling LessonsApi->lessons_update: #{e}"
@@ -332,12 +347,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> lessons_update_with_http_info(lesson_id, lessons_update_request)
+> <Array(Object, Integer, Hash)> lessons_update_with_http_info(lesson_id, lessons_update_request, opts)
 
 ```ruby
 begin
   # Change a lesson. Only the fields sent change; null clears body or video.
-  data, status_code, headers = api_instance.lessons_update_with_http_info(lesson_id, lessons_update_request)
+  data, status_code, headers = api_instance.lessons_update_with_http_info(lesson_id, lessons_update_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -352,6 +367,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **lesson_id** | **String** |  |  |
 | **lessons_update_request** | [**LessonsUpdateRequest**](LessonsUpdateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

@@ -22,6 +22,7 @@ module LinkyHubApi
     # Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
     # @param experiments_create_request [ExperimentsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def experiments_create(experiments_create_request, opts = {})
       data, _status_code, _headers = experiments_create_with_http_info(experiments_create_request, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
     # @param experiments_create_request [ExperimentsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def experiments_create_with_http_info(experiments_create_request, opts = {})
       if @api_client.config.debugging
@@ -40,6 +42,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && experiments_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'experiments_create_request' when calling ExperimentsApi.experiments_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ExperimentsApi.experiments_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ExperimentsApi.experiments_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/experiments'
 
@@ -55,6 +65,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -88,6 +99,7 @@ module LinkyHubApi
     # Delete a test and its numbers. The block keeps its current settings.
     # @param experiment_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def experiments_delete(experiment_id, opts = {})
       data, _status_code, _headers = experiments_delete_with_http_info(experiment_id, opts)
@@ -97,6 +109,7 @@ module LinkyHubApi
     # Delete a test and its numbers. The block keeps its current settings.
     # @param experiment_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def experiments_delete_with_http_info(experiment_id, opts = {})
       if @api_client.config.debugging
@@ -114,6 +127,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "experiment_id" when calling ExperimentsApi.experiments_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ExperimentsApi.experiments_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ExperimentsApi.experiments_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/experiments/{experimentId}'.sub('{' + 'experimentId' + '}', CGI.escape(experiment_id.to_s))
 
@@ -124,6 +145,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -213,6 +235,7 @@ module LinkyHubApi
     # @param experiment_id [String] 
     # @param experiments_promote_request [ExperimentsPromoteRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def experiments_promote(experiment_id, experiments_promote_request, opts = {})
       data, _status_code, _headers = experiments_promote_with_http_info(experiment_id, experiments_promote_request, opts)
@@ -223,6 +246,7 @@ module LinkyHubApi
     # @param experiment_id [String] 
     # @param experiments_promote_request [ExperimentsPromoteRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def experiments_promote_with_http_info(experiment_id, experiments_promote_request, opts = {})
       if @api_client.config.debugging
@@ -244,6 +268,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && experiments_promote_request.nil?
         fail ArgumentError, "Missing the required parameter 'experiments_promote_request' when calling ExperimentsApi.experiments_promote"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ExperimentsApi.experiments_promote, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ExperimentsApi.experiments_promote, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/experiments/{experimentId}/promote'.sub('{' + 'experimentId' + '}', CGI.escape(experiment_id.to_s))
 
@@ -259,6 +291,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -292,6 +325,7 @@ module LinkyHubApi
     # Start (or resume) showing the variants to visitors.
     # @param experiment_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def experiments_start(experiment_id, opts = {})
       data, _status_code, _headers = experiments_start_with_http_info(experiment_id, opts)
@@ -301,6 +335,7 @@ module LinkyHubApi
     # Start (or resume) showing the variants to visitors.
     # @param experiment_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def experiments_start_with_http_info(experiment_id, opts = {})
       if @api_client.config.debugging
@@ -318,6 +353,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "experiment_id" when calling ExperimentsApi.experiments_start, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ExperimentsApi.experiments_start, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ExperimentsApi.experiments_start, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/experiments/{experimentId}/start'.sub('{' + 'experimentId' + '}', CGI.escape(experiment_id.to_s))
 
@@ -328,6 +371,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -361,6 +405,7 @@ module LinkyHubApi
     # Stop the test; every visitor sees the block as it is.
     # @param experiment_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def experiments_stop(experiment_id, opts = {})
       data, _status_code, _headers = experiments_stop_with_http_info(experiment_id, opts)
@@ -370,6 +415,7 @@ module LinkyHubApi
     # Stop the test; every visitor sees the block as it is.
     # @param experiment_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def experiments_stop_with_http_info(experiment_id, opts = {})
       if @api_client.config.debugging
@@ -387,6 +433,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "experiment_id" when calling ExperimentsApi.experiments_stop, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ExperimentsApi.experiments_stop, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ExperimentsApi.experiments_stop, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/experiments/{experimentId}/stop'.sub('{' + 'experimentId' + '}', CGI.escape(experiment_id.to_s))
 
@@ -397,6 +451,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -431,6 +486,7 @@ module LinkyHubApi
     # @param variant_id [String] 
     # @param experiments_update_variant_request [ExperimentsUpdateVariantRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def experiments_update_variant(variant_id, experiments_update_variant_request, opts = {})
       data, _status_code, _headers = experiments_update_variant_with_http_info(variant_id, experiments_update_variant_request, opts)
@@ -441,6 +497,7 @@ module LinkyHubApi
     # @param variant_id [String] 
     # @param experiments_update_variant_request [ExperimentsUpdateVariantRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def experiments_update_variant_with_http_info(variant_id, experiments_update_variant_request, opts = {})
       if @api_client.config.debugging
@@ -462,6 +519,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && experiments_update_variant_request.nil?
         fail ArgumentError, "Missing the required parameter 'experiments_update_variant_request' when calling ExperimentsApi.experiments_update_variant"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ExperimentsApi.experiments_update_variant, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ExperimentsApi.experiments_update_variant, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/experiments/variants/{variantId}'.sub('{' + 'variantId' + '}', CGI.escape(variant_id.to_s))
 
@@ -477,6 +542,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

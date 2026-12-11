@@ -99,6 +99,7 @@ module LinkyHubApi
     # Delete a product that has never sold, and its block. Sold products can only be deactivated.
     # @param product_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def products_delete(product_id, opts = {})
       data, _status_code, _headers = products_delete_with_http_info(product_id, opts)
@@ -108,6 +109,7 @@ module LinkyHubApi
     # Delete a product that has never sold, and its block. Sold products can only be deactivated.
     # @param product_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def products_delete_with_http_info(product_id, opts = {})
       if @api_client.config.debugging
@@ -125,6 +127,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "product_id" when calling ProductsApi.products_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProductsApi.products_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProductsApi.products_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/products/{productId}'.sub('{' + 'productId' + '}', CGI.escape(product_id.to_s))
 
@@ -135,6 +145,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -169,6 +180,7 @@ module LinkyHubApi
     # @param product_id [String] 
     # @param file [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def products_files_add(product_id, file, opts = {})
       data, _status_code, _headers = products_files_add_with_http_info(product_id, file, opts)
@@ -179,6 +191,7 @@ module LinkyHubApi
     # @param product_id [String] 
     # @param file [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def products_files_add_with_http_info(product_id, file, opts = {})
       if @api_client.config.debugging
@@ -200,6 +213,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && file.nil?
         fail ArgumentError, "Missing the required parameter 'file' when calling ProductsApi.products_files_add"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProductsApi.products_files_add, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProductsApi.products_files_add, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/products/{productId}/files'.sub('{' + 'productId' + '}', CGI.escape(product_id.to_s))
 
@@ -215,6 +236,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -250,6 +272,7 @@ module LinkyHubApi
     # @param product_id [String] 
     # @param asset_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def products_files_delete(product_id, asset_id, opts = {})
       data, _status_code, _headers = products_files_delete_with_http_info(product_id, asset_id, opts)
@@ -260,6 +283,7 @@ module LinkyHubApi
     # @param product_id [String] 
     # @param asset_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def products_files_delete_with_http_info(product_id, asset_id, opts = {})
       if @api_client.config.debugging
@@ -289,6 +313,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "asset_id" when calling ProductsApi.products_files_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProductsApi.products_files_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProductsApi.products_files_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/products/{productId}/files/{assetId}'.sub('{' + 'productId' + '}', CGI.escape(product_id.to_s)).sub('{' + 'assetId' + '}', CGI.escape(asset_id.to_s))
 
@@ -299,6 +331,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -488,6 +521,7 @@ module LinkyHubApi
     # Turn a product into a course, so buyers get its lessons.
     # @param product_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def products_make_course(product_id, opts = {})
       data, _status_code, _headers = products_make_course_with_http_info(product_id, opts)
@@ -497,6 +531,7 @@ module LinkyHubApi
     # Turn a product into a course, so buyers get its lessons.
     # @param product_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def products_make_course_with_http_info(product_id, opts = {})
       if @api_client.config.debugging
@@ -514,6 +549,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "product_id" when calling ProductsApi.products_make_course, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProductsApi.products_make_course, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProductsApi.products_make_course, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/products/{productId}/course'.sub('{' + 'productId' + '}', CGI.escape(product_id.to_s))
 
@@ -524,6 +567,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -558,6 +602,7 @@ module LinkyHubApi
     # @param product_id [String] 
     # @param products_update_request [ProductsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [ProductsList200ResponseDataInner]
     def products_update(product_id, products_update_request, opts = {})
       data, _status_code, _headers = products_update_with_http_info(product_id, products_update_request, opts)
@@ -568,6 +613,7 @@ module LinkyHubApi
     # @param product_id [String] 
     # @param products_update_request [ProductsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(ProductsList200ResponseDataInner, Integer, Hash)>] ProductsList200ResponseDataInner data, response status code and response headers
     def products_update_with_http_info(product_id, products_update_request, opts = {})
       if @api_client.config.debugging
@@ -589,6 +635,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && products_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'products_update_request' when calling ProductsApi.products_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProductsApi.products_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProductsApi.products_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/products/{productId}'.sub('{' + 'productId' + '}', CGI.escape(product_id.to_s))
 
@@ -604,6 +658,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

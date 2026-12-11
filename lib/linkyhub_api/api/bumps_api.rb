@@ -22,6 +22,7 @@ module LinkyHubApi
     # Offer one of the creator’s products as a checkout add-on.
     # @param bumps_create_request [BumpsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def bumps_create(bumps_create_request, opts = {})
       data, _status_code, _headers = bumps_create_with_http_info(bumps_create_request, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Offer one of the creator’s products as a checkout add-on.
     # @param bumps_create_request [BumpsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def bumps_create_with_http_info(bumps_create_request, opts = {})
       if @api_client.config.debugging
@@ -40,6 +42,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && bumps_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'bumps_create_request' when calling BumpsApi.bumps_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BumpsApi.bumps_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BumpsApi.bumps_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/bumps'
 
@@ -55,6 +65,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -88,6 +99,7 @@ module LinkyHubApi
     # Delete an order bump.
     # @param bump_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def bumps_delete(bump_id, opts = {})
       data, _status_code, _headers = bumps_delete_with_http_info(bump_id, opts)
@@ -97,6 +109,7 @@ module LinkyHubApi
     # Delete an order bump.
     # @param bump_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def bumps_delete_with_http_info(bump_id, opts = {})
       if @api_client.config.debugging
@@ -114,6 +127,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "bump_id" when calling BumpsApi.bumps_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BumpsApi.bumps_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BumpsApi.bumps_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/bumps/{bumpId}'.sub('{' + 'bumpId' + '}', CGI.escape(bump_id.to_s))
 
@@ -124,6 +145,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -213,6 +235,7 @@ module LinkyHubApi
     # @param bump_id [String] 
     # @param discounts_update_request [DiscountsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def bumps_update(bump_id, discounts_update_request, opts = {})
       data, _status_code, _headers = bumps_update_with_http_info(bump_id, discounts_update_request, opts)
@@ -223,6 +246,7 @@ module LinkyHubApi
     # @param bump_id [String] 
     # @param discounts_update_request [DiscountsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def bumps_update_with_http_info(bump_id, discounts_update_request, opts = {})
       if @api_client.config.debugging
@@ -244,6 +268,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && discounts_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'discounts_update_request' when calling BumpsApi.bumps_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BumpsApi.bumps_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BumpsApi.bumps_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/bumps/{bumpId}'.sub('{' + 'bumpId' + '}', CGI.escape(bump_id.to_s))
 
@@ -259,6 +291,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

@@ -22,6 +22,7 @@ module LinkyHubApi
     # Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
     # @param social_connect_request [SocialConnectRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def social_connect(social_connect_request, opts = {})
       data, _status_code, _headers = social_connect_with_http_info(social_connect_request, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
     # @param social_connect_request [SocialConnectRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def social_connect_with_http_info(social_connect_request, opts = {})
       if @api_client.config.debugging
@@ -40,6 +42,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && social_connect_request.nil?
         fail ArgumentError, "Missing the required parameter 'social_connect_request' when calling SocialApi.social_connect"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling SocialApi.social_connect, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling SocialApi.social_connect, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/social/accounts'
 
@@ -55,6 +65,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -88,6 +99,7 @@ module LinkyHubApi
     # Remove a connected account and its synced posts.
     # @param account_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def social_disconnect(account_id, opts = {})
       data, _status_code, _headers = social_disconnect_with_http_info(account_id, opts)
@@ -97,6 +109,7 @@ module LinkyHubApi
     # Remove a connected account and its synced posts.
     # @param account_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def social_disconnect_with_http_info(account_id, opts = {})
       if @api_client.config.debugging
@@ -114,6 +127,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "account_id" when calling SocialApi.social_disconnect, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling SocialApi.social_disconnect, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling SocialApi.social_disconnect, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/social/accounts/{accountId}'.sub('{' + 'accountId' + '}', CGI.escape(account_id.to_s))
 
@@ -124,6 +145,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -212,6 +234,7 @@ module LinkyHubApi
     # Refresh a connected account now. It also refreshes hourly on its own.
     # @param account_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def social_sync(account_id, opts = {})
       data, _status_code, _headers = social_sync_with_http_info(account_id, opts)
@@ -221,6 +244,7 @@ module LinkyHubApi
     # Refresh a connected account now. It also refreshes hourly on its own.
     # @param account_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def social_sync_with_http_info(account_id, opts = {})
       if @api_client.config.debugging
@@ -238,6 +262,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "account_id" when calling SocialApi.social_sync, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling SocialApi.social_sync, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling SocialApi.social_sync, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/social/accounts/{accountId}/sync'.sub('{' + 'accountId' + '}', CGI.escape(account_id.to_s))
 
@@ -248,6 +280,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

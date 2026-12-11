@@ -19,21 +19,37 @@ module LinkyHubApi
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
-    # Disconnect the print provider and delete the products it created.
+    # Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync.
+    # @param print_on_demand_connect_request [PrintOnDemandConnectRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
-    def print_on_demand_disconnect(opts = {})
-      data, _status_code, _headers = print_on_demand_disconnect_with_http_info(opts)
+    def print_on_demand_connect(print_on_demand_connect_request, opts = {})
+      data, _status_code, _headers = print_on_demand_connect_with_http_info(print_on_demand_connect_request, opts)
       data
     end
 
-    # Disconnect the print provider and delete the products it created.
+    # Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync.
+    # @param print_on_demand_connect_request [PrintOnDemandConnectRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
-    def print_on_demand_disconnect_with_http_info(opts = {})
+    def print_on_demand_connect_with_http_info(print_on_demand_connect_request, opts = {})
       if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: PrintOnDemandApi.print_on_demand_disconnect ...'
+        @api_client.config.logger.debug 'Calling API: PrintOnDemandApi.print_on_demand_connect ...'
       end
+      # verify the required parameter 'print_on_demand_connect_request' is set
+      if @api_client.config.client_side_validation && print_on_demand_connect_request.nil?
+        fail ArgumentError, "Missing the required parameter 'print_on_demand_connect_request' when calling PrintOnDemandApi.print_on_demand_connect"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PrintOnDemandApi.print_on_demand_connect, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PrintOnDemandApi.print_on_demand_connect, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/print-on-demand'
 
@@ -44,6 +60,78 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(print_on_demand_connect_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"PrintOnDemandApi.print_on_demand_connect",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: PrintOnDemandApi#print_on_demand_connect\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Disconnect the print provider and delete the products it created.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Object]
+    def print_on_demand_disconnect(opts = {})
+      data, _status_code, _headers = print_on_demand_disconnect_with_http_info(opts)
+      data
+    end
+
+    # Disconnect the print provider and delete the products it created.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def print_on_demand_disconnect_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: PrintOnDemandApi.print_on_demand_disconnect ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PrintOnDemandApi.print_on_demand_disconnect, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PrintOnDemandApi.print_on_demand_disconnect, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/print-on-demand'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -131,6 +219,7 @@ module LinkyHubApi
 
     # Pull the print provider’s catalogue into products, updating ones already synced.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def print_on_demand_sync(opts = {})
       data, _status_code, _headers = print_on_demand_sync_with_http_info(opts)
@@ -139,11 +228,20 @@ module LinkyHubApi
 
     # Pull the print provider’s catalogue into products, updating ones already synced.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def print_on_demand_sync_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: PrintOnDemandApi.print_on_demand_sync ...'
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PrintOnDemandApi.print_on_demand_sync, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling PrintOnDemandApi.print_on_demand_sync, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/print-on-demand/sync'
 
@@ -154,6 +252,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

@@ -9,7 +9,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## inventory_set
 
-> Object inventory_set(product_id, inventory_set_request)
+> Object inventory_set(product_id, inventory_set_request, opts)
 
 Set a product’s stock. 0 marks it sold out; null means unlimited.
 
@@ -30,10 +30,13 @@ end
 api_instance = LinkyHubApi::InventoryApi.new
 product_id = 'product_id_example' # String | 
 inventory_set_request = LinkyHubApi::InventorySetRequest.new({inventory: 37}) # InventorySetRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Set a product’s stock. 0 marks it sold out; null means unlimited.
-  result = api_instance.inventory_set(product_id, inventory_set_request)
+  result = api_instance.inventory_set(product_id, inventory_set_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling InventoryApi->inventory_set: #{e}"
@@ -44,12 +47,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> inventory_set_with_http_info(product_id, inventory_set_request)
+> <Array(Object, Integer, Hash)> inventory_set_with_http_info(product_id, inventory_set_request, opts)
 
 ```ruby
 begin
   # Set a product’s stock. 0 marks it sold out; null means unlimited.
-  data, status_code, headers = api_instance.inventory_set_with_http_info(product_id, inventory_set_request)
+  data, status_code, headers = api_instance.inventory_set_with_http_info(product_id, inventory_set_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -64,6 +67,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **product_id** | **String** |  |  |
 | **inventory_set_request** | [**InventorySetRequest**](InventorySetRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## social_connect
 
-> Object social_connect(social_connect_request)
+> Object social_connect(social_connect_request, opts)
 
 Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
 
@@ -32,10 +32,13 @@ end
 
 api_instance = LinkyHubApi::SocialApi.new
 social_connect_request = LinkyHubApi::SocialConnectRequest.new({platform: 'BLUESKY', handle: 'handle_example'}) # SocialConnectRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
-  result = api_instance.social_connect(social_connect_request)
+  result = api_instance.social_connect(social_connect_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling SocialApi->social_connect: #{e}"
@@ -46,12 +49,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> social_connect_with_http_info(social_connect_request)
+> <Array(Object, Integer, Hash)> social_connect_with_http_info(social_connect_request, opts)
 
 ```ruby
 begin
   # Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
-  data, status_code, headers = api_instance.social_connect_with_http_info(social_connect_request)
+  data, status_code, headers = api_instance.social_connect_with_http_info(social_connect_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -65,6 +68,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **social_connect_request** | [**SocialConnectRequest**](SocialConnectRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -82,7 +86,7 @@ end
 
 ## social_disconnect
 
-> Object social_disconnect(account_id)
+> Object social_disconnect(account_id, opts)
 
 Remove a connected account and its synced posts.
 
@@ -102,10 +106,13 @@ end
 
 api_instance = LinkyHubApi::SocialApi.new
 account_id = 'account_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Remove a connected account and its synced posts.
-  result = api_instance.social_disconnect(account_id)
+  result = api_instance.social_disconnect(account_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling SocialApi->social_disconnect: #{e}"
@@ -116,12 +123,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> social_disconnect_with_http_info(account_id)
+> <Array(Object, Integer, Hash)> social_disconnect_with_http_info(account_id, opts)
 
 ```ruby
 begin
   # Remove a connected account and its synced posts.
-  data, status_code, headers = api_instance.social_disconnect_with_http_info(account_id)
+  data, status_code, headers = api_instance.social_disconnect_with_http_info(account_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -135,6 +142,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **account_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -219,7 +227,7 @@ This endpoint does not need any parameter.
 
 ## social_sync
 
-> Object social_sync(account_id)
+> Object social_sync(account_id, opts)
 
 Refresh a connected account now. It also refreshes hourly on its own.
 
@@ -239,10 +247,13 @@ end
 
 api_instance = LinkyHubApi::SocialApi.new
 account_id = 'account_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Refresh a connected account now. It also refreshes hourly on its own.
-  result = api_instance.social_sync(account_id)
+  result = api_instance.social_sync(account_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling SocialApi->social_sync: #{e}"
@@ -253,12 +264,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> social_sync_with_http_info(account_id)
+> <Array(Object, Integer, Hash)> social_sync_with_http_info(account_id, opts)
 
 ```ruby
 begin
   # Refresh a connected account now. It also refreshes hourly on its own.
-  data, status_code, headers = api_instance.social_sync_with_http_info(account_id)
+  data, status_code, headers = api_instance.social_sync_with_http_info(account_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -272,6 +283,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **account_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

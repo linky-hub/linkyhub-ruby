@@ -22,6 +22,7 @@ module LinkyHubApi
     # Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
     # @param apps_create_request [AppsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def apps_create(apps_create_request, opts = {})
       data, _status_code, _headers = apps_create_with_http_info(apps_create_request, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
     # @param apps_create_request [AppsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def apps_create_with_http_info(apps_create_request, opts = {})
       if @api_client.config.debugging
@@ -40,6 +42,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && apps_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'apps_create_request' when calling AppsApi.apps_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/apps'
 
@@ -55,6 +65,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -88,6 +99,7 @@ module LinkyHubApi
     # Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
     # @param app_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def apps_delete(app_id, opts = {})
       data, _status_code, _headers = apps_delete_with_http_info(app_id, opts)
@@ -97,6 +109,7 @@ module LinkyHubApi
     # Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
     # @param app_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def apps_delete_with_http_info(app_id, opts = {})
       if @api_client.config.debugging
@@ -114,6 +127,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "app_id" when calling AppsApi.apps_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/apps/{appId}'.sub('{' + 'appId' + '}', CGI.escape(app_id.to_s))
 
@@ -124,6 +145,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -281,6 +303,7 @@ module LinkyHubApi
     # A new client secret, returned once. The old one keeps working for 24 hours.
     # @param app_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def apps_rotate_secret(app_id, opts = {})
       data, _status_code, _headers = apps_rotate_secret_with_http_info(app_id, opts)
@@ -290,6 +313,7 @@ module LinkyHubApi
     # A new client secret, returned once. The old one keeps working for 24 hours.
     # @param app_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def apps_rotate_secret_with_http_info(app_id, opts = {})
       if @api_client.config.debugging
@@ -307,6 +331,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "app_id" when calling AppsApi.apps_rotate_secret, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_rotate_secret, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_rotate_secret, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/apps/{appId}/rotate-secret'.sub('{' + 'appId' + '}', CGI.escape(app_id.to_s))
 
@@ -317,6 +349,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -350,6 +383,7 @@ module LinkyHubApi
     # Ask Linky Hub to review the app. Once approved, any creator can connect it.
     # @param app_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def apps_submit(app_id, opts = {})
       data, _status_code, _headers = apps_submit_with_http_info(app_id, opts)
@@ -359,6 +393,7 @@ module LinkyHubApi
     # Ask Linky Hub to review the app. Once approved, any creator can connect it.
     # @param app_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def apps_submit_with_http_info(app_id, opts = {})
       if @api_client.config.debugging
@@ -376,6 +411,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "app_id" when calling AppsApi.apps_submit, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_submit, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_submit, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/apps/{appId}/submit'.sub('{' + 'appId' + '}', CGI.escape(app_id.to_s))
 
@@ -386,6 +429,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -420,6 +464,7 @@ module LinkyHubApi
     # @param app_id [String] 
     # @param apps_update_request [AppsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def apps_update(app_id, apps_update_request, opts = {})
       data, _status_code, _headers = apps_update_with_http_info(app_id, apps_update_request, opts)
@@ -430,6 +475,7 @@ module LinkyHubApi
     # @param app_id [String] 
     # @param apps_update_request [AppsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def apps_update_with_http_info(app_id, apps_update_request, opts = {})
       if @api_client.config.debugging
@@ -451,6 +497,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && apps_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'apps_update_request' when calling AppsApi.apps_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/apps/{appId}'.sub('{' + 'appId' + '}', CGI.escape(app_id.to_s))
 
@@ -466,6 +520,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -499,6 +554,7 @@ module LinkyHubApi
     # Remove the app’s webhook. Deliveries stop.
     # @param app_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def apps_webhook_delete(app_id, opts = {})
       data, _status_code, _headers = apps_webhook_delete_with_http_info(app_id, opts)
@@ -508,6 +564,7 @@ module LinkyHubApi
     # Remove the app’s webhook. Deliveries stop.
     # @param app_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def apps_webhook_delete_with_http_info(app_id, opts = {})
       if @api_client.config.debugging
@@ -525,6 +582,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "app_id" when calling AppsApi.apps_webhook_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_webhook_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_webhook_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/apps/{appId}/webhook'.sub('{' + 'appId' + '}', CGI.escape(app_id.to_s))
 
@@ -535,6 +600,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -637,6 +703,7 @@ module LinkyHubApi
     # A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
     # @param app_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def apps_webhook_rotate_secret(app_id, opts = {})
       data, _status_code, _headers = apps_webhook_rotate_secret_with_http_info(app_id, opts)
@@ -646,6 +713,7 @@ module LinkyHubApi
     # A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
     # @param app_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def apps_webhook_rotate_secret_with_http_info(app_id, opts = {})
       if @api_client.config.debugging
@@ -663,6 +731,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "app_id" when calling AppsApi.apps_webhook_rotate_secret, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_webhook_rotate_secret, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_webhook_rotate_secret, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/apps/{appId}/webhook/rotate-secret'.sub('{' + 'appId' + '}', CGI.escape(app_id.to_s))
 
@@ -673,6 +749,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -707,6 +784,7 @@ module LinkyHubApi
     # @param app_id [String] 
     # @param apps_webhook_set_request [AppsWebhookSetRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def apps_webhook_set(app_id, apps_webhook_set_request, opts = {})
       data, _status_code, _headers = apps_webhook_set_with_http_info(app_id, apps_webhook_set_request, opts)
@@ -717,6 +795,7 @@ module LinkyHubApi
     # @param app_id [String] 
     # @param apps_webhook_set_request [AppsWebhookSetRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def apps_webhook_set_with_http_info(app_id, apps_webhook_set_request, opts = {})
       if @api_client.config.debugging
@@ -738,6 +817,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && apps_webhook_set_request.nil?
         fail ArgumentError, "Missing the required parameter 'apps_webhook_set_request' when calling AppsApi.apps_webhook_set"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_webhook_set, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_webhook_set, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/apps/{appId}/webhook'.sub('{' + 'appId' + '}', CGI.escape(app_id.to_s))
 
@@ -753,6 +840,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -786,6 +874,7 @@ module LinkyHubApi
     # Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
     # @param app_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def apps_webhook_test(app_id, opts = {})
       data, _status_code, _headers = apps_webhook_test_with_http_info(app_id, opts)
@@ -795,6 +884,7 @@ module LinkyHubApi
     # Send one signed &#x60;ping&#x60; event to the webhook URL, about your own account. The answer describes the delivery attempt.
     # @param app_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def apps_webhook_test_with_http_info(app_id, opts = {})
       if @api_client.config.debugging
@@ -812,6 +902,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "app_id" when calling AppsApi.apps_webhook_test, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_webhook_test, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling AppsApi.apps_webhook_test, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/apps/{appId}/webhook/test'.sub('{' + 'appId' + '}', CGI.escape(app_id.to_s))
 
@@ -822,6 +920,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

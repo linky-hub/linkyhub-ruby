@@ -16,7 +16,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## events_cancel
 
-> Object events_cancel(event_id)
+> Object events_cancel(event_id, opts)
 
 Mark an event cancelled. Use this instead of delete once people have registered.
 
@@ -36,10 +36,13 @@ end
 
 api_instance = LinkyHubApi::EventsApi.new
 event_id = 'event_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Mark an event cancelled. Use this instead of delete once people have registered.
-  result = api_instance.events_cancel(event_id)
+  result = api_instance.events_cancel(event_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling EventsApi->events_cancel: #{e}"
@@ -50,12 +53,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> events_cancel_with_http_info(event_id)
+> <Array(Object, Integer, Hash)> events_cancel_with_http_info(event_id, opts)
 
 ```ruby
 begin
   # Mark an event cancelled. Use this instead of delete once people have registered.
-  data, status_code, headers = api_instance.events_cancel_with_http_info(event_id)
+  data, status_code, headers = api_instance.events_cancel_with_http_info(event_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -69,6 +72,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **event_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -86,7 +90,7 @@ end
 
 ## events_create
 
-> Object events_create(events_create_request)
+> Object events_create(events_create_request, opts)
 
 Create an event. Drafts are private until published.
 
@@ -106,10 +110,13 @@ end
 
 api_instance = LinkyHubApi::EventsApi.new
 events_create_request = LinkyHubApi::EventsCreateRequest.new({title: 'title_example', slug: 'slug_example', starts_at: Time.now, ends_at: Time.now, timezone: 'timezone_example'}) # EventsCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Create an event. Drafts are private until published.
-  result = api_instance.events_create(events_create_request)
+  result = api_instance.events_create(events_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling EventsApi->events_create: #{e}"
@@ -120,12 +127,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> events_create_with_http_info(events_create_request)
+> <Array(Object, Integer, Hash)> events_create_with_http_info(events_create_request, opts)
 
 ```ruby
 begin
   # Create an event. Drafts are private until published.
-  data, status_code, headers = api_instance.events_create_with_http_info(events_create_request)
+  data, status_code, headers = api_instance.events_create_with_http_info(events_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -139,6 +146,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **events_create_request** | [**EventsCreateRequest**](EventsCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -156,7 +164,7 @@ end
 
 ## events_delete
 
-> Object events_delete(event_id)
+> Object events_delete(event_id, opts)
 
 Delete an event.
 
@@ -176,10 +184,13 @@ end
 
 api_instance = LinkyHubApi::EventsApi.new
 event_id = 'event_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Delete an event.
-  result = api_instance.events_delete(event_id)
+  result = api_instance.events_delete(event_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling EventsApi->events_delete: #{e}"
@@ -190,12 +201,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> events_delete_with_http_info(event_id)
+> <Array(Object, Integer, Hash)> events_delete_with_http_info(event_id, opts)
 
 ```ruby
 begin
   # Delete an event.
-  data, status_code, headers = api_instance.events_delete_with_http_info(event_id)
+  data, status_code, headers = api_instance.events_delete_with_http_info(event_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -209,6 +220,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **event_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -433,7 +445,7 @@ end
 
 ## events_status
 
-> Object events_status(event_id, events_status_request)
+> Object events_status(event_id, events_status_request, opts)
 
 Publish, go live, end or cancel an event, without resending its details.
 
@@ -454,10 +466,13 @@ end
 api_instance = LinkyHubApi::EventsApi.new
 event_id = 'event_id_example' # String | 
 events_status_request = LinkyHubApi::EventsStatusRequest.new({status: 'DRAFT'}) # EventsStatusRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Publish, go live, end or cancel an event, without resending its details.
-  result = api_instance.events_status(event_id, events_status_request)
+  result = api_instance.events_status(event_id, events_status_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling EventsApi->events_status: #{e}"
@@ -468,12 +483,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> events_status_with_http_info(event_id, events_status_request)
+> <Array(Object, Integer, Hash)> events_status_with_http_info(event_id, events_status_request, opts)
 
 ```ruby
 begin
   # Publish, go live, end or cancel an event, without resending its details.
-  data, status_code, headers = api_instance.events_status_with_http_info(event_id, events_status_request)
+  data, status_code, headers = api_instance.events_status_with_http_info(event_id, events_status_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -488,6 +503,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **event_id** | **String** |  |  |
 | **events_status_request** | [**EventsStatusRequest**](EventsStatusRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -505,7 +521,7 @@ end
 
 ## events_update
 
-> Object events_update(event_id, events_create_request)
+> Object events_update(event_id, events_create_request, opts)
 
 Replace an event’s details. Registrants see the change immediately.
 
@@ -526,10 +542,13 @@ end
 api_instance = LinkyHubApi::EventsApi.new
 event_id = 'event_id_example' # String | 
 events_create_request = LinkyHubApi::EventsCreateRequest.new({title: 'title_example', slug: 'slug_example', starts_at: Time.now, ends_at: Time.now, timezone: 'timezone_example'}) # EventsCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Replace an event’s details. Registrants see the change immediately.
-  result = api_instance.events_update(event_id, events_create_request)
+  result = api_instance.events_update(event_id, events_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling EventsApi->events_update: #{e}"
@@ -540,12 +559,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> events_update_with_http_info(event_id, events_create_request)
+> <Array(Object, Integer, Hash)> events_update_with_http_info(event_id, events_create_request, opts)
 
 ```ruby
 begin
   # Replace an event’s details. Registrants see the change immediately.
-  data, status_code, headers = api_instance.events_update_with_http_info(event_id, events_create_request)
+  data, status_code, headers = api_instance.events_update_with_http_info(event_id, events_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -560,6 +579,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **event_id** | **String** |  |  |
 | **events_create_request** | [**EventsCreateRequest**](EventsCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

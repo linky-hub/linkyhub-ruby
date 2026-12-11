@@ -92,6 +92,7 @@ module LinkyHubApi
     # @param team_id [String] 
     # @param teams_branding_update_request [TeamsBrandingUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def teams_branding_update(team_id, teams_branding_update_request, opts = {})
       data, _status_code, _headers = teams_branding_update_with_http_info(team_id, teams_branding_update_request, opts)
@@ -102,6 +103,7 @@ module LinkyHubApi
     # @param team_id [String] 
     # @param teams_branding_update_request [TeamsBrandingUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def teams_branding_update_with_http_info(team_id, teams_branding_update_request, opts = {})
       if @api_client.config.debugging
@@ -123,6 +125,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && teams_branding_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'teams_branding_update_request' when calling TeamsApi.teams_branding_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_branding_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_branding_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/teams/{teamId}/branding'.sub('{' + 'teamId' + '}', CGI.escape(team_id.to_s))
 
@@ -138,6 +148,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -171,6 +182,7 @@ module LinkyHubApi
     # Create a team, owned by the creator (Business).
     # @param teams_create_request [TeamsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def teams_create(teams_create_request, opts = {})
       data, _status_code, _headers = teams_create_with_http_info(teams_create_request, opts)
@@ -180,6 +192,7 @@ module LinkyHubApi
     # Create a team, owned by the creator (Business).
     # @param teams_create_request [TeamsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def teams_create_with_http_info(teams_create_request, opts = {})
       if @api_client.config.debugging
@@ -189,6 +202,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && teams_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'teams_create_request' when calling TeamsApi.teams_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/teams'
 
@@ -204,6 +225,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -237,6 +259,7 @@ module LinkyHubApi
     # Delete a team. Its profiles survive, detached from it.
     # @param team_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def teams_delete(team_id, opts = {})
       data, _status_code, _headers = teams_delete_with_http_info(team_id, opts)
@@ -246,6 +269,7 @@ module LinkyHubApi
     # Delete a team. Its profiles survive, detached from it.
     # @param team_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def teams_delete_with_http_info(team_id, opts = {})
       if @api_client.config.debugging
@@ -263,6 +287,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "team_id" when calling TeamsApi.teams_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/teams/{teamId}'.sub('{' + 'teamId' + '}', CGI.escape(team_id.to_s))
 
@@ -273,6 +305,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -376,6 +409,7 @@ module LinkyHubApi
     # @param team_id [String] 
     # @param teams_invites_create_request [TeamsInvitesCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def teams_invites_create(team_id, teams_invites_create_request, opts = {})
       data, _status_code, _headers = teams_invites_create_with_http_info(team_id, teams_invites_create_request, opts)
@@ -386,6 +420,7 @@ module LinkyHubApi
     # @param team_id [String] 
     # @param teams_invites_create_request [TeamsInvitesCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def teams_invites_create_with_http_info(team_id, teams_invites_create_request, opts = {})
       if @api_client.config.debugging
@@ -407,6 +442,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && teams_invites_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'teams_invites_create_request' when calling TeamsApi.teams_invites_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_invites_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_invites_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/teams/{teamId}/invites'.sub('{' + 'teamId' + '}', CGI.escape(team_id.to_s))
 
@@ -422,6 +465,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -456,6 +500,7 @@ module LinkyHubApi
     # @param team_id [String] 
     # @param invite_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def teams_invites_delete(team_id, invite_id, opts = {})
       data, _status_code, _headers = teams_invites_delete_with_http_info(team_id, invite_id, opts)
@@ -466,6 +511,7 @@ module LinkyHubApi
     # @param team_id [String] 
     # @param invite_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def teams_invites_delete_with_http_info(team_id, invite_id, opts = {})
       if @api_client.config.debugging
@@ -495,6 +541,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "invite_id" when calling TeamsApi.teams_invites_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_invites_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_invites_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/teams/{teamId}/invites/{inviteId}'.sub('{' + 'teamId' + '}', CGI.escape(team_id.to_s)).sub('{' + 'inviteId' + '}', CGI.escape(invite_id.to_s))
 
@@ -505,6 +559,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -594,6 +649,7 @@ module LinkyHubApi
     # @param team_id [String] 
     # @param member_user_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def teams_members_delete(team_id, member_user_id, opts = {})
       data, _status_code, _headers = teams_members_delete_with_http_info(team_id, member_user_id, opts)
@@ -604,6 +660,7 @@ module LinkyHubApi
     # @param team_id [String] 
     # @param member_user_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def teams_members_delete_with_http_info(team_id, member_user_id, opts = {})
       if @api_client.config.debugging
@@ -633,6 +690,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "member_user_id" when calling TeamsApi.teams_members_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_members_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_members_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/teams/{teamId}/members/{memberUserId}'.sub('{' + 'teamId' + '}', CGI.escape(team_id.to_s)).sub('{' + 'memberUserId' + '}', CGI.escape(member_user_id.to_s))
 
@@ -643,6 +708,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -678,6 +744,7 @@ module LinkyHubApi
     # @param member_user_id [String] 
     # @param teams_members_update_request [TeamsMembersUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def teams_members_update(team_id, member_user_id, teams_members_update_request, opts = {})
       data, _status_code, _headers = teams_members_update_with_http_info(team_id, member_user_id, teams_members_update_request, opts)
@@ -689,6 +756,7 @@ module LinkyHubApi
     # @param member_user_id [String] 
     # @param teams_members_update_request [TeamsMembersUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def teams_members_update_with_http_info(team_id, member_user_id, teams_members_update_request, opts = {})
       if @api_client.config.debugging
@@ -722,6 +790,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && teams_members_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'teams_members_update_request' when calling TeamsApi.teams_members_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_members_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_members_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/teams/{teamId}/members/{memberUserId}'.sub('{' + 'teamId' + '}', CGI.escape(team_id.to_s)).sub('{' + 'memberUserId' + '}', CGI.escape(member_user_id.to_s))
 
@@ -737,6 +813,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -771,6 +848,7 @@ module LinkyHubApi
     # @param team_id [String] 
     # @param teams_profiles_create_request [TeamsProfilesCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def teams_profiles_create(team_id, teams_profiles_create_request, opts = {})
       data, _status_code, _headers = teams_profiles_create_with_http_info(team_id, teams_profiles_create_request, opts)
@@ -781,6 +859,7 @@ module LinkyHubApi
     # @param team_id [String] 
     # @param teams_profiles_create_request [TeamsProfilesCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def teams_profiles_create_with_http_info(team_id, teams_profiles_create_request, opts = {})
       if @api_client.config.debugging
@@ -802,6 +881,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && teams_profiles_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'teams_profiles_create_request' when calling TeamsApi.teams_profiles_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_profiles_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_profiles_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/teams/{teamId}/profiles'.sub('{' + 'teamId' + '}', CGI.escape(team_id.to_s))
 
@@ -817,6 +904,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -920,6 +1008,7 @@ module LinkyHubApi
     # @param team_id [String] 
     # @param teams_create_request [TeamsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def teams_update(team_id, teams_create_request, opts = {})
       data, _status_code, _headers = teams_update_with_http_info(team_id, teams_create_request, opts)
@@ -930,6 +1019,7 @@ module LinkyHubApi
     # @param team_id [String] 
     # @param teams_create_request [TeamsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def teams_update_with_http_info(team_id, teams_create_request, opts = {})
       if @api_client.config.debugging
@@ -951,6 +1041,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && teams_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'teams_create_request' when calling TeamsApi.teams_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TeamsApi.teams_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/teams/{teamId}'.sub('{' + 'teamId' + '}', CGI.escape(team_id.to_s))
 
@@ -966,6 +1064,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

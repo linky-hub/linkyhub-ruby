@@ -90,7 +90,7 @@ end
 
 ## products_delete
 
-> Object products_delete(product_id)
+> Object products_delete(product_id, opts)
 
 Delete a product that has never sold, and its block. Sold products can only be deactivated.
 
@@ -110,10 +110,13 @@ end
 
 api_instance = LinkyHubApi::ProductsApi.new
 product_id = 'product_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Delete a product that has never sold, and its block. Sold products can only be deactivated.
-  result = api_instance.products_delete(product_id)
+  result = api_instance.products_delete(product_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ProductsApi->products_delete: #{e}"
@@ -124,12 +127,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> products_delete_with_http_info(product_id)
+> <Array(Object, Integer, Hash)> products_delete_with_http_info(product_id, opts)
 
 ```ruby
 begin
   # Delete a product that has never sold, and its block. Sold products can only be deactivated.
-  data, status_code, headers = api_instance.products_delete_with_http_info(product_id)
+  data, status_code, headers = api_instance.products_delete_with_http_info(product_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -143,6 +146,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **product_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -160,7 +164,7 @@ end
 
 ## products_files_add
 
-> Object products_files_add(product_id, file)
+> Object products_files_add(product_id, file, opts)
 
 Attach a file buyers receive after paying (multipart, part \"file\").
 
@@ -181,10 +185,13 @@ end
 api_instance = LinkyHubApi::ProductsApi.new
 product_id = 'product_id_example' # String | 
 file = 'file_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Attach a file buyers receive after paying (multipart, part \"file\").
-  result = api_instance.products_files_add(product_id, file)
+  result = api_instance.products_files_add(product_id, file, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ProductsApi->products_files_add: #{e}"
@@ -195,12 +202,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> products_files_add_with_http_info(product_id, file)
+> <Array(Object, Integer, Hash)> products_files_add_with_http_info(product_id, file, opts)
 
 ```ruby
 begin
   # Attach a file buyers receive after paying (multipart, part \"file\").
-  data, status_code, headers = api_instance.products_files_add_with_http_info(product_id, file)
+  data, status_code, headers = api_instance.products_files_add_with_http_info(product_id, file, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -215,6 +222,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **product_id** | **String** |  |  |
 | **file** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -232,7 +240,7 @@ end
 
 ## products_files_delete
 
-> Object products_files_delete(product_id, asset_id)
+> Object products_files_delete(product_id, asset_id, opts)
 
 Remove a delivered file. Buyers who already downloaded it keep their copy.
 
@@ -253,10 +261,13 @@ end
 api_instance = LinkyHubApi::ProductsApi.new
 product_id = 'product_id_example' # String | 
 asset_id = 'asset_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Remove a delivered file. Buyers who already downloaded it keep their copy.
-  result = api_instance.products_files_delete(product_id, asset_id)
+  result = api_instance.products_files_delete(product_id, asset_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ProductsApi->products_files_delete: #{e}"
@@ -267,12 +278,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> products_files_delete_with_http_info(product_id, asset_id)
+> <Array(Object, Integer, Hash)> products_files_delete_with_http_info(product_id, asset_id, opts)
 
 ```ruby
 begin
   # Remove a delivered file. Buyers who already downloaded it keep their copy.
-  data, status_code, headers = api_instance.products_files_delete_with_http_info(product_id, asset_id)
+  data, status_code, headers = api_instance.products_files_delete_with_http_info(product_id, asset_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -287,6 +298,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **product_id** | **String** |  |  |
 | **asset_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -452,7 +464,7 @@ end
 
 ## products_make_course
 
-> Object products_make_course(product_id)
+> Object products_make_course(product_id, opts)
 
 Turn a product into a course, so buyers get its lessons.
 
@@ -472,10 +484,13 @@ end
 
 api_instance = LinkyHubApi::ProductsApi.new
 product_id = 'product_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Turn a product into a course, so buyers get its lessons.
-  result = api_instance.products_make_course(product_id)
+  result = api_instance.products_make_course(product_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ProductsApi->products_make_course: #{e}"
@@ -486,12 +501,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> products_make_course_with_http_info(product_id)
+> <Array(Object, Integer, Hash)> products_make_course_with_http_info(product_id, opts)
 
 ```ruby
 begin
   # Turn a product into a course, so buyers get its lessons.
-  data, status_code, headers = api_instance.products_make_course_with_http_info(product_id)
+  data, status_code, headers = api_instance.products_make_course_with_http_info(product_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -505,6 +520,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **product_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -522,7 +538,7 @@ end
 
 ## products_update
 
-> <ProductsList200ResponseDataInner> products_update(product_id, products_update_request)
+> <ProductsList200ResponseDataInner> products_update(product_id, products_update_request, opts)
 
 Change a product. Only the fields sent change; images replace the whole gallery.
 
@@ -543,10 +559,13 @@ end
 api_instance = LinkyHubApi::ProductsApi.new
 product_id = 'product_id_example' # String | 
 products_update_request = LinkyHubApi::ProductsUpdateRequest.new # ProductsUpdateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Change a product. Only the fields sent change; images replace the whole gallery.
-  result = api_instance.products_update(product_id, products_update_request)
+  result = api_instance.products_update(product_id, products_update_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling ProductsApi->products_update: #{e}"
@@ -557,12 +576,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ProductsList200ResponseDataInner>, Integer, Hash)> products_update_with_http_info(product_id, products_update_request)
+> <Array(<ProductsList200ResponseDataInner>, Integer, Hash)> products_update_with_http_info(product_id, products_update_request, opts)
 
 ```ruby
 begin
   # Change a product. Only the fields sent change; images replace the whole gallery.
-  data, status_code, headers = api_instance.products_update_with_http_info(product_id, products_update_request)
+  data, status_code, headers = api_instance.products_update_with_http_info(product_id, products_update_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ProductsList200ResponseDataInner>
@@ -577,6 +596,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **product_id** | **String** |  |  |
 | **products_update_request** | [**ProductsUpdateRequest**](ProductsUpdateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

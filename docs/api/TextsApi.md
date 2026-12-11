@@ -16,7 +16,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## texts_create
 
-> Object texts_create(texts_create_request)
+> Object texts_create(texts_create_request, opts)
 
 Draft a text broadcast to the text list.
 
@@ -36,10 +36,13 @@ end
 
 api_instance = LinkyHubApi::TextsApi.new
 texts_create_request = LinkyHubApi::TextsCreateRequest.new({body: 'body_example'}) # TextsCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Draft a text broadcast to the text list.
-  result = api_instance.texts_create(texts_create_request)
+  result = api_instance.texts_create(texts_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TextsApi->texts_create: #{e}"
@@ -50,12 +53,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> texts_create_with_http_info(texts_create_request)
+> <Array(Object, Integer, Hash)> texts_create_with_http_info(texts_create_request, opts)
 
 ```ruby
 begin
   # Draft a text broadcast to the text list.
-  data, status_code, headers = api_instance.texts_create_with_http_info(texts_create_request)
+  data, status_code, headers = api_instance.texts_create_with_http_info(texts_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -69,6 +72,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **texts_create_request** | [**TextsCreateRequest**](TextsCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -86,7 +90,7 @@ end
 
 ## texts_delete
 
-> Object texts_delete(text_id)
+> Object texts_delete(text_id, opts)
 
 Delete a text broadcast that has not been sent. Sent ones stay as a record.
 
@@ -106,10 +110,13 @@ end
 
 api_instance = LinkyHubApi::TextsApi.new
 text_id = 'text_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Delete a text broadcast that has not been sent. Sent ones stay as a record.
-  result = api_instance.texts_delete(text_id)
+  result = api_instance.texts_delete(text_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TextsApi->texts_delete: #{e}"
@@ -120,12 +127,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> texts_delete_with_http_info(text_id)
+> <Array(Object, Integer, Hash)> texts_delete_with_http_info(text_id, opts)
 
 ```ruby
 begin
   # Delete a text broadcast that has not been sent. Sent ones stay as a record.
-  data, status_code, headers = api_instance.texts_delete_with_http_info(text_id)
+  data, status_code, headers = api_instance.texts_delete_with_http_info(text_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -139,6 +146,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **text_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -223,7 +231,7 @@ This endpoint does not need any parameter.
 
 ## texts_measure
 
-> Object texts_measure(texts_measure_request)
+> Object texts_measure(texts_measure_request, opts)
 
 How many SMS segments a message takes, before anything is saved.
 
@@ -243,10 +251,13 @@ end
 
 api_instance = LinkyHubApi::TextsApi.new
 texts_measure_request = LinkyHubApi::TextsMeasureRequest.new({body: 'body_example'}) # TextsMeasureRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # How many SMS segments a message takes, before anything is saved.
-  result = api_instance.texts_measure(texts_measure_request)
+  result = api_instance.texts_measure(texts_measure_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TextsApi->texts_measure: #{e}"
@@ -257,12 +268,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> texts_measure_with_http_info(texts_measure_request)
+> <Array(Object, Integer, Hash)> texts_measure_with_http_info(texts_measure_request, opts)
 
 ```ruby
 begin
   # How many SMS segments a message takes, before anything is saved.
-  data, status_code, headers = api_instance.texts_measure_with_http_info(texts_measure_request)
+  data, status_code, headers = api_instance.texts_measure_with_http_info(texts_measure_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -276,6 +287,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **texts_measure_request** | [**TextsMeasureRequest**](TextsMeasureRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -293,7 +305,7 @@ end
 
 ## texts_send
 
-> Object texts_send(text_id)
+> Object texts_send(text_id, opts)
 
 Send a drafted text broadcast through Hermetica.
 
@@ -313,10 +325,13 @@ end
 
 api_instance = LinkyHubApi::TextsApi.new
 text_id = 'text_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Send a drafted text broadcast through Hermetica.
-  result = api_instance.texts_send(text_id)
+  result = api_instance.texts_send(text_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TextsApi->texts_send: #{e}"
@@ -327,12 +342,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> texts_send_with_http_info(text_id)
+> <Array(Object, Integer, Hash)> texts_send_with_http_info(text_id, opts)
 
 ```ruby
 begin
   # Send a drafted text broadcast through Hermetica.
-  data, status_code, headers = api_instance.texts_send_with_http_info(text_id)
+  data, status_code, headers = api_instance.texts_send_with_http_info(text_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -346,6 +361,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **text_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -363,7 +379,7 @@ end
 
 ## texts_subscribers_create
 
-> Object texts_subscribers_create(texts_subscribers_create_request)
+> Object texts_subscribers_create(texts_subscribers_create_request, opts)
 
 Add a phone number to the text list, recording the consent wording the person agreed to.
 
@@ -383,10 +399,13 @@ end
 
 api_instance = LinkyHubApi::TextsApi.new
 texts_subscribers_create_request = LinkyHubApi::TextsSubscribersCreateRequest.new({phone: 'phone_example', consent_text: 'consent_text_example'}) # TextsSubscribersCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Add a phone number to the text list, recording the consent wording the person agreed to.
-  result = api_instance.texts_subscribers_create(texts_subscribers_create_request)
+  result = api_instance.texts_subscribers_create(texts_subscribers_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TextsApi->texts_subscribers_create: #{e}"
@@ -397,12 +416,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> texts_subscribers_create_with_http_info(texts_subscribers_create_request)
+> <Array(Object, Integer, Hash)> texts_subscribers_create_with_http_info(texts_subscribers_create_request, opts)
 
 ```ruby
 begin
   # Add a phone number to the text list, recording the consent wording the person agreed to.
-  data, status_code, headers = api_instance.texts_subscribers_create_with_http_info(texts_subscribers_create_request)
+  data, status_code, headers = api_instance.texts_subscribers_create_with_http_info(texts_subscribers_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -416,6 +435,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **texts_subscribers_create_request** | [**TextsSubscribersCreateRequest**](TextsSubscribersCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -500,7 +520,7 @@ This endpoint does not need any parameter.
 
 ## texts_subscribers_opt_out
 
-> Object texts_subscribers_opt_out(texts_subscribers_opt_out_request)
+> Object texts_subscribers_opt_out(texts_subscribers_opt_out_request, opts)
 
 Stop texting a number. Idempotent; the consent record is kept.
 
@@ -520,10 +540,13 @@ end
 
 api_instance = LinkyHubApi::TextsApi.new
 texts_subscribers_opt_out_request = LinkyHubApi::TextsSubscribersOptOutRequest.new({phone: 'phone_example'}) # TextsSubscribersOptOutRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Stop texting a number. Idempotent; the consent record is kept.
-  result = api_instance.texts_subscribers_opt_out(texts_subscribers_opt_out_request)
+  result = api_instance.texts_subscribers_opt_out(texts_subscribers_opt_out_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TextsApi->texts_subscribers_opt_out: #{e}"
@@ -534,12 +557,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> texts_subscribers_opt_out_with_http_info(texts_subscribers_opt_out_request)
+> <Array(Object, Integer, Hash)> texts_subscribers_opt_out_with_http_info(texts_subscribers_opt_out_request, opts)
 
 ```ruby
 begin
   # Stop texting a number. Idempotent; the consent record is kept.
-  data, status_code, headers = api_instance.texts_subscribers_opt_out_with_http_info(texts_subscribers_opt_out_request)
+  data, status_code, headers = api_instance.texts_subscribers_opt_out_with_http_info(texts_subscribers_opt_out_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -553,6 +576,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **texts_subscribers_opt_out_request** | [**TextsSubscribersOptOutRequest**](TextsSubscribersOptOutRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

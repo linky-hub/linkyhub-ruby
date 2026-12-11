@@ -132,6 +132,7 @@ module LinkyHubApi
     # Submit the page’s layout and look to the template gallery. Links and text are stripped first.
     # @param templates_submit_request [TemplatesSubmitRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def templates_submit(templates_submit_request, opts = {})
       data, _status_code, _headers = templates_submit_with_http_info(templates_submit_request, opts)
@@ -141,6 +142,7 @@ module LinkyHubApi
     # Submit the page’s layout and look to the template gallery. Links and text are stripped first.
     # @param templates_submit_request [TemplatesSubmitRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def templates_submit_with_http_info(templates_submit_request, opts = {})
       if @api_client.config.debugging
@@ -150,6 +152,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && templates_submit_request.nil?
         fail ArgumentError, "Missing the required parameter 'templates_submit_request' when calling TemplatesApi.templates_submit"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TemplatesApi.templates_submit, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TemplatesApi.templates_submit, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/templates/submissions'
 
@@ -165,6 +175,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -198,6 +209,7 @@ module LinkyHubApi
     # Withdraw a submission that is still waiting for review.
     # @param template_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def templates_withdraw(template_id, opts = {})
       data, _status_code, _headers = templates_withdraw_with_http_info(template_id, opts)
@@ -207,6 +219,7 @@ module LinkyHubApi
     # Withdraw a submission that is still waiting for review.
     # @param template_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def templates_withdraw_with_http_info(template_id, opts = {})
       if @api_client.config.debugging
@@ -224,6 +237,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "template_id" when calling TemplatesApi.templates_withdraw, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TemplatesApi.templates_withdraw, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TemplatesApi.templates_withdraw, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/templates/submissions/{templateId}'.sub('{' + 'templateId' + '}', CGI.escape(template_id.to_s))
 
@@ -234,6 +255,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

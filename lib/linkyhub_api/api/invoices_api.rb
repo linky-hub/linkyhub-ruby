@@ -22,6 +22,7 @@ module LinkyHubApi
     # Create a one-line draft invoice.
     # @param invoices_create_request [InvoicesCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def invoices_create(invoices_create_request, opts = {})
       data, _status_code, _headers = invoices_create_with_http_info(invoices_create_request, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Create a one-line draft invoice.
     # @param invoices_create_request [InvoicesCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def invoices_create_with_http_info(invoices_create_request, opts = {})
       if @api_client.config.debugging
@@ -40,6 +42,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && invoices_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'invoices_create_request' when calling InvoicesApi.invoices_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling InvoicesApi.invoices_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling InvoicesApi.invoices_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/invoices'
 
@@ -55,6 +65,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -88,6 +99,7 @@ module LinkyHubApi
     # Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
     # @param invoice_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def invoices_delete(invoice_id, opts = {})
       data, _status_code, _headers = invoices_delete_with_http_info(invoice_id, opts)
@@ -97,6 +109,7 @@ module LinkyHubApi
     # Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
     # @param invoice_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def invoices_delete_with_http_info(invoice_id, opts = {})
       if @api_client.config.debugging
@@ -114,6 +127,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "invoice_id" when calling InvoicesApi.invoices_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling InvoicesApi.invoices_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling InvoicesApi.invoices_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/invoices/{invoiceId}'.sub('{' + 'invoiceId' + '}', CGI.escape(invoice_id.to_s))
 
@@ -124,6 +145,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -282,6 +304,7 @@ module LinkyHubApi
     # @param invoice_id [String] 
     # @param invoices_replace_request [InvoicesReplaceRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def invoices_replace(invoice_id, invoices_replace_request, opts = {})
       data, _status_code, _headers = invoices_replace_with_http_info(invoice_id, invoices_replace_request, opts)
@@ -292,6 +315,7 @@ module LinkyHubApi
     # @param invoice_id [String] 
     # @param invoices_replace_request [InvoicesReplaceRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def invoices_replace_with_http_info(invoice_id, invoices_replace_request, opts = {})
       if @api_client.config.debugging
@@ -313,6 +337,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && invoices_replace_request.nil?
         fail ArgumentError, "Missing the required parameter 'invoices_replace_request' when calling InvoicesApi.invoices_replace"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling InvoicesApi.invoices_replace, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling InvoicesApi.invoices_replace, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/invoices/{invoiceId}'.sub('{' + 'invoiceId' + '}', CGI.escape(invoice_id.to_s))
 
@@ -328,6 +360,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -361,6 +394,7 @@ module LinkyHubApi
     # Mark an invoice sent and email the client its link.
     # @param invoice_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def invoices_send(invoice_id, opts = {})
       data, _status_code, _headers = invoices_send_with_http_info(invoice_id, opts)
@@ -370,6 +404,7 @@ module LinkyHubApi
     # Mark an invoice sent and email the client its link.
     # @param invoice_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def invoices_send_with_http_info(invoice_id, opts = {})
       if @api_client.config.debugging
@@ -387,6 +422,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "invoice_id" when calling InvoicesApi.invoices_send, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling InvoicesApi.invoices_send, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling InvoicesApi.invoices_send, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/invoices/{invoiceId}/send'.sub('{' + 'invoiceId' + '}', CGI.escape(invoice_id.to_s))
 
@@ -397,6 +440,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -431,6 +475,7 @@ module LinkyHubApi
     # @param invoice_id [String] 
     # @param invoices_update_request [InvoicesUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def invoices_update(invoice_id, invoices_update_request, opts = {})
       data, _status_code, _headers = invoices_update_with_http_info(invoice_id, invoices_update_request, opts)
@@ -441,6 +486,7 @@ module LinkyHubApi
     # @param invoice_id [String] 
     # @param invoices_update_request [InvoicesUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def invoices_update_with_http_info(invoice_id, invoices_update_request, opts = {})
       if @api_client.config.debugging
@@ -462,6 +508,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && invoices_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'invoices_update_request' when calling InvoicesApi.invoices_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling InvoicesApi.invoices_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling InvoicesApi.invoices_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/invoices/{invoiceId}'.sub('{' + 'invoiceId' + '}', CGI.escape(invoice_id.to_s))
 
@@ -477,6 +531,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

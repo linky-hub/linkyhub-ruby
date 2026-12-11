@@ -23,6 +23,7 @@ module LinkyHubApi
     # @param registration_id [String] 
     # @param registrations_attendance_request [RegistrationsAttendanceRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def registrations_attendance(registration_id, registrations_attendance_request, opts = {})
       data, _status_code, _headers = registrations_attendance_with_http_info(registration_id, registrations_attendance_request, opts)
@@ -33,6 +34,7 @@ module LinkyHubApi
     # @param registration_id [String] 
     # @param registrations_attendance_request [RegistrationsAttendanceRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def registrations_attendance_with_http_info(registration_id, registrations_attendance_request, opts = {})
       if @api_client.config.debugging
@@ -54,6 +56,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && registrations_attendance_request.nil?
         fail ArgumentError, "Missing the required parameter 'registrations_attendance_request' when calling RegistrationsApi.registrations_attendance"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling RegistrationsApi.registrations_attendance, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling RegistrationsApi.registrations_attendance, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/registrations/{registrationId}/attendance'.sub('{' + 'registrationId' + '}', CGI.escape(registration_id.to_s))
 
@@ -69,6 +79,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

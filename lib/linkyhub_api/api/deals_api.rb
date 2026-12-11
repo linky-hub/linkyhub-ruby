@@ -22,6 +22,7 @@ module LinkyHubApi
     # Start tracking a brand deal.
     # @param deals_create_request [DealsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def deals_create(deals_create_request, opts = {})
       data, _status_code, _headers = deals_create_with_http_info(deals_create_request, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Start tracking a brand deal.
     # @param deals_create_request [DealsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def deals_create_with_http_info(deals_create_request, opts = {})
       if @api_client.config.debugging
@@ -40,6 +42,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && deals_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'deals_create_request' when calling DealsApi.deals_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DealsApi.deals_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DealsApi.deals_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/deals'
 
@@ -55,6 +65,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -88,6 +99,7 @@ module LinkyHubApi
     # Delete a deal. An invoice raised from it stays.
     # @param deal_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def deals_delete(deal_id, opts = {})
       data, _status_code, _headers = deals_delete_with_http_info(deal_id, opts)
@@ -97,6 +109,7 @@ module LinkyHubApi
     # Delete a deal. An invoice raised from it stays.
     # @param deal_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def deals_delete_with_http_info(deal_id, opts = {})
       if @api_client.config.debugging
@@ -114,6 +127,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "deal_id" when calling DealsApi.deals_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DealsApi.deals_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DealsApi.deals_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/deals/{dealId}'.sub('{' + 'dealId' + '}', CGI.escape(deal_id.to_s))
 
@@ -124,6 +145,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -226,6 +248,7 @@ module LinkyHubApi
     # Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
     # @param deal_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def deals_invoice(deal_id, opts = {})
       data, _status_code, _headers = deals_invoice_with_http_info(deal_id, opts)
@@ -235,6 +258,7 @@ module LinkyHubApi
     # Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
     # @param deal_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def deals_invoice_with_http_info(deal_id, opts = {})
       if @api_client.config.debugging
@@ -252,6 +276,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "deal_id" when calling DealsApi.deals_invoice, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DealsApi.deals_invoice, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DealsApi.deals_invoice, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/deals/{dealId}/invoice'.sub('{' + 'dealId' + '}', CGI.escape(deal_id.to_s))
 
@@ -262,6 +294,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -351,6 +384,7 @@ module LinkyHubApi
     # @param deal_id [String] 
     # @param deals_notes_create_request [DealsNotesCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def deals_notes_create(deal_id, deals_notes_create_request, opts = {})
       data, _status_code, _headers = deals_notes_create_with_http_info(deal_id, deals_notes_create_request, opts)
@@ -361,6 +395,7 @@ module LinkyHubApi
     # @param deal_id [String] 
     # @param deals_notes_create_request [DealsNotesCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def deals_notes_create_with_http_info(deal_id, deals_notes_create_request, opts = {})
       if @api_client.config.debugging
@@ -382,6 +417,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && deals_notes_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'deals_notes_create_request' when calling DealsApi.deals_notes_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DealsApi.deals_notes_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DealsApi.deals_notes_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/deals/{dealId}/notes'.sub('{' + 'dealId' + '}', CGI.escape(deal_id.to_s))
 
@@ -397,6 +440,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -431,6 +475,7 @@ module LinkyHubApi
     # @param deal_id [String] 
     # @param deals_replace_request [DealsReplaceRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def deals_replace(deal_id, deals_replace_request, opts = {})
       data, _status_code, _headers = deals_replace_with_http_info(deal_id, deals_replace_request, opts)
@@ -441,6 +486,7 @@ module LinkyHubApi
     # @param deal_id [String] 
     # @param deals_replace_request [DealsReplaceRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def deals_replace_with_http_info(deal_id, deals_replace_request, opts = {})
       if @api_client.config.debugging
@@ -462,6 +508,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && deals_replace_request.nil?
         fail ArgumentError, "Missing the required parameter 'deals_replace_request' when calling DealsApi.deals_replace"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DealsApi.deals_replace, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DealsApi.deals_replace, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/deals/{dealId}'.sub('{' + 'dealId' + '}', CGI.escape(deal_id.to_s))
 
@@ -477,6 +531,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -511,6 +566,7 @@ module LinkyHubApi
     # @param deal_id [String] 
     # @param deals_update_request [DealsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def deals_update(deal_id, deals_update_request, opts = {})
       data, _status_code, _headers = deals_update_with_http_info(deal_id, deals_update_request, opts)
@@ -521,6 +577,7 @@ module LinkyHubApi
     # @param deal_id [String] 
     # @param deals_update_request [DealsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def deals_update_with_http_info(deal_id, deals_update_request, opts = {})
       if @api_client.config.debugging
@@ -542,6 +599,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && deals_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'deals_update_request' when calling DealsApi.deals_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DealsApi.deals_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DealsApi.deals_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/deals/{dealId}'.sub('{' + 'dealId' + '}', CGI.escape(deal_id.to_s))
 
@@ -557,6 +622,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

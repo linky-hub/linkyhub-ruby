@@ -146,7 +146,7 @@ This endpoint does not need any parameter.
 
 ## templates_submit
 
-> Object templates_submit(templates_submit_request)
+> Object templates_submit(templates_submit_request, opts)
 
 Submit the page’s layout and look to the template gallery. Links and text are stripped first.
 
@@ -166,10 +166,13 @@ end
 
 api_instance = LinkyHubApi::TemplatesApi.new
 templates_submit_request = LinkyHubApi::TemplatesSubmitRequest.new({name: 'name_example', description: 'description_example', category: 'CREATOR'}) # TemplatesSubmitRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Submit the page’s layout and look to the template gallery. Links and text are stripped first.
-  result = api_instance.templates_submit(templates_submit_request)
+  result = api_instance.templates_submit(templates_submit_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TemplatesApi->templates_submit: #{e}"
@@ -180,12 +183,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> templates_submit_with_http_info(templates_submit_request)
+> <Array(Object, Integer, Hash)> templates_submit_with_http_info(templates_submit_request, opts)
 
 ```ruby
 begin
   # Submit the page’s layout and look to the template gallery. Links and text are stripped first.
-  data, status_code, headers = api_instance.templates_submit_with_http_info(templates_submit_request)
+  data, status_code, headers = api_instance.templates_submit_with_http_info(templates_submit_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -199,6 +202,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **templates_submit_request** | [**TemplatesSubmitRequest**](TemplatesSubmitRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -216,7 +220,7 @@ end
 
 ## templates_withdraw
 
-> Object templates_withdraw(template_id)
+> Object templates_withdraw(template_id, opts)
 
 Withdraw a submission that is still waiting for review.
 
@@ -236,10 +240,13 @@ end
 
 api_instance = LinkyHubApi::TemplatesApi.new
 template_id = 'template_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Withdraw a submission that is still waiting for review.
-  result = api_instance.templates_withdraw(template_id)
+  result = api_instance.templates_withdraw(template_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TemplatesApi->templates_withdraw: #{e}"
@@ -250,12 +257,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> templates_withdraw_with_http_info(template_id)
+> <Array(Object, Integer, Hash)> templates_withdraw_with_http_info(template_id, opts)
 
 ```ruby
 begin
   # Withdraw a submission that is still waiting for review.
-  data, status_code, headers = api_instance.templates_withdraw_with_http_info(template_id)
+  data, status_code, headers = api_instance.templates_withdraw_with_http_info(template_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -269,6 +276,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **template_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

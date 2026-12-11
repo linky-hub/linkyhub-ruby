@@ -19,9 +19,95 @@ module LinkyHubApi
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
+    # Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+    # @param file [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @option opts [String] :family Echoed back, for customFonts.
+    # @return [Object]
+    def media_fonts(file, opts = {})
+      data, _status_code, _headers = media_fonts_with_http_info(file, opts)
+      data
+    end
+
+    # Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+    # @param file [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @option opts [String] :family Echoed back, for customFonts.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def media_fonts_with_http_info(file, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: MediaApi.media_fonts ...'
+      end
+      # verify the required parameter 'file' is set
+      if @api_client.config.client_side_validation && file.nil?
+        fail ArgumentError, "Missing the required parameter 'file' when calling MediaApi.media_fonts"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling MediaApi.media_fonts, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling MediaApi.media_fonts, the character length must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'family'].nil? && opts[:'family'].to_s.length > 40
+        fail ArgumentError, 'invalid value for "opts[:"family"]" when calling MediaApi.media_fonts, the character length must be smaller than or equal to 40.'
+      end
+
+      # resource path
+      local_var_path = '/media/fonts'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['multipart/form-data'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+      form_params['file'] = file
+      form_params['family'] = opts[:'family'] if !opts[:'family'].nil?
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"MediaApi.media_fonts",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: MediaApi#media_fonts\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Upload an image (multipart, part \"file\") and get a URL for product images or block settings.
     # @param file [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def media_upload(file, opts = {})
       data, _status_code, _headers = media_upload_with_http_info(file, opts)
@@ -31,6 +117,7 @@ module LinkyHubApi
     # Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings.
     # @param file [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def media_upload_with_http_info(file, opts = {})
       if @api_client.config.debugging
@@ -40,6 +127,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && file.nil?
         fail ArgumentError, "Missing the required parameter 'file' when calling MediaApi.media_upload"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling MediaApi.media_upload, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling MediaApi.media_upload, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/media'
 
@@ -55,6 +150,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -82,6 +178,120 @@ module LinkyHubApi
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: MediaApi#media_upload\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Upload a video (Pro) for a video background or block: multipart part \"file\" (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+    # @param file [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @option opts [Integer] :width Longest side of the output in px (default 720).
+    # @option opts [Float] :start Seconds to skip from the start.
+    # @option opts [Float] :duration Seconds to keep (max 120).
+    # @option opts [Boolean] :mute Drop the audio track.
+    # @return [Object]
+    def media_videos(file, opts = {})
+      data, _status_code, _headers = media_videos_with_http_info(file, opts)
+      data
+    end
+
+    # Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+    # @param file [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @option opts [Integer] :width Longest side of the output in px (default 720).
+    # @option opts [Float] :start Seconds to skip from the start.
+    # @option opts [Float] :duration Seconds to keep (max 120).
+    # @option opts [Boolean] :mute Drop the audio track.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def media_videos_with_http_info(file, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: MediaApi.media_videos ...'
+      end
+      # verify the required parameter 'file' is set
+      if @api_client.config.client_side_validation && file.nil?
+        fail ArgumentError, "Missing the required parameter 'file' when calling MediaApi.media_videos"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling MediaApi.media_videos, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling MediaApi.media_videos, the character length must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'width'].nil? && opts[:'width'] > 1920
+        fail ArgumentError, 'invalid value for "opts[:"width"]" when calling MediaApi.media_videos, must be smaller than or equal to 1920.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'width'].nil? && opts[:'width'] < 160
+        fail ArgumentError, 'invalid value for "opts[:"width"]" when calling MediaApi.media_videos, must be greater than or equal to 160.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'start'].nil? && opts[:'start'] > 3600
+        fail ArgumentError, 'invalid value for "opts[:"start"]" when calling MediaApi.media_videos, must be smaller than or equal to 3600.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'start'].nil? && opts[:'start'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"start"]" when calling MediaApi.media_videos, must be greater than or equal to 0.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'duration'].nil? && opts[:'duration'] > 120
+        fail ArgumentError, 'invalid value for "opts[:"duration"]" when calling MediaApi.media_videos, must be smaller than or equal to 120.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'duration'].nil? && opts[:'duration'] < 0.5
+        fail ArgumentError, 'invalid value for "opts[:"duration"]" when calling MediaApi.media_videos, must be greater than or equal to 0.5.'
+      end
+
+      # resource path
+      local_var_path = '/media/videos'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['multipart/form-data'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+      form_params['file'] = file
+      form_params['width'] = opts[:'width'] if !opts[:'width'].nil?
+      form_params['start'] = opts[:'start'] if !opts[:'start'].nil?
+      form_params['duration'] = opts[:'duration'] if !opts[:'duration'].nil?
+      form_params['mute'] = opts[:'mute'] if !opts[:'mute'].nil?
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"MediaApi.media_videos",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: MediaApi#media_videos\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

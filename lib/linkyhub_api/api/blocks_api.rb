@@ -23,6 +23,7 @@ module LinkyHubApi
     # @param block_id [String] 
     # @param blocks_audience_request [BlocksAudienceRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def blocks_audience(block_id, blocks_audience_request, opts = {})
       data, _status_code, _headers = blocks_audience_with_http_info(block_id, blocks_audience_request, opts)
@@ -33,6 +34,7 @@ module LinkyHubApi
     # @param block_id [String] 
     # @param blocks_audience_request [BlocksAudienceRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def blocks_audience_with_http_info(block_id, blocks_audience_request, opts = {})
       if @api_client.config.debugging
@@ -54,6 +56,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && blocks_audience_request.nil?
         fail ArgumentError, "Missing the required parameter 'blocks_audience_request' when calling BlocksApi.blocks_audience"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_audience, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_audience, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/blocks/{blockId}/audience'.sub('{' + 'blockId' + '}', CGI.escape(block_id.to_s))
 
@@ -69,6 +79,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -102,6 +113,7 @@ module LinkyHubApi
     # Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
     # @param block_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def blocks_connect_chat(block_id, opts = {})
       data, _status_code, _headers = blocks_connect_chat_with_http_info(block_id, opts)
@@ -111,6 +123,7 @@ module LinkyHubApi
     # Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
     # @param block_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def blocks_connect_chat_with_http_info(block_id, opts = {})
       if @api_client.config.debugging
@@ -128,6 +141,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "block_id" when calling BlocksApi.blocks_connect_chat, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_connect_chat, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_connect_chat, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/blocks/{blockId}/chat'.sub('{' + 'blockId' + '}', CGI.escape(block_id.to_s))
 
@@ -138,6 +159,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -172,6 +194,7 @@ module LinkyHubApi
     # @param page_id [String] 
     # @param blocks_create_request [BlocksCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def blocks_create(page_id, blocks_create_request, opts = {})
       data, _status_code, _headers = blocks_create_with_http_info(page_id, blocks_create_request, opts)
@@ -182,6 +205,7 @@ module LinkyHubApi
     # @param page_id [String] 
     # @param blocks_create_request [BlocksCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def blocks_create_with_http_info(page_id, blocks_create_request, opts = {})
       if @api_client.config.debugging
@@ -203,6 +227,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && blocks_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'blocks_create_request' when calling BlocksApi.blocks_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/pages/{pageId}/blocks'.sub('{' + 'pageId' + '}', CGI.escape(page_id.to_s))
 
@@ -218,6 +250,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -251,6 +284,7 @@ module LinkyHubApi
     # Remove a block. A product block takes its product with it.
     # @param block_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def blocks_delete(block_id, opts = {})
       data, _status_code, _headers = blocks_delete_with_http_info(block_id, opts)
@@ -260,6 +294,7 @@ module LinkyHubApi
     # Remove a block. A product block takes its product with it.
     # @param block_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def blocks_delete_with_http_info(block_id, opts = {})
       if @api_client.config.debugging
@@ -277,6 +312,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "block_id" when calling BlocksApi.blocks_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/blocks/{blockId}'.sub('{' + 'blockId' + '}', CGI.escape(block_id.to_s))
 
@@ -287,6 +330,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -320,6 +364,7 @@ module LinkyHubApi
     # Copy a block, placing the copy straight after it.
     # @param block_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def blocks_duplicate(block_id, opts = {})
       data, _status_code, _headers = blocks_duplicate_with_http_info(block_id, opts)
@@ -329,6 +374,7 @@ module LinkyHubApi
     # Copy a block, placing the copy straight after it.
     # @param block_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def blocks_duplicate_with_http_info(block_id, opts = {})
       if @api_client.config.debugging
@@ -346,6 +392,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "block_id" when calling BlocksApi.blocks_duplicate, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_duplicate, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_duplicate, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/blocks/{blockId}/duplicate'.sub('{' + 'blockId' + '}', CGI.escape(block_id.to_s))
 
@@ -356,6 +410,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -390,6 +445,7 @@ module LinkyHubApi
     # @param block_id [String] 
     # @param blocks_move_request [BlocksMoveRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def blocks_move(block_id, blocks_move_request, opts = {})
       data, _status_code, _headers = blocks_move_with_http_info(block_id, blocks_move_request, opts)
@@ -400,6 +456,7 @@ module LinkyHubApi
     # @param block_id [String] 
     # @param blocks_move_request [BlocksMoveRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def blocks_move_with_http_info(block_id, blocks_move_request, opts = {})
       if @api_client.config.debugging
@@ -421,6 +478,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && blocks_move_request.nil?
         fail ArgumentError, "Missing the required parameter 'blocks_move_request' when calling BlocksApi.blocks_move"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_move, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_move, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/blocks/{blockId}/move'.sub('{' + 'blockId' + '}', CGI.escape(block_id.to_s))
 
@@ -436,6 +501,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -470,6 +536,7 @@ module LinkyHubApi
     # @param block_id [String] 
     # @param blocks_password_request [BlocksPasswordRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def blocks_password(block_id, blocks_password_request, opts = {})
       data, _status_code, _headers = blocks_password_with_http_info(block_id, blocks_password_request, opts)
@@ -480,6 +547,7 @@ module LinkyHubApi
     # @param block_id [String] 
     # @param blocks_password_request [BlocksPasswordRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def blocks_password_with_http_info(block_id, blocks_password_request, opts = {})
       if @api_client.config.debugging
@@ -501,6 +569,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && blocks_password_request.nil?
         fail ArgumentError, "Missing the required parameter 'blocks_password_request' when calling BlocksApi.blocks_password"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_password, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_password, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/blocks/{blockId}/password'.sub('{' + 'blockId' + '}', CGI.escape(block_id.to_s))
 
@@ -516,6 +592,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -546,10 +623,157 @@ module LinkyHubApi
       return data, status_code, headers
     end
 
+    # Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \"grid2\" } }) checked against the block’s schema. null clears it.
+    # @param block_id [String] 
+    # @param blocks_style_request [BlocksStyleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Object]
+    def blocks_style(block_id, blocks_style_request, opts = {})
+      data, _status_code, _headers = blocks_style_with_http_info(block_id, blocks_style_request, opts)
+      data
+    end
+
+    # Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it.
+    # @param block_id [String] 
+    # @param blocks_style_request [BlocksStyleRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def blocks_style_with_http_info(block_id, blocks_style_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BlocksApi.blocks_style ...'
+      end
+      # verify the required parameter 'block_id' is set
+      if @api_client.config.client_side_validation && block_id.nil?
+        fail ArgumentError, "Missing the required parameter 'block_id' when calling BlocksApi.blocks_style"
+      end
+      if @api_client.config.client_side_validation && block_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "block_id" when calling BlocksApi.blocks_style, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && block_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "block_id" when calling BlocksApi.blocks_style, the character length must be greater than or equal to 1.'
+      end
+
+      # verify the required parameter 'blocks_style_request' is set
+      if @api_client.config.client_side_validation && blocks_style_request.nil?
+        fail ArgumentError, "Missing the required parameter 'blocks_style_request' when calling BlocksApi.blocks_style"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_style, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_style, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/blocks/{blockId}/style'.sub('{' + 'blockId' + '}', CGI.escape(block_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(blocks_style_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"BlocksApi.blocks_style",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BlocksApi#blocks_style\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+    # @param [Hash] opts the optional parameters
+    # @return [Object]
+    def blocks_types(opts = {})
+      data, _status_code, _headers = blocks_types_with_http_info(opts)
+      data
+    end
+
+    # Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def blocks_types_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BlocksApi.blocks_types ...'
+      end
+      # resource path
+      local_var_path = '/block-types'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"BlocksApi.blocks_types",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BlocksApi#blocks_types\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Change a block’s settings, hide or show it, or schedule when it is visible.
     # @param block_id [String] 
     # @param blocks_update_request [BlocksUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def blocks_update(block_id, blocks_update_request, opts = {})
       data, _status_code, _headers = blocks_update_with_http_info(block_id, blocks_update_request, opts)
@@ -560,6 +784,7 @@ module LinkyHubApi
     # @param block_id [String] 
     # @param blocks_update_request [BlocksUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def blocks_update_with_http_info(block_id, blocks_update_request, opts = {})
       if @api_client.config.debugging
@@ -581,6 +806,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && blocks_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'blocks_update_request' when calling BlocksApi.blocks_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BlocksApi.blocks_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/blocks/{blockId}'.sub('{' + 'blockId' + '}', CGI.escape(block_id.to_s))
 
@@ -596,6 +829,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

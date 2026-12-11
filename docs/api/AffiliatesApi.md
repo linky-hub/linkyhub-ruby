@@ -80,7 +80,7 @@ This endpoint does not need any parameter.
 
 ## affiliates_mark_paid
 
-> Object affiliates_mark_paid(affiliate_id)
+> Object affiliates_mark_paid(affiliate_id, opts)
 
 Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
 
@@ -100,10 +100,13 @@ end
 
 api_instance = LinkyHubApi::AffiliatesApi.new
 affiliate_id = 'affiliate_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
-  result = api_instance.affiliates_mark_paid(affiliate_id)
+  result = api_instance.affiliates_mark_paid(affiliate_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AffiliatesApi->affiliates_mark_paid: #{e}"
@@ -114,12 +117,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> affiliates_mark_paid_with_http_info(affiliate_id)
+> <Array(Object, Integer, Hash)> affiliates_mark_paid_with_http_info(affiliate_id, opts)
 
 ```ruby
 begin
   # Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
-  data, status_code, headers = api_instance.affiliates_mark_paid_with_http_info(affiliate_id)
+  data, status_code, headers = api_instance.affiliates_mark_paid_with_http_info(affiliate_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -133,6 +136,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **affiliate_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -217,7 +221,7 @@ This endpoint does not need any parameter.
 
 ## affiliates_program_set
 
-> Object affiliates_program_set(affiliates_program_set_request)
+> Object affiliates_program_set(affiliates_program_set_request, opts)
 
 Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
 
@@ -237,10 +241,13 @@ end
 
 api_instance = LinkyHubApi::AffiliatesApi.new
 affiliates_program_set_request = LinkyHubApi::AffiliatesProgramSetRequest.new({commission_percent: 37, cookie_days: 37, requires_approval: false, is_active: false}) # AffiliatesProgramSetRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
-  result = api_instance.affiliates_program_set(affiliates_program_set_request)
+  result = api_instance.affiliates_program_set(affiliates_program_set_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AffiliatesApi->affiliates_program_set: #{e}"
@@ -251,12 +258,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> affiliates_program_set_with_http_info(affiliates_program_set_request)
+> <Array(Object, Integer, Hash)> affiliates_program_set_with_http_info(affiliates_program_set_request, opts)
 
 ```ruby
 begin
   # Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
-  data, status_code, headers = api_instance.affiliates_program_set_with_http_info(affiliates_program_set_request)
+  data, status_code, headers = api_instance.affiliates_program_set_with_http_info(affiliates_program_set_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -270,6 +277,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **affiliates_program_set_request** | [**AffiliatesProgramSetRequest**](AffiliatesProgramSetRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -287,7 +295,7 @@ end
 
 ## affiliates_update
 
-> Object affiliates_update(affiliate_id, affiliates_update_request)
+> Object affiliates_update(affiliate_id, affiliates_update_request, opts)
 
 Approve, reject or suspend an affiliate.
 
@@ -308,10 +316,13 @@ end
 api_instance = LinkyHubApi::AffiliatesApi.new
 affiliate_id = 'affiliate_id_example' # String | 
 affiliates_update_request = LinkyHubApi::AffiliatesUpdateRequest.new({status: 'APPROVED'}) # AffiliatesUpdateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Approve, reject or suspend an affiliate.
-  result = api_instance.affiliates_update(affiliate_id, affiliates_update_request)
+  result = api_instance.affiliates_update(affiliate_id, affiliates_update_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AffiliatesApi->affiliates_update: #{e}"
@@ -322,12 +333,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> affiliates_update_with_http_info(affiliate_id, affiliates_update_request)
+> <Array(Object, Integer, Hash)> affiliates_update_with_http_info(affiliate_id, affiliates_update_request, opts)
 
 ```ruby
 begin
   # Approve, reject or suspend an affiliate.
-  data, status_code, headers = api_instance.affiliates_update_with_http_info(affiliate_id, affiliates_update_request)
+  data, status_code, headers = api_instance.affiliates_update_with_http_info(affiliate_id, affiliates_update_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -342,6 +353,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **affiliate_id** | **String** |  |  |
 | **affiliates_update_request** | [**AffiliatesUpdateRequest**](AffiliatesUpdateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

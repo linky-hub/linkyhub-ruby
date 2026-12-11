@@ -21,6 +21,7 @@ module LinkyHubApi
     end
     # Remove the avatar.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def profile_avatar_delete(opts = {})
       data, _status_code, _headers = profile_avatar_delete_with_http_info(opts)
@@ -29,11 +30,20 @@ module LinkyHubApi
 
     # Remove the avatar.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def profile_avatar_delete_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ProfileApi.profile_avatar_delete ...'
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProfileApi.profile_avatar_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProfileApi.profile_avatar_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/me/avatar'
 
@@ -44,6 +54,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -77,6 +88,7 @@ module LinkyHubApi
     # Replace the avatar (multipart, part \"file\").
     # @param file [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def profile_avatar_upload(file, opts = {})
       data, _status_code, _headers = profile_avatar_upload_with_http_info(file, opts)
@@ -86,6 +98,7 @@ module LinkyHubApi
     # Replace the avatar (multipart, part \&quot;file\&quot;).
     # @param file [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def profile_avatar_upload_with_http_info(file, opts = {})
       if @api_client.config.debugging
@@ -95,6 +108,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && file.nil?
         fail ArgumentError, "Missing the required parameter 'file' when calling ProfileApi.profile_avatar_upload"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProfileApi.profile_avatar_upload, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProfileApi.profile_avatar_upload, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/me/avatar'
 
@@ -110,6 +131,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -254,6 +276,7 @@ module LinkyHubApi
     # Change the timezone or language. Name, bio and social links are PATCH /me.
     # @param profile_settings_update_request [ProfileSettingsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def profile_settings_update(profile_settings_update_request, opts = {})
       data, _status_code, _headers = profile_settings_update_with_http_info(profile_settings_update_request, opts)
@@ -263,6 +286,7 @@ module LinkyHubApi
     # Change the timezone or language. Name, bio and social links are PATCH /me.
     # @param profile_settings_update_request [ProfileSettingsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def profile_settings_update_with_http_info(profile_settings_update_request, opts = {})
       if @api_client.config.debugging
@@ -272,6 +296,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && profile_settings_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'profile_settings_update_request' when calling ProfileApi.profile_settings_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProfileApi.profile_settings_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProfileApi.profile_settings_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/me/settings'
 
@@ -287,6 +319,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -320,6 +353,7 @@ module LinkyHubApi
     # Change the display name, bio or social links. Social links replace the whole set.
     # @param profile_update_request [ProfileUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def profile_update(profile_update_request, opts = {})
       data, _status_code, _headers = profile_update_with_http_info(profile_update_request, opts)
@@ -329,6 +363,7 @@ module LinkyHubApi
     # Change the display name, bio or social links. Social links replace the whole set.
     # @param profile_update_request [ProfileUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def profile_update_with_http_info(profile_update_request, opts = {})
       if @api_client.config.debugging
@@ -338,6 +373,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && profile_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'profile_update_request' when calling ProfileApi.profile_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProfileApi.profile_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProfileApi.profile_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/me'
 
@@ -353,6 +396,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -456,6 +500,7 @@ module LinkyHubApi
     # Change the username. The page moves to the new address and old links to it stop working.
     # @param profile_username_update_request [ProfileUsernameUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def profile_username_update(profile_username_update_request, opts = {})
       data, _status_code, _headers = profile_username_update_with_http_info(profile_username_update_request, opts)
@@ -465,6 +510,7 @@ module LinkyHubApi
     # Change the username. The page moves to the new address and old links to it stop working.
     # @param profile_username_update_request [ProfileUsernameUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def profile_username_update_with_http_info(profile_username_update_request, opts = {})
       if @api_client.config.debugging
@@ -474,6 +520,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && profile_username_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'profile_username_update_request' when calling ProfileApi.profile_username_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProfileApi.profile_username_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling ProfileApi.profile_username_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/me/username'
 
@@ -489,6 +543,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

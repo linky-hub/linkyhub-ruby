@@ -29,6 +29,8 @@ module LinkyHubApi
 
     attr_accessor :font_source
 
+    attr_accessor :typography
+
     attr_accessor :layout
 
     attr_accessor :button_style
@@ -42,6 +44,12 @@ module LinkyHubApi
     attr_accessor :background_video_url
 
     attr_accessor :background_config
+
+    attr_accessor :motion
+
+    attr_accessor :responsive
+
+    attr_accessor :components
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -75,13 +83,17 @@ module LinkyHubApi
         :'secondary_color' => :'secondaryColor',
         :'font_family' => :'fontFamily',
         :'font_source' => :'fontSource',
+        :'typography' => :'typography',
         :'layout' => :'layout',
         :'button_style' => :'buttonStyle',
         :'button_radius' => :'buttonRadius',
         :'background_type' => :'backgroundType',
         :'background_image_url' => :'backgroundImageUrl',
         :'background_video_url' => :'backgroundVideoUrl',
-        :'background_config' => :'backgroundConfig'
+        :'background_config' => :'backgroundConfig',
+        :'motion' => :'motion',
+        :'responsive' => :'responsive',
+        :'components' => :'components'
       }
     end
 
@@ -105,13 +117,17 @@ module LinkyHubApi
         :'secondary_color' => :'String',
         :'font_family' => :'String',
         :'font_source' => :'String',
+        :'typography' => :'PagesThemeRequestThemeTypography',
         :'layout' => :'String',
         :'button_style' => :'String',
         :'button_radius' => :'Integer',
         :'background_type' => :'String',
         :'background_image_url' => :'String',
         :'background_video_url' => :'String',
-        :'background_config' => :'Object'
+        :'background_config' => :'Object',
+        :'motion' => :'PagesThemeRequestThemeMotion',
+        :'responsive' => :'PagesThemeRequestThemeResponsive',
+        :'components' => :'PagesThemeRequestThemeComponents'
       }
     end
 
@@ -181,6 +197,10 @@ module LinkyHubApi
         self.font_source = nil
       end
 
+      if attributes.key?(:'typography')
+        self.typography = attributes[:'typography']
+      end
+
       if attributes.key?(:'layout')
         self.layout = attributes[:'layout']
       else
@@ -215,6 +235,18 @@ module LinkyHubApi
 
       if attributes.key?(:'background_config')
         self.background_config = attributes[:'background_config']
+      end
+
+      if attributes.key?(:'motion')
+        self.motion = attributes[:'motion']
+      end
+
+      if attributes.key?(:'responsive')
+        self.responsive = attributes[:'responsive']
+      end
+
+      if attributes.key?(:'components')
+        self.components = attributes[:'components']
       end
     end
 
@@ -302,7 +334,7 @@ module LinkyHubApi
       return false if @font_family.nil?
       return false if @font_family.to_s.length > 40
       return false if @font_source.nil?
-      font_source_validator = EnumAttributeValidator.new('String', ["system", "google"])
+      font_source_validator = EnumAttributeValidator.new('String', ["system", "google", "custom"])
       return false unless font_source_validator.valid?(@font_source)
       return false if @layout.nil?
       layout_validator = EnumAttributeValidator.new('String', ["CENTERED", "LEFT_ALIGNED", "CARD", "MINIMAL", "FULL_WIDTH"])
@@ -388,7 +420,7 @@ module LinkyHubApi
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] font_source Object to be assigned
     def font_source=(font_source)
-      validator = EnumAttributeValidator.new('String', ["system", "google"])
+      validator = EnumAttributeValidator.new('String', ["system", "google", "custom"])
       unless validator.valid?(font_source)
         fail ArgumentError, "invalid value for \"font_source\", must be one of #{validator.allowable_values}."
       end
@@ -475,13 +507,17 @@ module LinkyHubApi
           secondary_color == o.secondary_color &&
           font_family == o.font_family &&
           font_source == o.font_source &&
+          typography == o.typography &&
           layout == o.layout &&
           button_style == o.button_style &&
           button_radius == o.button_radius &&
           background_type == o.background_type &&
           background_image_url == o.background_image_url &&
           background_video_url == o.background_video_url &&
-          background_config == o.background_config
+          background_config == o.background_config &&
+          motion == o.motion &&
+          responsive == o.responsive &&
+          components == o.components
     end
 
     # @see the `==` method
@@ -493,7 +529,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [background_color, text_color, button_color, accent_color, secondary_color, font_family, font_source, layout, button_style, button_radius, background_type, background_image_url, background_video_url, background_config].hash
+      [background_color, text_color, button_color, accent_color, secondary_color, font_family, font_source, typography, layout, button_style, button_radius, background_type, background_image_url, background_video_url, background_config, motion, responsive, components].hash
     end
 
     # Builds the object from hash

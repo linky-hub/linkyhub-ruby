@@ -22,6 +22,7 @@ module LinkyHubApi
     # Stop a broadcast that has not started going out.
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def broadcasts_cancel(broadcast_id, opts = {})
       data, _status_code, _headers = broadcasts_cancel_with_http_info(broadcast_id, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Stop a broadcast that has not started going out.
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def broadcasts_cancel_with_http_info(broadcast_id, opts = {})
       if @api_client.config.debugging
@@ -48,6 +50,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "broadcast_id" when calling BroadcastsApi.broadcasts_cancel, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BroadcastsApi.broadcasts_cancel, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BroadcastsApi.broadcasts_cancel, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/broadcasts/{broadcastId}/cancel'.sub('{' + 'broadcastId' + '}', CGI.escape(broadcast_id.to_s))
 
@@ -58,6 +68,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -91,6 +102,7 @@ module LinkyHubApi
     # Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
     # @param broadcasts_create_request [BroadcastsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def broadcasts_create(broadcasts_create_request, opts = {})
       data, _status_code, _headers = broadcasts_create_with_http_info(broadcasts_create_request, opts)
@@ -100,6 +112,7 @@ module LinkyHubApi
     # Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
     # @param broadcasts_create_request [BroadcastsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def broadcasts_create_with_http_info(broadcasts_create_request, opts = {})
       if @api_client.config.debugging
@@ -109,6 +122,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && broadcasts_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'broadcasts_create_request' when calling BroadcastsApi.broadcasts_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BroadcastsApi.broadcasts_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BroadcastsApi.broadcasts_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/broadcasts'
 
@@ -124,6 +145,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -282,6 +304,7 @@ module LinkyHubApi
     # @param broadcast_id [String] 
     # @param broadcasts_schedule_request [BroadcastsScheduleRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def broadcasts_schedule(broadcast_id, broadcasts_schedule_request, opts = {})
       data, _status_code, _headers = broadcasts_schedule_with_http_info(broadcast_id, broadcasts_schedule_request, opts)
@@ -292,6 +315,7 @@ module LinkyHubApi
     # @param broadcast_id [String] 
     # @param broadcasts_schedule_request [BroadcastsScheduleRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def broadcasts_schedule_with_http_info(broadcast_id, broadcasts_schedule_request, opts = {})
       if @api_client.config.debugging
@@ -313,6 +337,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && broadcasts_schedule_request.nil?
         fail ArgumentError, "Missing the required parameter 'broadcasts_schedule_request' when calling BroadcastsApi.broadcasts_schedule"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BroadcastsApi.broadcasts_schedule, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BroadcastsApi.broadcasts_schedule, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/broadcasts/{broadcastId}/schedule'.sub('{' + 'broadcastId' + '}', CGI.escape(broadcast_id.to_s))
 
@@ -328,6 +360,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -361,6 +394,7 @@ module LinkyHubApi
     # Email a broadcast to the creator’s own address only, marked as a test.
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def broadcasts_test(broadcast_id, opts = {})
       data, _status_code, _headers = broadcasts_test_with_http_info(broadcast_id, opts)
@@ -370,6 +404,7 @@ module LinkyHubApi
     # Email a broadcast to the creator’s own address only, marked as a test.
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def broadcasts_test_with_http_info(broadcast_id, opts = {})
       if @api_client.config.debugging
@@ -387,6 +422,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "broadcast_id" when calling BroadcastsApi.broadcasts_test, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BroadcastsApi.broadcasts_test, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BroadcastsApi.broadcasts_test, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/broadcasts/{broadcastId}/test'.sub('{' + 'broadcastId' + '}', CGI.escape(broadcast_id.to_s))
 
@@ -397,6 +440,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -431,6 +475,7 @@ module LinkyHubApi
     # @param broadcast_id [String] 
     # @param broadcasts_update_request [BroadcastsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def broadcasts_update(broadcast_id, broadcasts_update_request, opts = {})
       data, _status_code, _headers = broadcasts_update_with_http_info(broadcast_id, broadcasts_update_request, opts)
@@ -441,6 +486,7 @@ module LinkyHubApi
     # @param broadcast_id [String] 
     # @param broadcasts_update_request [BroadcastsUpdateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def broadcasts_update_with_http_info(broadcast_id, broadcasts_update_request, opts = {})
       if @api_client.config.debugging
@@ -462,6 +508,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && broadcasts_update_request.nil?
         fail ArgumentError, "Missing the required parameter 'broadcasts_update_request' when calling BroadcastsApi.broadcasts_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BroadcastsApi.broadcasts_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BroadcastsApi.broadcasts_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/broadcasts/{broadcastId}'.sub('{' + 'broadcastId' + '}', CGI.escape(broadcast_id.to_s))
 
@@ -477,6 +531,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

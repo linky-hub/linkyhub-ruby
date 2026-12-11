@@ -20,7 +20,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## apps_create
 
-> Object apps_create(apps_create_request)
+> Object apps_create(apps_create_request, opts)
 
 Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
 
@@ -37,10 +37,13 @@ end
 
 api_instance = LinkyHubApi::AppsApi.new
 apps_create_request = LinkyHubApi::AppsCreateRequest.new({slug: 'slug_example', name: 'name_example', homepage_url: 'homepage_url_example', redirect_uris: ['redirect_uris_example'], scopes: ['profile:read'], accept_terms: 3.56}) # AppsCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
-  result = api_instance.apps_create(apps_create_request)
+  result = api_instance.apps_create(apps_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AppsApi->apps_create: #{e}"
@@ -51,12 +54,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> apps_create_with_http_info(apps_create_request)
+> <Array(Object, Integer, Hash)> apps_create_with_http_info(apps_create_request, opts)
 
 ```ruby
 begin
   # Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
-  data, status_code, headers = api_instance.apps_create_with_http_info(apps_create_request)
+  data, status_code, headers = api_instance.apps_create_with_http_info(apps_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -70,6 +73,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **apps_create_request** | [**AppsCreateRequest**](AppsCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -87,7 +91,7 @@ end
 
 ## apps_delete
 
-> Object apps_delete(app_id)
+> Object apps_delete(app_id, opts)
 
 Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
 
@@ -104,10 +108,13 @@ end
 
 api_instance = LinkyHubApi::AppsApi.new
 app_id = 'app_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
-  result = api_instance.apps_delete(app_id)
+  result = api_instance.apps_delete(app_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AppsApi->apps_delete: #{e}"
@@ -118,12 +125,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> apps_delete_with_http_info(app_id)
+> <Array(Object, Integer, Hash)> apps_delete_with_http_info(app_id, opts)
 
 ```ruby
 begin
   # Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
-  data, status_code, headers = api_instance.apps_delete_with_http_info(app_id)
+  data, status_code, headers = api_instance.apps_delete_with_http_info(app_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -137,6 +144,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **app_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -285,7 +293,7 @@ This endpoint does not need any parameter.
 
 ## apps_rotate_secret
 
-> Object apps_rotate_secret(app_id)
+> Object apps_rotate_secret(app_id, opts)
 
 A new client secret, returned once. The old one keeps working for 24 hours.
 
@@ -302,10 +310,13 @@ end
 
 api_instance = LinkyHubApi::AppsApi.new
 app_id = 'app_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # A new client secret, returned once. The old one keeps working for 24 hours.
-  result = api_instance.apps_rotate_secret(app_id)
+  result = api_instance.apps_rotate_secret(app_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AppsApi->apps_rotate_secret: #{e}"
@@ -316,12 +327,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> apps_rotate_secret_with_http_info(app_id)
+> <Array(Object, Integer, Hash)> apps_rotate_secret_with_http_info(app_id, opts)
 
 ```ruby
 begin
   # A new client secret, returned once. The old one keeps working for 24 hours.
-  data, status_code, headers = api_instance.apps_rotate_secret_with_http_info(app_id)
+  data, status_code, headers = api_instance.apps_rotate_secret_with_http_info(app_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -335,6 +346,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **app_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -352,7 +364,7 @@ end
 
 ## apps_submit
 
-> Object apps_submit(app_id)
+> Object apps_submit(app_id, opts)
 
 Ask Linky Hub to review the app. Once approved, any creator can connect it.
 
@@ -369,10 +381,13 @@ end
 
 api_instance = LinkyHubApi::AppsApi.new
 app_id = 'app_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Ask Linky Hub to review the app. Once approved, any creator can connect it.
-  result = api_instance.apps_submit(app_id)
+  result = api_instance.apps_submit(app_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AppsApi->apps_submit: #{e}"
@@ -383,12 +398,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> apps_submit_with_http_info(app_id)
+> <Array(Object, Integer, Hash)> apps_submit_with_http_info(app_id, opts)
 
 ```ruby
 begin
   # Ask Linky Hub to review the app. Once approved, any creator can connect it.
-  data, status_code, headers = api_instance.apps_submit_with_http_info(app_id)
+  data, status_code, headers = api_instance.apps_submit_with_http_info(app_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -402,6 +417,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **app_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -419,7 +435,7 @@ end
 
 ## apps_update
 
-> Object apps_update(app_id, apps_update_request)
+> Object apps_update(app_id, apps_update_request, opts)
 
 Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
 
@@ -437,10 +453,13 @@ end
 api_instance = LinkyHubApi::AppsApi.new
 app_id = 'app_id_example' # String | 
 apps_update_request = LinkyHubApi::AppsUpdateRequest.new # AppsUpdateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
-  result = api_instance.apps_update(app_id, apps_update_request)
+  result = api_instance.apps_update(app_id, apps_update_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AppsApi->apps_update: #{e}"
@@ -451,12 +470,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> apps_update_with_http_info(app_id, apps_update_request)
+> <Array(Object, Integer, Hash)> apps_update_with_http_info(app_id, apps_update_request, opts)
 
 ```ruby
 begin
   # Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
-  data, status_code, headers = api_instance.apps_update_with_http_info(app_id, apps_update_request)
+  data, status_code, headers = api_instance.apps_update_with_http_info(app_id, apps_update_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -471,6 +490,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **app_id** | **String** |  |  |
 | **apps_update_request** | [**AppsUpdateRequest**](AppsUpdateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -488,7 +508,7 @@ end
 
 ## apps_webhook_delete
 
-> Object apps_webhook_delete(app_id)
+> Object apps_webhook_delete(app_id, opts)
 
 Remove the app’s webhook. Deliveries stop.
 
@@ -505,10 +525,13 @@ end
 
 api_instance = LinkyHubApi::AppsApi.new
 app_id = 'app_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Remove the app’s webhook. Deliveries stop.
-  result = api_instance.apps_webhook_delete(app_id)
+  result = api_instance.apps_webhook_delete(app_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AppsApi->apps_webhook_delete: #{e}"
@@ -519,12 +542,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> apps_webhook_delete_with_http_info(app_id)
+> <Array(Object, Integer, Hash)> apps_webhook_delete_with_http_info(app_id, opts)
 
 ```ruby
 begin
   # Remove the app’s webhook. Deliveries stop.
-  data, status_code, headers = api_instance.apps_webhook_delete_with_http_info(app_id)
+  data, status_code, headers = api_instance.apps_webhook_delete_with_http_info(app_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -538,6 +561,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **app_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -622,7 +646,7 @@ end
 
 ## apps_webhook_rotate_secret
 
-> Object apps_webhook_rotate_secret(app_id)
+> Object apps_webhook_rotate_secret(app_id, opts)
 
 A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
 
@@ -639,10 +663,13 @@ end
 
 api_instance = LinkyHubApi::AppsApi.new
 app_id = 'app_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
-  result = api_instance.apps_webhook_rotate_secret(app_id)
+  result = api_instance.apps_webhook_rotate_secret(app_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AppsApi->apps_webhook_rotate_secret: #{e}"
@@ -653,12 +680,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> apps_webhook_rotate_secret_with_http_info(app_id)
+> <Array(Object, Integer, Hash)> apps_webhook_rotate_secret_with_http_info(app_id, opts)
 
 ```ruby
 begin
   # A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
-  data, status_code, headers = api_instance.apps_webhook_rotate_secret_with_http_info(app_id)
+  data, status_code, headers = api_instance.apps_webhook_rotate_secret_with_http_info(app_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -672,6 +699,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **app_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -689,7 +717,7 @@ end
 
 ## apps_webhook_set
 
-> Object apps_webhook_set(app_id, apps_webhook_set_request)
+> Object apps_webhook_set(app_id, apps_webhook_set_request, opts)
 
 Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
 
@@ -707,10 +735,13 @@ end
 api_instance = LinkyHubApi::AppsApi.new
 app_id = 'app_id_example' # String | 
 apps_webhook_set_request = LinkyHubApi::AppsWebhookSetRequest.new({url: 'url_example', events: ['order.paid']}) # AppsWebhookSetRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
-  result = api_instance.apps_webhook_set(app_id, apps_webhook_set_request)
+  result = api_instance.apps_webhook_set(app_id, apps_webhook_set_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AppsApi->apps_webhook_set: #{e}"
@@ -721,12 +752,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> apps_webhook_set_with_http_info(app_id, apps_webhook_set_request)
+> <Array(Object, Integer, Hash)> apps_webhook_set_with_http_info(app_id, apps_webhook_set_request, opts)
 
 ```ruby
 begin
   # Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
-  data, status_code, headers = api_instance.apps_webhook_set_with_http_info(app_id, apps_webhook_set_request)
+  data, status_code, headers = api_instance.apps_webhook_set_with_http_info(app_id, apps_webhook_set_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -741,6 +772,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **app_id** | **String** |  |  |
 | **apps_webhook_set_request** | [**AppsWebhookSetRequest**](AppsWebhookSetRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -758,7 +790,7 @@ end
 
 ## apps_webhook_test
 
-> Object apps_webhook_test(app_id)
+> Object apps_webhook_test(app_id, opts)
 
 Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
 
@@ -775,10 +807,13 @@ end
 
 api_instance = LinkyHubApi::AppsApi.new
 app_id = 'app_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
-  result = api_instance.apps_webhook_test(app_id)
+  result = api_instance.apps_webhook_test(app_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AppsApi->apps_webhook_test: #{e}"
@@ -789,12 +824,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> apps_webhook_test_with_http_info(app_id)
+> <Array(Object, Integer, Hash)> apps_webhook_test_with_http_info(app_id, opts)
 
 ```ruby
 begin
   # Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
-  data, status_code, headers = api_instance.apps_webhook_test_with_http_info(app_id)
+  data, status_code, headers = api_instance.apps_webhook_test_with_http_info(app_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -808,6 +843,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **app_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

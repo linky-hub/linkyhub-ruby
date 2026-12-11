@@ -91,7 +91,7 @@ end
 
 ## teams_branding_update
 
-> Object teams_branding_update(team_id, teams_branding_update_request)
+> Object teams_branding_update(team_id, teams_branding_update_request, opts)
 
 Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
 
@@ -112,10 +112,13 @@ end
 api_instance = LinkyHubApi::TeamsApi.new
 team_id = 'team_id_example' # String | 
 teams_branding_update_request = LinkyHubApi::TeamsBrandingUpdateRequest.new # TeamsBrandingUpdateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
-  result = api_instance.teams_branding_update(team_id, teams_branding_update_request)
+  result = api_instance.teams_branding_update(team_id, teams_branding_update_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TeamsApi->teams_branding_update: #{e}"
@@ -126,12 +129,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> teams_branding_update_with_http_info(team_id, teams_branding_update_request)
+> <Array(Object, Integer, Hash)> teams_branding_update_with_http_info(team_id, teams_branding_update_request, opts)
 
 ```ruby
 begin
   # Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
-  data, status_code, headers = api_instance.teams_branding_update_with_http_info(team_id, teams_branding_update_request)
+  data, status_code, headers = api_instance.teams_branding_update_with_http_info(team_id, teams_branding_update_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -146,6 +149,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **team_id** | **String** |  |  |
 | **teams_branding_update_request** | [**TeamsBrandingUpdateRequest**](TeamsBrandingUpdateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -163,7 +167,7 @@ end
 
 ## teams_create
 
-> Object teams_create(teams_create_request)
+> Object teams_create(teams_create_request, opts)
 
 Create a team, owned by the creator (Business).
 
@@ -183,10 +187,13 @@ end
 
 api_instance = LinkyHubApi::TeamsApi.new
 teams_create_request = LinkyHubApi::TeamsCreateRequest.new({name: 'name_example'}) # TeamsCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Create a team, owned by the creator (Business).
-  result = api_instance.teams_create(teams_create_request)
+  result = api_instance.teams_create(teams_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TeamsApi->teams_create: #{e}"
@@ -197,12 +204,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> teams_create_with_http_info(teams_create_request)
+> <Array(Object, Integer, Hash)> teams_create_with_http_info(teams_create_request, opts)
 
 ```ruby
 begin
   # Create a team, owned by the creator (Business).
-  data, status_code, headers = api_instance.teams_create_with_http_info(teams_create_request)
+  data, status_code, headers = api_instance.teams_create_with_http_info(teams_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -216,6 +223,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **teams_create_request** | [**TeamsCreateRequest**](TeamsCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -233,7 +241,7 @@ end
 
 ## teams_delete
 
-> Object teams_delete(team_id)
+> Object teams_delete(team_id, opts)
 
 Delete a team. Its profiles survive, detached from it.
 
@@ -253,10 +261,13 @@ end
 
 api_instance = LinkyHubApi::TeamsApi.new
 team_id = 'team_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Delete a team. Its profiles survive, detached from it.
-  result = api_instance.teams_delete(team_id)
+  result = api_instance.teams_delete(team_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TeamsApi->teams_delete: #{e}"
@@ -267,12 +278,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> teams_delete_with_http_info(team_id)
+> <Array(Object, Integer, Hash)> teams_delete_with_http_info(team_id, opts)
 
 ```ruby
 begin
   # Delete a team. Its profiles survive, detached from it.
-  data, status_code, headers = api_instance.teams_delete_with_http_info(team_id)
+  data, status_code, headers = api_instance.teams_delete_with_http_info(team_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -286,6 +297,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **team_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -373,7 +385,7 @@ end
 
 ## teams_invites_create
 
-> Object teams_invites_create(team_id, teams_invites_create_request)
+> Object teams_invites_create(team_id, teams_invites_create_request, opts)
 
 Invite someone to a team.
 
@@ -394,10 +406,13 @@ end
 api_instance = LinkyHubApi::TeamsApi.new
 team_id = 'team_id_example' # String | 
 teams_invites_create_request = LinkyHubApi::TeamsInvitesCreateRequest.new({email: 'email_example', role: 'OWNER'}) # TeamsInvitesCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Invite someone to a team.
-  result = api_instance.teams_invites_create(team_id, teams_invites_create_request)
+  result = api_instance.teams_invites_create(team_id, teams_invites_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TeamsApi->teams_invites_create: #{e}"
@@ -408,12 +423,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> teams_invites_create_with_http_info(team_id, teams_invites_create_request)
+> <Array(Object, Integer, Hash)> teams_invites_create_with_http_info(team_id, teams_invites_create_request, opts)
 
 ```ruby
 begin
   # Invite someone to a team.
-  data, status_code, headers = api_instance.teams_invites_create_with_http_info(team_id, teams_invites_create_request)
+  data, status_code, headers = api_instance.teams_invites_create_with_http_info(team_id, teams_invites_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -428,6 +443,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **team_id** | **String** |  |  |
 | **teams_invites_create_request** | [**TeamsInvitesCreateRequest**](TeamsInvitesCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -445,7 +461,7 @@ end
 
 ## teams_invites_delete
 
-> Object teams_invites_delete(team_id, invite_id)
+> Object teams_invites_delete(team_id, invite_id, opts)
 
 Withdraw a pending invite.
 
@@ -466,10 +482,13 @@ end
 api_instance = LinkyHubApi::TeamsApi.new
 team_id = 'team_id_example' # String | 
 invite_id = 'invite_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Withdraw a pending invite.
-  result = api_instance.teams_invites_delete(team_id, invite_id)
+  result = api_instance.teams_invites_delete(team_id, invite_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TeamsApi->teams_invites_delete: #{e}"
@@ -480,12 +499,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> teams_invites_delete_with_http_info(team_id, invite_id)
+> <Array(Object, Integer, Hash)> teams_invites_delete_with_http_info(team_id, invite_id, opts)
 
 ```ruby
 begin
   # Withdraw a pending invite.
-  data, status_code, headers = api_instance.teams_invites_delete_with_http_info(team_id, invite_id)
+  data, status_code, headers = api_instance.teams_invites_delete_with_http_info(team_id, invite_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -500,6 +519,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **team_id** | **String** |  |  |
 | **invite_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -584,7 +604,7 @@ This endpoint does not need any parameter.
 
 ## teams_members_delete
 
-> Object teams_members_delete(team_id, member_user_id)
+> Object teams_members_delete(team_id, member_user_id, opts)
 
 Remove a member from a team.
 
@@ -605,10 +625,13 @@ end
 api_instance = LinkyHubApi::TeamsApi.new
 team_id = 'team_id_example' # String | 
 member_user_id = 'member_user_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Remove a member from a team.
-  result = api_instance.teams_members_delete(team_id, member_user_id)
+  result = api_instance.teams_members_delete(team_id, member_user_id, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TeamsApi->teams_members_delete: #{e}"
@@ -619,12 +642,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> teams_members_delete_with_http_info(team_id, member_user_id)
+> <Array(Object, Integer, Hash)> teams_members_delete_with_http_info(team_id, member_user_id, opts)
 
 ```ruby
 begin
   # Remove a member from a team.
-  data, status_code, headers = api_instance.teams_members_delete_with_http_info(team_id, member_user_id)
+  data, status_code, headers = api_instance.teams_members_delete_with_http_info(team_id, member_user_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -639,6 +662,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **team_id** | **String** |  |  |
 | **member_user_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -656,7 +680,7 @@ end
 
 ## teams_members_update
 
-> Object teams_members_update(team_id, member_user_id, teams_members_update_request)
+> Object teams_members_update(team_id, member_user_id, teams_members_update_request, opts)
 
 Change a member’s role.
 
@@ -678,10 +702,13 @@ api_instance = LinkyHubApi::TeamsApi.new
 team_id = 'team_id_example' # String | 
 member_user_id = 'member_user_id_example' # String | 
 teams_members_update_request = LinkyHubApi::TeamsMembersUpdateRequest.new({role: 'OWNER'}) # TeamsMembersUpdateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Change a member’s role.
-  result = api_instance.teams_members_update(team_id, member_user_id, teams_members_update_request)
+  result = api_instance.teams_members_update(team_id, member_user_id, teams_members_update_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TeamsApi->teams_members_update: #{e}"
@@ -692,12 +719,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> teams_members_update_with_http_info(team_id, member_user_id, teams_members_update_request)
+> <Array(Object, Integer, Hash)> teams_members_update_with_http_info(team_id, member_user_id, teams_members_update_request, opts)
 
 ```ruby
 begin
   # Change a member’s role.
-  data, status_code, headers = api_instance.teams_members_update_with_http_info(team_id, member_user_id, teams_members_update_request)
+  data, status_code, headers = api_instance.teams_members_update_with_http_info(team_id, member_user_id, teams_members_update_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -713,6 +740,7 @@ end
 | **team_id** | **String** |  |  |
 | **member_user_id** | **String** |  |  |
 | **teams_members_update_request** | [**TeamsMembersUpdateRequest**](TeamsMembersUpdateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -730,7 +758,7 @@ end
 
 ## teams_profiles_create
 
-> Object teams_profiles_create(team_id, teams_profiles_create_request)
+> Object teams_profiles_create(team_id, teams_profiles_create_request, opts)
 
 Add a profile to a team, under a new username, as a draft page.
 
@@ -751,10 +779,13 @@ end
 api_instance = LinkyHubApi::TeamsApi.new
 team_id = 'team_id_example' # String | 
 teams_profiles_create_request = LinkyHubApi::TeamsProfilesCreateRequest.new({username: 'username_example'}) # TeamsProfilesCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Add a profile to a team, under a new username, as a draft page.
-  result = api_instance.teams_profiles_create(team_id, teams_profiles_create_request)
+  result = api_instance.teams_profiles_create(team_id, teams_profiles_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TeamsApi->teams_profiles_create: #{e}"
@@ -765,12 +796,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> teams_profiles_create_with_http_info(team_id, teams_profiles_create_request)
+> <Array(Object, Integer, Hash)> teams_profiles_create_with_http_info(team_id, teams_profiles_create_request, opts)
 
 ```ruby
 begin
   # Add a profile to a team, under a new username, as a draft page.
-  data, status_code, headers = api_instance.teams_profiles_create_with_http_info(team_id, teams_profiles_create_request)
+  data, status_code, headers = api_instance.teams_profiles_create_with_http_info(team_id, teams_profiles_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -785,6 +816,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **team_id** | **String** |  |  |
 | **teams_profiles_create_request** | [**TeamsProfilesCreateRequest**](TeamsProfilesCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -872,7 +904,7 @@ end
 
 ## teams_update
 
-> Object teams_update(team_id, teams_create_request)
+> Object teams_update(team_id, teams_create_request, opts)
 
 Rename a team.
 
@@ -893,10 +925,13 @@ end
 api_instance = LinkyHubApi::TeamsApi.new
 team_id = 'team_id_example' # String | 
 teams_create_request = LinkyHubApi::TeamsCreateRequest.new({name: 'name_example'}) # TeamsCreateRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Rename a team.
-  result = api_instance.teams_update(team_id, teams_create_request)
+  result = api_instance.teams_update(team_id, teams_create_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling TeamsApi->teams_update: #{e}"
@@ -907,12 +942,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> teams_update_with_http_info(team_id, teams_create_request)
+> <Array(Object, Integer, Hash)> teams_update_with_http_info(team_id, teams_create_request, opts)
 
 ```ruby
 begin
   # Rename a team.
-  data, status_code, headers = api_instance.teams_update_with_http_info(team_id, teams_create_request)
+  data, status_code, headers = api_instance.teams_update_with_http_info(team_id, teams_create_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -927,6 +962,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **team_id** | **String** |  |  |
 | **teams_create_request** | [**TeamsCreateRequest**](TeamsCreateRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

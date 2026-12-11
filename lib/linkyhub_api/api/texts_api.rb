@@ -22,6 +22,7 @@ module LinkyHubApi
     # Draft a text broadcast to the text list.
     # @param texts_create_request [TextsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def texts_create(texts_create_request, opts = {})
       data, _status_code, _headers = texts_create_with_http_info(texts_create_request, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Draft a text broadcast to the text list.
     # @param texts_create_request [TextsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def texts_create_with_http_info(texts_create_request, opts = {})
       if @api_client.config.debugging
@@ -40,6 +42,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && texts_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'texts_create_request' when calling TextsApi.texts_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TextsApi.texts_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TextsApi.texts_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/texts'
 
@@ -55,6 +65,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -88,6 +99,7 @@ module LinkyHubApi
     # Delete a text broadcast that has not been sent. Sent ones stay as a record.
     # @param text_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def texts_delete(text_id, opts = {})
       data, _status_code, _headers = texts_delete_with_http_info(text_id, opts)
@@ -97,6 +109,7 @@ module LinkyHubApi
     # Delete a text broadcast that has not been sent. Sent ones stay as a record.
     # @param text_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def texts_delete_with_http_info(text_id, opts = {})
       if @api_client.config.debugging
@@ -114,6 +127,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "text_id" when calling TextsApi.texts_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TextsApi.texts_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TextsApi.texts_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/texts/{textId}'.sub('{' + 'textId' + '}', CGI.escape(text_id.to_s))
 
@@ -124,6 +145,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -212,6 +234,7 @@ module LinkyHubApi
     # How many SMS segments a message takes, before anything is saved.
     # @param texts_measure_request [TextsMeasureRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def texts_measure(texts_measure_request, opts = {})
       data, _status_code, _headers = texts_measure_with_http_info(texts_measure_request, opts)
@@ -221,6 +244,7 @@ module LinkyHubApi
     # How many SMS segments a message takes, before anything is saved.
     # @param texts_measure_request [TextsMeasureRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def texts_measure_with_http_info(texts_measure_request, opts = {})
       if @api_client.config.debugging
@@ -230,6 +254,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && texts_measure_request.nil?
         fail ArgumentError, "Missing the required parameter 'texts_measure_request' when calling TextsApi.texts_measure"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TextsApi.texts_measure, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TextsApi.texts_measure, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/texts/measure'
 
@@ -245,6 +277,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -278,6 +311,7 @@ module LinkyHubApi
     # Send a drafted text broadcast through Hermetica.
     # @param text_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def texts_send(text_id, opts = {})
       data, _status_code, _headers = texts_send_with_http_info(text_id, opts)
@@ -287,6 +321,7 @@ module LinkyHubApi
     # Send a drafted text broadcast through Hermetica.
     # @param text_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def texts_send_with_http_info(text_id, opts = {})
       if @api_client.config.debugging
@@ -304,6 +339,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "text_id" when calling TextsApi.texts_send, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TextsApi.texts_send, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TextsApi.texts_send, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/texts/{textId}/send'.sub('{' + 'textId' + '}', CGI.escape(text_id.to_s))
 
@@ -314,6 +357,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -347,6 +391,7 @@ module LinkyHubApi
     # Add a phone number to the text list, recording the consent wording the person agreed to.
     # @param texts_subscribers_create_request [TextsSubscribersCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def texts_subscribers_create(texts_subscribers_create_request, opts = {})
       data, _status_code, _headers = texts_subscribers_create_with_http_info(texts_subscribers_create_request, opts)
@@ -356,6 +401,7 @@ module LinkyHubApi
     # Add a phone number to the text list, recording the consent wording the person agreed to.
     # @param texts_subscribers_create_request [TextsSubscribersCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def texts_subscribers_create_with_http_info(texts_subscribers_create_request, opts = {})
       if @api_client.config.debugging
@@ -365,6 +411,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && texts_subscribers_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'texts_subscribers_create_request' when calling TextsApi.texts_subscribers_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TextsApi.texts_subscribers_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TextsApi.texts_subscribers_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/texts/subscribers'
 
@@ -380,6 +434,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -468,6 +523,7 @@ module LinkyHubApi
     # Stop texting a number. Idempotent; the consent record is kept.
     # @param texts_subscribers_opt_out_request [TextsSubscribersOptOutRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def texts_subscribers_opt_out(texts_subscribers_opt_out_request, opts = {})
       data, _status_code, _headers = texts_subscribers_opt_out_with_http_info(texts_subscribers_opt_out_request, opts)
@@ -477,6 +533,7 @@ module LinkyHubApi
     # Stop texting a number. Idempotent; the consent record is kept.
     # @param texts_subscribers_opt_out_request [TextsSubscribersOptOutRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def texts_subscribers_opt_out_with_http_info(texts_subscribers_opt_out_request, opts = {})
       if @api_client.config.debugging
@@ -486,6 +543,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && texts_subscribers_opt_out_request.nil?
         fail ArgumentError, "Missing the required parameter 'texts_subscribers_opt_out_request' when calling TextsApi.texts_subscribers_opt_out"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TextsApi.texts_subscribers_opt_out, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling TextsApi.texts_subscribers_opt_out, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/texts/subscribers/opt-out'
 
@@ -501,6 +566,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

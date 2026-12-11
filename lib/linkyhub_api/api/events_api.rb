@@ -22,6 +22,7 @@ module LinkyHubApi
     # Mark an event cancelled. Use this instead of delete once people have registered.
     # @param event_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def events_cancel(event_id, opts = {})
       data, _status_code, _headers = events_cancel_with_http_info(event_id, opts)
@@ -31,6 +32,7 @@ module LinkyHubApi
     # Mark an event cancelled. Use this instead of delete once people have registered.
     # @param event_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def events_cancel_with_http_info(event_id, opts = {})
       if @api_client.config.debugging
@@ -48,6 +50,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "event_id" when calling EventsApi.events_cancel, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling EventsApi.events_cancel, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling EventsApi.events_cancel, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/events/{eventId}/cancel'.sub('{' + 'eventId' + '}', CGI.escape(event_id.to_s))
 
@@ -58,6 +68,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -91,6 +102,7 @@ module LinkyHubApi
     # Create an event. Drafts are private until published.
     # @param events_create_request [EventsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def events_create(events_create_request, opts = {})
       data, _status_code, _headers = events_create_with_http_info(events_create_request, opts)
@@ -100,6 +112,7 @@ module LinkyHubApi
     # Create an event. Drafts are private until published.
     # @param events_create_request [EventsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def events_create_with_http_info(events_create_request, opts = {})
       if @api_client.config.debugging
@@ -109,6 +122,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && events_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'events_create_request' when calling EventsApi.events_create"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling EventsApi.events_create, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling EventsApi.events_create, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/events'
 
@@ -124,6 +145,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -157,6 +179,7 @@ module LinkyHubApi
     # Delete an event.
     # @param event_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def events_delete(event_id, opts = {})
       data, _status_code, _headers = events_delete_with_http_info(event_id, opts)
@@ -166,6 +189,7 @@ module LinkyHubApi
     # Delete an event.
     # @param event_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def events_delete_with_http_info(event_id, opts = {})
       if @api_client.config.debugging
@@ -183,6 +207,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "event_id" when calling EventsApi.events_delete, the character length must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling EventsApi.events_delete, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling EventsApi.events_delete, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/events/{eventId}'.sub('{' + 'eventId' + '}', CGI.escape(event_id.to_s))
 
@@ -193,6 +225,7 @@ module LinkyHubApi
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -420,6 +453,7 @@ module LinkyHubApi
     # @param event_id [String] 
     # @param events_status_request [EventsStatusRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def events_status(event_id, events_status_request, opts = {})
       data, _status_code, _headers = events_status_with_http_info(event_id, events_status_request, opts)
@@ -430,6 +464,7 @@ module LinkyHubApi
     # @param event_id [String] 
     # @param events_status_request [EventsStatusRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def events_status_with_http_info(event_id, events_status_request, opts = {})
       if @api_client.config.debugging
@@ -451,6 +486,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && events_status_request.nil?
         fail ArgumentError, "Missing the required parameter 'events_status_request' when calling EventsApi.events_status"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling EventsApi.events_status, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling EventsApi.events_status, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/events/{eventId}/status'.sub('{' + 'eventId' + '}', CGI.escape(event_id.to_s))
 
@@ -466,6 +509,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -500,6 +544,7 @@ module LinkyHubApi
     # @param event_id [String] 
     # @param events_create_request [EventsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Object]
     def events_update(event_id, events_create_request, opts = {})
       data, _status_code, _headers = events_update_with_http_info(event_id, events_create_request, opts)
@@ -510,6 +555,7 @@ module LinkyHubApi
     # @param event_id [String] 
     # @param events_create_request [EventsCreateRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def events_update_with_http_info(event_id, events_create_request, opts = {})
       if @api_client.config.debugging
@@ -531,6 +577,14 @@ module LinkyHubApi
       if @api_client.config.client_side_validation && events_create_request.nil?
         fail ArgumentError, "Missing the required parameter 'events_create_request' when calling EventsApi.events_update"
       end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling EventsApi.events_update, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling EventsApi.events_update, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/events/{eventId}'.sub('{' + 'eventId' + '}', CGI.escape(event_id.to_s))
 
@@ -546,6 +600,7 @@ module LinkyHubApi
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

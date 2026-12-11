@@ -10,7 +10,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 ## ai_bio
 
-> Object ai_bio(ai_bio_request)
+> Object ai_bio(ai_bio_request, opts)
 
 Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
 
@@ -30,10 +30,13 @@ end
 
 api_instance = LinkyHubApi::AiApi.new
 ai_bio_request = LinkyHubApi::AiBioRequest.new({name: 'name_example', industry: 'industry_example', audience: 'audience_example', tone: 'professional'}) # AiBioRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
-  result = api_instance.ai_bio(ai_bio_request)
+  result = api_instance.ai_bio(ai_bio_request, opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AiApi->ai_bio: #{e}"
@@ -44,12 +47,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> ai_bio_with_http_info(ai_bio_request)
+> <Array(Object, Integer, Hash)> ai_bio_with_http_info(ai_bio_request, opts)
 
 ```ruby
 begin
   # Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
-  data, status_code, headers = api_instance.ai_bio_with_http_info(ai_bio_request)
+  data, status_code, headers = api_instance.ai_bio_with_http_info(ai_bio_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -63,6 +66,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **ai_bio_request** | [**AiBioRequest**](AiBioRequest.md) |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -80,7 +84,7 @@ end
 
 ## ai_optimize
 
-> Object ai_optimize
+> Object ai_optimize(opts)
 
 Review the creator’s page and suggest improvements. Nothing is changed.
 
@@ -99,10 +103,13 @@ LinkyHubApi.configure do |config|
 end
 
 api_instance = LinkyHubApi::AiApi.new
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
 
 begin
   # Review the creator’s page and suggest improvements. Nothing is changed.
-  result = api_instance.ai_optimize
+  result = api_instance.ai_optimize(opts)
   p result
 rescue LinkyHubApi::ApiError => e
   puts "Error when calling AiApi->ai_optimize: #{e}"
@@ -113,12 +120,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> ai_optimize_with_http_info
+> <Array(Object, Integer, Hash)> ai_optimize_with_http_info(opts)
 
 ```ruby
 begin
   # Review the creator’s page and suggest improvements. Nothing is changed.
-  data, status_code, headers = api_instance.ai_optimize_with_http_info
+  data, status_code, headers = api_instance.ai_optimize_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -129,7 +136,9 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
