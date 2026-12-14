@@ -27,6 +27,8 @@ module LinkyHubApi
 
     attr_accessor :webhook_secret
 
+    attr_accessor :tag_api_key
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -35,7 +37,8 @@ module LinkyHubApi
         :'server_prefix' => :'serverPrefix',
         :'publication_id' => :'publicationId',
         :'webhook_url' => :'webhookUrl',
-        :'webhook_secret' => :'webhookSecret'
+        :'webhook_secret' => :'webhookSecret',
+        :'tag_api_key' => :'tagApiKey'
       }
     end
 
@@ -57,7 +60,8 @@ module LinkyHubApi
         :'server_prefix' => :'String',
         :'publication_id' => :'String',
         :'webhook_url' => :'String',
-        :'webhook_secret' => :'String'
+        :'webhook_secret' => :'String',
+        :'tag_api_key' => :'String'
       }
     end
 
@@ -106,6 +110,10 @@ module LinkyHubApi
       if attributes.key?(:'webhook_secret')
         self.webhook_secret = attributes[:'webhook_secret']
       end
+
+      if attributes.key?(:'tag_api_key')
+        self.tag_api_key = attributes[:'tag_api_key']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -133,6 +141,10 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "webhook_secret", the character length must be smaller than or equal to 200.')
       end
 
+      if !@tag_api_key.nil? && @tag_api_key.to_s.length > 200
+        invalid_properties.push('invalid value for "tag_api_key", the character length must be smaller than or equal to 200.')
+      end
+
       invalid_properties
     end
 
@@ -145,6 +157,7 @@ module LinkyHubApi
       return false if !@publication_id.nil? && @publication_id.to_s.length > 120
       return false if !@webhook_url.nil? && @webhook_url.to_s.length > 2048
       return false if !@webhook_secret.nil? && @webhook_secret.to_s.length > 200
+      return false if !@tag_api_key.nil? && @tag_api_key.to_s.length > 200
       true
     end
 
@@ -218,6 +231,20 @@ module LinkyHubApi
       @webhook_secret = webhook_secret
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] tag_api_key Value to be assigned
+    def tag_api_key=(tag_api_key)
+      if tag_api_key.nil?
+        fail ArgumentError, 'tag_api_key cannot be nil'
+      end
+
+      if tag_api_key.to_s.length > 200
+        fail ArgumentError, 'invalid value for "tag_api_key", the character length must be smaller than or equal to 200.'
+      end
+
+      @tag_api_key = tag_api_key
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -228,7 +255,8 @@ module LinkyHubApi
           server_prefix == o.server_prefix &&
           publication_id == o.publication_id &&
           webhook_url == o.webhook_url &&
-          webhook_secret == o.webhook_secret
+          webhook_secret == o.webhook_secret &&
+          tag_api_key == o.tag_api_key
     end
 
     # @see the `==` method
@@ -240,7 +268,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [api_key, list_id, server_prefix, publication_id, webhook_url, webhook_secret].hash
+      [api_key, list_id, server_prefix, publication_id, webhook_url, webhook_secret, tag_api_key].hash
     end
 
     # Builds the object from hash

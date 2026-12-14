@@ -43,7 +43,7 @@ module LinkyHubApi
         fail ArgumentError, "Missing the required parameter 'provider' when calling IntegrationsApi.integrations_delete"
       end
       # verify enum value
-      allowable_values = ["MAILCHIMP", "CONVERTKIT", "BEEHIIV", "WEBHOOK"]
+      allowable_values = ["MAILCHIMP", "CONVERTKIT", "BEEHIIV", "WEBHOOK", "KLAVIYO", "MAILERLITE", "FLODESK"]
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
       end
@@ -177,7 +177,7 @@ module LinkyHubApi
         fail ArgumentError, "Missing the required parameter 'provider' when calling IntegrationsApi.integrations_set"
       end
       # verify enum value
-      allowable_values = ["MAILCHIMP", "CONVERTKIT", "BEEHIIV", "WEBHOOK"]
+      allowable_values = ["MAILCHIMP", "CONVERTKIT", "BEEHIIV", "WEBHOOK", "KLAVIYO", "MAILERLITE", "FLODESK"]
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
       end

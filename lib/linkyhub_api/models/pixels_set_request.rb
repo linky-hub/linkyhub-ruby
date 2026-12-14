@@ -17,10 +17,14 @@ module LinkyHubApi
   class PixelsSetRequest < ApiModelBase
     attr_accessor :pixel_id
 
+    # Provider fields (see pixels.list `fields`) and `category`: analytics | marketing.
+    attr_accessor :extra
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'pixel_id' => :'pixelId'
+        :'pixel_id' => :'pixelId',
+        :'extra' => :'extra'
       }
     end
 
@@ -37,7 +41,8 @@ module LinkyHubApi
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'pixel_id' => :'String'
+        :'pixel_id' => :'String',
+        :'extra' => :'Hash<String, String>'
       }
     end
 
@@ -68,6 +73,12 @@ module LinkyHubApi
       else
         self.pixel_id = nil
       end
+
+      if attributes.key?(:'extra')
+        if (value = attributes[:'extra']).is_a?(Hash)
+          self.extra = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -79,8 +90,8 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "pixel_id", pixel_id cannot be nil.')
       end
 
-      if @pixel_id.to_s.length > 64
-        invalid_properties.push('invalid value for "pixel_id", the character length must be smaller than or equal to 64.')
+      if @pixel_id.to_s.length > 96
+        invalid_properties.push('invalid value for "pixel_id", the character length must be smaller than or equal to 96.')
       end
 
       invalid_properties
@@ -91,7 +102,7 @@ module LinkyHubApi
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @pixel_id.nil?
-      return false if @pixel_id.to_s.length > 64
+      return false if @pixel_id.to_s.length > 96
       true
     end
 
@@ -102,8 +113,8 @@ module LinkyHubApi
         fail ArgumentError, 'pixel_id cannot be nil'
       end
 
-      if pixel_id.to_s.length > 64
-        fail ArgumentError, 'invalid value for "pixel_id", the character length must be smaller than or equal to 64.'
+      if pixel_id.to_s.length > 96
+        fail ArgumentError, 'invalid value for "pixel_id", the character length must be smaller than or equal to 96.'
       end
 
       @pixel_id = pixel_id
@@ -114,7 +125,8 @@ module LinkyHubApi
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          pixel_id == o.pixel_id
+          pixel_id == o.pixel_id &&
+          extra == o.extra
     end
 
     # @see the `==` method
@@ -126,7 +138,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [pixel_id].hash
+      [pixel_id, extra].hash
     end
 
     # Builds the object from hash

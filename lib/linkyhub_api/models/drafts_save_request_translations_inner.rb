@@ -50,7 +50,7 @@ module LinkyHubApi
     def self.openapi_types
       {
         :'locale' => :'String',
-        :'profile_overrides' => :'TranslationsSaveRequestProfileOverrides',
+        :'profile_overrides' => :'DraftsSaveRequestTranslationsInnerProfileOverrides',
         :'seo_title' => :'String',
         :'seo_description' => :'String',
         :'is_published' => :'Boolean'

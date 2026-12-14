@@ -19,11 +19,22 @@ module LinkyHubApi
 
     attr_accessor :bio
 
+    attr_accessor :labels
+
+    # This language’s own share image (http(s)). Unset = the page’s.
+    attr_accessor :og_image_url
+
+    # This language’s share image alt text.
+    attr_accessor :og_image_alt
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'display_name' => :'displayName',
-        :'bio' => :'bio'
+        :'bio' => :'bio',
+        :'labels' => :'labels',
+        :'og_image_url' => :'ogImageUrl',
+        :'og_image_alt' => :'ogImageAlt'
       }
     end
 
@@ -41,7 +52,10 @@ module LinkyHubApi
     def self.openapi_types
       {
         :'display_name' => :'String',
-        :'bio' => :'String'
+        :'bio' => :'String',
+        :'labels' => :'TranslationsSaveRequestProfileOverridesLabels',
+        :'og_image_url' => :'String',
+        :'og_image_alt' => :'String'
       }
     end
 
@@ -74,6 +88,18 @@ module LinkyHubApi
       if attributes.key?(:'bio')
         self.bio = attributes[:'bio']
       end
+
+      if attributes.key?(:'labels')
+        self.labels = attributes[:'labels']
+      end
+
+      if attributes.key?(:'og_image_url')
+        self.og_image_url = attributes[:'og_image_url']
+      end
+
+      if attributes.key?(:'og_image_alt')
+        self.og_image_alt = attributes[:'og_image_alt']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -89,6 +115,14 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "bio", the character length must be smaller than or equal to 500.')
       end
 
+      if !@og_image_url.nil? && @og_image_url.to_s.length > 2000
+        invalid_properties.push('invalid value for "og_image_url", the character length must be smaller than or equal to 2000.')
+      end
+
+      if !@og_image_alt.nil? && @og_image_alt.to_s.length > 200
+        invalid_properties.push('invalid value for "og_image_alt", the character length must be smaller than or equal to 200.')
+      end
+
       invalid_properties
     end
 
@@ -98,6 +132,8 @@ module LinkyHubApi
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if !@display_name.nil? && @display_name.to_s.length > 80
       return false if !@bio.nil? && @bio.to_s.length > 500
+      return false if !@og_image_url.nil? && @og_image_url.to_s.length > 2000
+      return false if !@og_image_alt.nil? && @og_image_alt.to_s.length > 200
       true
     end
 
@@ -129,13 +165,44 @@ module LinkyHubApi
       @bio = bio
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] og_image_url Value to be assigned
+    def og_image_url=(og_image_url)
+      if og_image_url.nil?
+        fail ArgumentError, 'og_image_url cannot be nil'
+      end
+
+      if og_image_url.to_s.length > 2000
+        fail ArgumentError, 'invalid value for "og_image_url", the character length must be smaller than or equal to 2000.'
+      end
+
+      @og_image_url = og_image_url
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] og_image_alt Value to be assigned
+    def og_image_alt=(og_image_alt)
+      if og_image_alt.nil?
+        fail ArgumentError, 'og_image_alt cannot be nil'
+      end
+
+      if og_image_alt.to_s.length > 200
+        fail ArgumentError, 'invalid value for "og_image_alt", the character length must be smaller than or equal to 200.'
+      end
+
+      @og_image_alt = og_image_alt
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
           display_name == o.display_name &&
-          bio == o.bio
+          bio == o.bio &&
+          labels == o.labels &&
+          og_image_url == o.og_image_url &&
+          og_image_alt == o.og_image_alt
     end
 
     # @see the `==` method
@@ -147,7 +214,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [display_name, bio].hash
+      [display_name, bio, labels, og_image_url, og_image_alt].hash
     end
 
     # Builds the object from hash

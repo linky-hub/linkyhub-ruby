@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **locale** | **String** |  |  |
-| **profile_overrides** | [**TranslationsSaveRequestProfileOverrides**](TranslationsSaveRequestProfileOverrides.md) |  | [optional] |
+| **profile_overrides** | [**DraftsSaveRequestTranslationsInnerProfileOverrides**](DraftsSaveRequestTranslationsInnerProfileOverrides.md) |  | [optional] |
 | **seo_title** | **String** |  | [optional] |
 | **seo_description** | **String** |  | [optional] |
 | **is_published** | **Boolean** |  | [optional] |

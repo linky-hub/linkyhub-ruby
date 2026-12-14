@@ -16,6 +16,7 @@ require 'time'
 module LinkyHubApi
   # Look overrides for any block type; null clears them.
   class BlocksUpdateRequestStyle < ApiModelBase
+    # Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
     attr_accessor :text_color
 
     # Fills the block wrapper.
@@ -24,27 +25,58 @@ module LinkyHubApi
     # Overrides the theme button colour inside this block.
     attr_accessor :button_color
 
+    # Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
     attr_accessor :accent_color
 
+    # Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
     attr_accessor :border_color
 
-    # Corner radius in px, for the wrapper and the buttons in it.
+    # Corner radius in px for this block: its wrapper, buttons and every surface in it (cards, tiles, chips, inputs, media). Overrides the theme corners.
     attr_accessor :radius
 
     # Inner padding in px.
     attr_accessor :padding
+
+    # Space above this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap.
+    attr_accessor :space_above
+
+    # Space below this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap.
+    attr_accessor :space_below
 
     attr_accessor :font_family
 
     # Content alignment; overrides the theme default (components.spacing.align).
     attr_accessor :align
 
+    attr_accessor :look
+
+    attr_accessor :media_load
+
+    attr_accessor :surface
+
     attr_accessor :animation
+
+    attr_accessor :animation_options
+
+    # How this block enters with the page's reveal on scroll (theme motion.reveal); none opts it out. Absent = the page's style.
+    attr_accessor :reveal
+
+    # Items of this block (cards, stats, images…) enter one after another, this many ms apart (0 to 400), when the block appears. Off for reduced motion. Absent/0 = together.
+    attr_accessor :item_stagger
+
+    attr_accessor :effects
+
+    # Effects on one item only (the Nth link, card, image…): [{ item: 2, effects: [{ kind: \"glow\" }] }]. Wins over the item effects above.
+    attr_accessor :item_effects
 
     # Show the block only on this device (CSS, breakpoint 768px). Absent = both.
     attr_accessor :device
 
     attr_accessor :responsive
+
+    attr_accessor :responsive_style
+
+    attr_accessor :order
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -78,11 +110,23 @@ module LinkyHubApi
         :'border_color' => :'borderColor',
         :'radius' => :'radius',
         :'padding' => :'padding',
+        :'space_above' => :'spaceAbove',
+        :'space_below' => :'spaceBelow',
         :'font_family' => :'fontFamily',
         :'align' => :'align',
+        :'look' => :'look',
+        :'media_load' => :'mediaLoad',
+        :'surface' => :'surface',
         :'animation' => :'animation',
+        :'animation_options' => :'animationOptions',
+        :'reveal' => :'reveal',
+        :'item_stagger' => :'itemStagger',
+        :'effects' => :'effects',
+        :'item_effects' => :'itemEffects',
         :'device' => :'device',
-        :'responsive' => :'responsive'
+        :'responsive' => :'responsive',
+        :'responsive_style' => :'responsiveStyle',
+        :'order' => :'order'
       }
     end
 
@@ -106,17 +150,32 @@ module LinkyHubApi
         :'border_color' => :'String',
         :'radius' => :'Integer',
         :'padding' => :'Integer',
-        :'font_family' => :'String',
+        :'space_above' => :'Integer',
+        :'space_below' => :'Integer',
+        :'font_family' => :'BlocksCreateRequestStyleFontFamily',
         :'align' => :'String',
+        :'look' => :'BlocksCreateRequestStyleLook',
+        :'media_load' => :'BlocksCreateRequestStyleMediaLoad',
+        :'surface' => :'BlocksUpdateRequestStyleSurface',
         :'animation' => :'String',
+        :'animation_options' => :'BlocksCreateRequestStyleAnimationOptions',
+        :'reveal' => :'String',
+        :'item_stagger' => :'Integer',
+        :'effects' => :'BlocksCreateRequestStyleEffects',
+        :'item_effects' => :'Array<BlocksCreateRequestStyleItemEffectsInner>',
         :'device' => :'String',
-        :'responsive' => :'BlocksCreateRequestStyleResponsive'
+        :'responsive' => :'BlocksCreateRequestStyleResponsive',
+        :'responsive_style' => :'BlocksCreateRequestStyleResponsiveStyle',
+        :'order' => :'BlocksCreateRequestStyleOrder'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'text_color',
+        :'accent_color',
+        :'border_color',
       ])
     end
 
@@ -164,6 +223,14 @@ module LinkyHubApi
         self.padding = attributes[:'padding']
       end
 
+      if attributes.key?(:'space_above')
+        self.space_above = attributes[:'space_above']
+      end
+
+      if attributes.key?(:'space_below')
+        self.space_below = attributes[:'space_below']
+      end
+
       if attributes.key?(:'font_family')
         self.font_family = attributes[:'font_family']
       end
@@ -172,8 +239,42 @@ module LinkyHubApi
         self.align = attributes[:'align']
       end
 
+      if attributes.key?(:'look')
+        self.look = attributes[:'look']
+      end
+
+      if attributes.key?(:'media_load')
+        self.media_load = attributes[:'media_load']
+      end
+
+      if attributes.key?(:'surface')
+        self.surface = attributes[:'surface']
+      end
+
       if attributes.key?(:'animation')
         self.animation = attributes[:'animation']
+      end
+
+      if attributes.key?(:'animation_options')
+        self.animation_options = attributes[:'animation_options']
+      end
+
+      if attributes.key?(:'reveal')
+        self.reveal = attributes[:'reveal']
+      end
+
+      if attributes.key?(:'item_stagger')
+        self.item_stagger = attributes[:'item_stagger']
+      end
+
+      if attributes.key?(:'effects')
+        self.effects = attributes[:'effects']
+      end
+
+      if attributes.key?(:'item_effects')
+        if (value = attributes[:'item_effects']).is_a?(Array)
+          self.item_effects = value
+        end
       end
 
       if attributes.key?(:'device')
@@ -183,6 +284,14 @@ module LinkyHubApi
       if attributes.key?(:'responsive')
         self.responsive = attributes[:'responsive']
       end
+
+      if attributes.key?(:'responsive_style')
+        self.responsive_style = attributes[:'responsive_style']
+      end
+
+      if attributes.key?(:'order')
+        self.order = attributes[:'order']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -190,6 +299,51 @@ module LinkyHubApi
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@text_color.nil? && @text_color.to_s.length > 120
+        invalid_properties.push('invalid value for "text_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@text_color.nil? && @text_color !~ pattern
+        invalid_properties.push("invalid value for \"text_color\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@background_color.nil? && @background_color.to_s.length > 120
+        invalid_properties.push('invalid value for "background_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@background_color.nil? && @background_color !~ pattern
+        invalid_properties.push("invalid value for \"background_color\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@button_color.nil? && @button_color.to_s.length > 120
+        invalid_properties.push('invalid value for "button_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@button_color.nil? && @button_color !~ pattern
+        invalid_properties.push("invalid value for \"button_color\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@accent_color.nil? && @accent_color.to_s.length > 120
+        invalid_properties.push('invalid value for "accent_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@accent_color.nil? && @accent_color !~ pattern
+        invalid_properties.push("invalid value for \"accent_color\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@border_color.nil? && @border_color.to_s.length > 120
+        invalid_properties.push('invalid value for "border_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@border_color.nil? && @border_color !~ pattern
+        invalid_properties.push("invalid value for \"border_color\", must conform to the pattern #{pattern}.")
+      end
+
       if !@radius.nil? && @radius > 64
         invalid_properties.push('invalid value for "radius", must be smaller than or equal to 64.')
       end
@@ -206,6 +360,30 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "padding", must be greater than or equal to 0.')
       end
 
+      if !@space_above.nil? && @space_above > 160
+        invalid_properties.push('invalid value for "space_above", must be smaller than or equal to 160.')
+      end
+
+      if !@space_above.nil? && @space_above < -32
+        invalid_properties.push('invalid value for "space_above", must be greater than or equal to -32.')
+      end
+
+      if !@space_below.nil? && @space_below > 160
+        invalid_properties.push('invalid value for "space_below", must be smaller than or equal to 160.')
+      end
+
+      if !@space_below.nil? && @space_below < -32
+        invalid_properties.push('invalid value for "space_below", must be greater than or equal to -32.')
+      end
+
+      if !@item_stagger.nil? && @item_stagger > 400
+        invalid_properties.push('invalid value for "item_stagger", must be smaller than or equal to 400.')
+      end
+
+      if !@item_stagger.nil? && @item_stagger < 0
+        invalid_properties.push('invalid value for "item_stagger", must be greater than or equal to 0.')
+      end
+
       invalid_properties
     end
 
@@ -213,19 +391,118 @@ module LinkyHubApi
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@text_color.nil? && @text_color.to_s.length > 120
+      return false if !@text_color.nil? && @text_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@background_color.nil? && @background_color.to_s.length > 120
+      return false if !@background_color.nil? && @background_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@button_color.nil? && @button_color.to_s.length > 120
+      return false if !@button_color.nil? && @button_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@accent_color.nil? && @accent_color.to_s.length > 120
+      return false if !@accent_color.nil? && @accent_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@border_color.nil? && @border_color.to_s.length > 120
+      return false if !@border_color.nil? && @border_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@radius.nil? && @radius > 64
       return false if !@radius.nil? && @radius < 0
       return false if !@padding.nil? && @padding > 64
       return false if !@padding.nil? && @padding < 0
-      font_family_validator = EnumAttributeValidator.new('String', ["System", "Georgia", "Times New Roman", "Courier New", "Inter", "Roboto", "Open Sans", "Lato", "Montserrat", "Poppins", "Raleway", "Nunito", "Space Grotesk", "DM Sans", "Work Sans", "Outfit", "Manrope", "Plus Jakarta Sans", "Sora", "Figtree", "Rubik", "Karla", "Mulish", "Urbanist", "Lexend", "Barlow", "IBM Plex Sans", "Source Sans 3", "Noto Sans", "Quicksand", "Josefin Sans", "Archivo", "Red Hat Display", "Epilogue", "Albert Sans", "Onest", "Instrument Sans", "Bricolage Grotesque", "Schibsted Grotesk", "Playfair Display", "Merriweather", "Lora", "Libre Baskerville", "Cormorant Garamond", "EB Garamond", "Crimson Pro", "DM Serif Display", "Fraunces", "Instrument Serif", "Source Serif 4", "Noto Serif", "Bodoni Moda", "Young Serif", "Bebas Neue", "Oswald", "Anton", "Archivo Black", "Abril Fatface", "Righteous", "Unbounded", "Syne", "Lobster", "Bungee", "Monoton", "Rubik Mono One", "Dela Gothic One", "Pacifico", "Caveat", "Dancing Script", "Satisfy", "Great Vibes", "Permanent Marker", "Shadows Into Light", "Kalam", "JetBrains Mono", "Space Mono", "IBM Plex Mono", "Fira Code", "DM Mono", "Roboto Mono"])
-      return false unless font_family_validator.valid?(@font_family)
+      return false if !@space_above.nil? && @space_above > 160
+      return false if !@space_above.nil? && @space_above < -32
+      return false if !@space_below.nil? && @space_below > 160
+      return false if !@space_below.nil? && @space_below < -32
       align_validator = EnumAttributeValidator.new('String', ["left", "center", "right"])
       return false unless align_validator.valid?(@align)
       animation_validator = EnumAttributeValidator.new('String', ["none", "in-fade", "in-up", "in-zoom", "pulse", "wiggle", "bounce", "glow"])
       return false unless animation_validator.valid?(@animation)
+      reveal_validator = EnumAttributeValidator.new('String', ["fade", "up", "down", "left", "right", "zoom", "blur", "none"])
+      return false unless reveal_validator.valid?(@reveal)
+      return false if !@item_stagger.nil? && @item_stagger > 400
+      return false if !@item_stagger.nil? && @item_stagger < 0
       device_validator = EnumAttributeValidator.new('String', ["mobile", "desktop"])
       return false unless device_validator.valid?(@device)
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] text_color Value to be assigned
+    def text_color=(text_color)
+      if !text_color.nil? && text_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "text_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !text_color.nil? && text_color !~ pattern
+        fail ArgumentError, "invalid value for \"text_color\", must conform to the pattern #{pattern}."
+      end
+
+      @text_color = text_color
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] background_color Value to be assigned
+    def background_color=(background_color)
+      if background_color.nil?
+        fail ArgumentError, 'background_color cannot be nil'
+      end
+
+      if background_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "background_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if background_color !~ pattern
+        fail ArgumentError, "invalid value for \"background_color\", must conform to the pattern #{pattern}."
+      end
+
+      @background_color = background_color
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] button_color Value to be assigned
+    def button_color=(button_color)
+      if button_color.nil?
+        fail ArgumentError, 'button_color cannot be nil'
+      end
+
+      if button_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "button_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if button_color !~ pattern
+        fail ArgumentError, "invalid value for \"button_color\", must conform to the pattern #{pattern}."
+      end
+
+      @button_color = button_color
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] accent_color Value to be assigned
+    def accent_color=(accent_color)
+      if !accent_color.nil? && accent_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "accent_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !accent_color.nil? && accent_color !~ pattern
+        fail ArgumentError, "invalid value for \"accent_color\", must conform to the pattern #{pattern}."
+      end
+
+      @accent_color = accent_color
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] border_color Value to be assigned
+    def border_color=(border_color)
+      if !border_color.nil? && border_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "border_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !border_color.nil? && border_color !~ pattern
+        fail ArgumentError, "invalid value for \"border_color\", must conform to the pattern #{pattern}."
+      end
+
+      @border_color = border_color
     end
 
     # Custom attribute writer method with validation
@@ -264,14 +541,40 @@ module LinkyHubApi
       @padding = padding
     end
 
-    # Custom attribute writer method checking allowed values (enum).
-    # @param [Object] font_family Object to be assigned
-    def font_family=(font_family)
-      validator = EnumAttributeValidator.new('String', ["System", "Georgia", "Times New Roman", "Courier New", "Inter", "Roboto", "Open Sans", "Lato", "Montserrat", "Poppins", "Raleway", "Nunito", "Space Grotesk", "DM Sans", "Work Sans", "Outfit", "Manrope", "Plus Jakarta Sans", "Sora", "Figtree", "Rubik", "Karla", "Mulish", "Urbanist", "Lexend", "Barlow", "IBM Plex Sans", "Source Sans 3", "Noto Sans", "Quicksand", "Josefin Sans", "Archivo", "Red Hat Display", "Epilogue", "Albert Sans", "Onest", "Instrument Sans", "Bricolage Grotesque", "Schibsted Grotesk", "Playfair Display", "Merriweather", "Lora", "Libre Baskerville", "Cormorant Garamond", "EB Garamond", "Crimson Pro", "DM Serif Display", "Fraunces", "Instrument Serif", "Source Serif 4", "Noto Serif", "Bodoni Moda", "Young Serif", "Bebas Neue", "Oswald", "Anton", "Archivo Black", "Abril Fatface", "Righteous", "Unbounded", "Syne", "Lobster", "Bungee", "Monoton", "Rubik Mono One", "Dela Gothic One", "Pacifico", "Caveat", "Dancing Script", "Satisfy", "Great Vibes", "Permanent Marker", "Shadows Into Light", "Kalam", "JetBrains Mono", "Space Mono", "IBM Plex Mono", "Fira Code", "DM Mono", "Roboto Mono"])
-      unless validator.valid?(font_family)
-        fail ArgumentError, "invalid value for \"font_family\", must be one of #{validator.allowable_values}."
+    # Custom attribute writer method with validation
+    # @param [Object] space_above Value to be assigned
+    def space_above=(space_above)
+      if space_above.nil?
+        fail ArgumentError, 'space_above cannot be nil'
       end
-      @font_family = font_family
+
+      if space_above > 160
+        fail ArgumentError, 'invalid value for "space_above", must be smaller than or equal to 160.'
+      end
+
+      if space_above < -32
+        fail ArgumentError, 'invalid value for "space_above", must be greater than or equal to -32.'
+      end
+
+      @space_above = space_above
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] space_below Value to be assigned
+    def space_below=(space_below)
+      if space_below.nil?
+        fail ArgumentError, 'space_below cannot be nil'
+      end
+
+      if space_below > 160
+        fail ArgumentError, 'invalid value for "space_below", must be smaller than or equal to 160.'
+      end
+
+      if space_below < -32
+        fail ArgumentError, 'invalid value for "space_below", must be greater than or equal to -32.'
+      end
+
+      @space_below = space_below
     end
 
     # Custom attribute writer method checking allowed values (enum).
@@ -292,6 +595,34 @@ module LinkyHubApi
         fail ArgumentError, "invalid value for \"animation\", must be one of #{validator.allowable_values}."
       end
       @animation = animation
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] reveal Object to be assigned
+    def reveal=(reveal)
+      validator = EnumAttributeValidator.new('String', ["fade", "up", "down", "left", "right", "zoom", "blur", "none"])
+      unless validator.valid?(reveal)
+        fail ArgumentError, "invalid value for \"reveal\", must be one of #{validator.allowable_values}."
+      end
+      @reveal = reveal
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] item_stagger Value to be assigned
+    def item_stagger=(item_stagger)
+      if item_stagger.nil?
+        fail ArgumentError, 'item_stagger cannot be nil'
+      end
+
+      if item_stagger > 400
+        fail ArgumentError, 'invalid value for "item_stagger", must be smaller than or equal to 400.'
+      end
+
+      if item_stagger < 0
+        fail ArgumentError, 'invalid value for "item_stagger", must be greater than or equal to 0.'
+      end
+
+      @item_stagger = item_stagger
     end
 
     # Custom attribute writer method checking allowed values (enum).
@@ -316,11 +647,23 @@ module LinkyHubApi
           border_color == o.border_color &&
           radius == o.radius &&
           padding == o.padding &&
+          space_above == o.space_above &&
+          space_below == o.space_below &&
           font_family == o.font_family &&
           align == o.align &&
+          look == o.look &&
+          media_load == o.media_load &&
+          surface == o.surface &&
           animation == o.animation &&
+          animation_options == o.animation_options &&
+          reveal == o.reveal &&
+          item_stagger == o.item_stagger &&
+          effects == o.effects &&
+          item_effects == o.item_effects &&
           device == o.device &&
-          responsive == o.responsive
+          responsive == o.responsive &&
+          responsive_style == o.responsive_style &&
+          order == o.order
     end
 
     # @see the `==` method
@@ -332,7 +675,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [text_color, background_color, button_color, accent_color, border_color, radius, padding, font_family, align, animation, device, responsive].hash
+      [text_color, background_color, button_color, accent_color, border_color, radius, padding, space_above, space_below, font_family, align, look, media_load, surface, animation, animation_options, reveal, item_stagger, effects, item_effects, device, responsive, responsive_style, order].hash
     end
 
     # Builds the object from hash

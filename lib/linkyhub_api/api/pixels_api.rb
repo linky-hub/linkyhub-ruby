@@ -43,7 +43,7 @@ module LinkyHubApi
         fail ArgumentError, "Missing the required parameter 'provider' when calling PixelsApi.pixels_delete"
       end
       # verify enum value
-      allowable_values = ["META", "GA4", "TIKTOK", "PINTEREST", "SNAP", "LINKEDIN"]
+      allowable_values = ["COOKIEMUNCH", "COOKIEBOT", "ONETRUST", "USERCENTRICS", "TERMLY", "IUBENDA", "LUCIDA", "GA4", "GTM", "PLAUSIBLE", "FATHOM", "UMAMI", "POSTHOG", "DATADOG", "MATOMO", "CLARITY", "META", "TIKTOK", "PINTEREST", "SNAP", "LINKEDIN", "X", "REDDIT", "GOOGLE_ADS", "MICROSOFT_ADS", "HOTJAR", "MIXPANEL", "AMPLITUDE", "SEGMENT", "KLAVIYO", "SIMPLE_ANALYTICS", "DIDOMI", "COOKIEYES", "OSANO", "AXEPTIO"]
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
       end
@@ -177,7 +177,7 @@ module LinkyHubApi
         fail ArgumentError, "Missing the required parameter 'provider' when calling PixelsApi.pixels_set"
       end
       # verify enum value
-      allowable_values = ["META", "GA4", "TIKTOK", "PINTEREST", "SNAP", "LINKEDIN"]
+      allowable_values = ["COOKIEMUNCH", "COOKIEBOT", "ONETRUST", "USERCENTRICS", "TERMLY", "IUBENDA", "LUCIDA", "GA4", "GTM", "PLAUSIBLE", "FATHOM", "UMAMI", "POSTHOG", "DATADOG", "MATOMO", "CLARITY", "META", "TIKTOK", "PINTEREST", "SNAP", "LINKEDIN", "X", "REDDIT", "GOOGLE_ADS", "MICROSOFT_ADS", "HOTJAR", "MIXPANEL", "AMPLITUDE", "SEGMENT", "KLAVIYO", "SIMPLE_ANALYTICS", "DIDOMI", "COOKIEYES", "OSANO", "AXEPTIO"]
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
       end

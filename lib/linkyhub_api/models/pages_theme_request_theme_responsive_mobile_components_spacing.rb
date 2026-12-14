@@ -15,23 +15,50 @@ require 'time'
 
 module LinkyHubApi
   class PagesThemeRequestThemeResponsiveMobileComponentsSpacing < ApiModelBase
-    # Gap between blocks (px)
+    # Gap between blocks (px, 0 to 96)
     attr_accessor :block_gap
 
-    # Section padding (px)
+    # Section padding (px, 0 to 128)
     attr_accessor :section_padding
 
-    # Card padding (px)
+    # Card padding (px, 0 to 64)
     attr_accessor :card_padding
 
-    # Gap inside blocks (px)
+    # Gap inside blocks (px, 0 to 48)
     attr_accessor :inner_gap
 
-    # Content max width (px)
+    # Content max width (px, 320 to 1600)
     attr_accessor :max_width
 
     # Default alignment
     attr_accessor :align
+
+    # Page side padding (px, 0 to 64)
+    attr_accessor :page_padding_x
+
+    # Page top padding (px, 0 to 200)
+    attr_accessor :page_padding_top
+
+    # Page bottom padding (px, 0 to 200)
+    attr_accessor :page_padding_bottom
+
+    # Short pages sit
+    attr_accessor :content_align_v
+
+    # Space above the bottom blocks (px, 0 to 160)
+    attr_accessor :bottom_zone_gap
+
+    # Gap between the bottom blocks (px, 0 to 48)
+    attr_accessor :bottom_zone_item_gap
+
+    # Corner blocks: distance from the edge (px, 0 to 48)
+    attr_accessor :corner_inset
+
+    # Corner blocks: gap between them (px, 0 to 24)
+    attr_accessor :corner_gap
+
+    # Corner blocks line up with
+    attr_accessor :corner_anchor
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -63,7 +90,16 @@ module LinkyHubApi
         :'card_padding' => :'cardPadding',
         :'inner_gap' => :'innerGap',
         :'max_width' => :'maxWidth',
-        :'align' => :'align'
+        :'align' => :'align',
+        :'page_padding_x' => :'pagePaddingX',
+        :'page_padding_top' => :'pagePaddingTop',
+        :'page_padding_bottom' => :'pagePaddingBottom',
+        :'content_align_v' => :'contentAlignV',
+        :'bottom_zone_gap' => :'bottomZoneGap',
+        :'bottom_zone_item_gap' => :'bottomZoneItemGap',
+        :'corner_inset' => :'cornerInset',
+        :'corner_gap' => :'cornerGap',
+        :'corner_anchor' => :'cornerAnchor'
       }
     end
 
@@ -85,7 +121,16 @@ module LinkyHubApi
         :'card_padding' => :'Integer',
         :'inner_gap' => :'Integer',
         :'max_width' => :'Integer',
-        :'align' => :'String'
+        :'align' => :'String',
+        :'page_padding_x' => :'Integer',
+        :'page_padding_top' => :'Integer',
+        :'page_padding_bottom' => :'Integer',
+        :'content_align_v' => :'String',
+        :'bottom_zone_gap' => :'Integer',
+        :'bottom_zone_item_gap' => :'Integer',
+        :'corner_inset' => :'Integer',
+        :'corner_gap' => :'Integer',
+        :'corner_anchor' => :'String'
       }
     end
 
@@ -134,6 +179,42 @@ module LinkyHubApi
       if attributes.key?(:'align')
         self.align = attributes[:'align']
       end
+
+      if attributes.key?(:'page_padding_x')
+        self.page_padding_x = attributes[:'page_padding_x']
+      end
+
+      if attributes.key?(:'page_padding_top')
+        self.page_padding_top = attributes[:'page_padding_top']
+      end
+
+      if attributes.key?(:'page_padding_bottom')
+        self.page_padding_bottom = attributes[:'page_padding_bottom']
+      end
+
+      if attributes.key?(:'content_align_v')
+        self.content_align_v = attributes[:'content_align_v']
+      end
+
+      if attributes.key?(:'bottom_zone_gap')
+        self.bottom_zone_gap = attributes[:'bottom_zone_gap']
+      end
+
+      if attributes.key?(:'bottom_zone_item_gap')
+        self.bottom_zone_item_gap = attributes[:'bottom_zone_item_gap']
+      end
+
+      if attributes.key?(:'corner_inset')
+        self.corner_inset = attributes[:'corner_inset']
+      end
+
+      if attributes.key?(:'corner_gap')
+        self.corner_gap = attributes[:'corner_gap']
+      end
+
+      if attributes.key?(:'corner_anchor')
+        self.corner_anchor = attributes[:'corner_anchor']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -181,6 +262,62 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "max_width", must be greater than or equal to 320.')
       end
 
+      if !@page_padding_x.nil? && @page_padding_x > 64
+        invalid_properties.push('invalid value for "page_padding_x", must be smaller than or equal to 64.')
+      end
+
+      if !@page_padding_x.nil? && @page_padding_x < 0
+        invalid_properties.push('invalid value for "page_padding_x", must be greater than or equal to 0.')
+      end
+
+      if !@page_padding_top.nil? && @page_padding_top > 200
+        invalid_properties.push('invalid value for "page_padding_top", must be smaller than or equal to 200.')
+      end
+
+      if !@page_padding_top.nil? && @page_padding_top < 0
+        invalid_properties.push('invalid value for "page_padding_top", must be greater than or equal to 0.')
+      end
+
+      if !@page_padding_bottom.nil? && @page_padding_bottom > 200
+        invalid_properties.push('invalid value for "page_padding_bottom", must be smaller than or equal to 200.')
+      end
+
+      if !@page_padding_bottom.nil? && @page_padding_bottom < 0
+        invalid_properties.push('invalid value for "page_padding_bottom", must be greater than or equal to 0.')
+      end
+
+      if !@bottom_zone_gap.nil? && @bottom_zone_gap > 160
+        invalid_properties.push('invalid value for "bottom_zone_gap", must be smaller than or equal to 160.')
+      end
+
+      if !@bottom_zone_gap.nil? && @bottom_zone_gap < 0
+        invalid_properties.push('invalid value for "bottom_zone_gap", must be greater than or equal to 0.')
+      end
+
+      if !@bottom_zone_item_gap.nil? && @bottom_zone_item_gap > 48
+        invalid_properties.push('invalid value for "bottom_zone_item_gap", must be smaller than or equal to 48.')
+      end
+
+      if !@bottom_zone_item_gap.nil? && @bottom_zone_item_gap < 0
+        invalid_properties.push('invalid value for "bottom_zone_item_gap", must be greater than or equal to 0.')
+      end
+
+      if !@corner_inset.nil? && @corner_inset > 48
+        invalid_properties.push('invalid value for "corner_inset", must be smaller than or equal to 48.')
+      end
+
+      if !@corner_inset.nil? && @corner_inset < 0
+        invalid_properties.push('invalid value for "corner_inset", must be greater than or equal to 0.')
+      end
+
+      if !@corner_gap.nil? && @corner_gap > 24
+        invalid_properties.push('invalid value for "corner_gap", must be smaller than or equal to 24.')
+      end
+
+      if !@corner_gap.nil? && @corner_gap < 0
+        invalid_properties.push('invalid value for "corner_gap", must be greater than or equal to 0.')
+      end
+
       invalid_properties
     end
 
@@ -200,6 +337,24 @@ module LinkyHubApi
       return false if !@max_width.nil? && @max_width < 320
       align_validator = EnumAttributeValidator.new('String', ["left", "center", "right"])
       return false unless align_validator.valid?(@align)
+      return false if !@page_padding_x.nil? && @page_padding_x > 64
+      return false if !@page_padding_x.nil? && @page_padding_x < 0
+      return false if !@page_padding_top.nil? && @page_padding_top > 200
+      return false if !@page_padding_top.nil? && @page_padding_top < 0
+      return false if !@page_padding_bottom.nil? && @page_padding_bottom > 200
+      return false if !@page_padding_bottom.nil? && @page_padding_bottom < 0
+      content_align_v_validator = EnumAttributeValidator.new('String', ["top", "center"])
+      return false unless content_align_v_validator.valid?(@content_align_v)
+      return false if !@bottom_zone_gap.nil? && @bottom_zone_gap > 160
+      return false if !@bottom_zone_gap.nil? && @bottom_zone_gap < 0
+      return false if !@bottom_zone_item_gap.nil? && @bottom_zone_item_gap > 48
+      return false if !@bottom_zone_item_gap.nil? && @bottom_zone_item_gap < 0
+      return false if !@corner_inset.nil? && @corner_inset > 48
+      return false if !@corner_inset.nil? && @corner_inset < 0
+      return false if !@corner_gap.nil? && @corner_gap > 24
+      return false if !@corner_gap.nil? && @corner_gap < 0
+      corner_anchor_validator = EnumAttributeValidator.new('String', ["viewport", "column"])
+      return false unless corner_anchor_validator.valid?(@corner_anchor)
       true
     end
 
@@ -303,6 +458,152 @@ module LinkyHubApi
       @align = align
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] page_padding_x Value to be assigned
+    def page_padding_x=(page_padding_x)
+      if page_padding_x.nil?
+        fail ArgumentError, 'page_padding_x cannot be nil'
+      end
+
+      if page_padding_x > 64
+        fail ArgumentError, 'invalid value for "page_padding_x", must be smaller than or equal to 64.'
+      end
+
+      if page_padding_x < 0
+        fail ArgumentError, 'invalid value for "page_padding_x", must be greater than or equal to 0.'
+      end
+
+      @page_padding_x = page_padding_x
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] page_padding_top Value to be assigned
+    def page_padding_top=(page_padding_top)
+      if page_padding_top.nil?
+        fail ArgumentError, 'page_padding_top cannot be nil'
+      end
+
+      if page_padding_top > 200
+        fail ArgumentError, 'invalid value for "page_padding_top", must be smaller than or equal to 200.'
+      end
+
+      if page_padding_top < 0
+        fail ArgumentError, 'invalid value for "page_padding_top", must be greater than or equal to 0.'
+      end
+
+      @page_padding_top = page_padding_top
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] page_padding_bottom Value to be assigned
+    def page_padding_bottom=(page_padding_bottom)
+      if page_padding_bottom.nil?
+        fail ArgumentError, 'page_padding_bottom cannot be nil'
+      end
+
+      if page_padding_bottom > 200
+        fail ArgumentError, 'invalid value for "page_padding_bottom", must be smaller than or equal to 200.'
+      end
+
+      if page_padding_bottom < 0
+        fail ArgumentError, 'invalid value for "page_padding_bottom", must be greater than or equal to 0.'
+      end
+
+      @page_padding_bottom = page_padding_bottom
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] content_align_v Object to be assigned
+    def content_align_v=(content_align_v)
+      validator = EnumAttributeValidator.new('String', ["top", "center"])
+      unless validator.valid?(content_align_v)
+        fail ArgumentError, "invalid value for \"content_align_v\", must be one of #{validator.allowable_values}."
+      end
+      @content_align_v = content_align_v
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] bottom_zone_gap Value to be assigned
+    def bottom_zone_gap=(bottom_zone_gap)
+      if bottom_zone_gap.nil?
+        fail ArgumentError, 'bottom_zone_gap cannot be nil'
+      end
+
+      if bottom_zone_gap > 160
+        fail ArgumentError, 'invalid value for "bottom_zone_gap", must be smaller than or equal to 160.'
+      end
+
+      if bottom_zone_gap < 0
+        fail ArgumentError, 'invalid value for "bottom_zone_gap", must be greater than or equal to 0.'
+      end
+
+      @bottom_zone_gap = bottom_zone_gap
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] bottom_zone_item_gap Value to be assigned
+    def bottom_zone_item_gap=(bottom_zone_item_gap)
+      if bottom_zone_item_gap.nil?
+        fail ArgumentError, 'bottom_zone_item_gap cannot be nil'
+      end
+
+      if bottom_zone_item_gap > 48
+        fail ArgumentError, 'invalid value for "bottom_zone_item_gap", must be smaller than or equal to 48.'
+      end
+
+      if bottom_zone_item_gap < 0
+        fail ArgumentError, 'invalid value for "bottom_zone_item_gap", must be greater than or equal to 0.'
+      end
+
+      @bottom_zone_item_gap = bottom_zone_item_gap
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] corner_inset Value to be assigned
+    def corner_inset=(corner_inset)
+      if corner_inset.nil?
+        fail ArgumentError, 'corner_inset cannot be nil'
+      end
+
+      if corner_inset > 48
+        fail ArgumentError, 'invalid value for "corner_inset", must be smaller than or equal to 48.'
+      end
+
+      if corner_inset < 0
+        fail ArgumentError, 'invalid value for "corner_inset", must be greater than or equal to 0.'
+      end
+
+      @corner_inset = corner_inset
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] corner_gap Value to be assigned
+    def corner_gap=(corner_gap)
+      if corner_gap.nil?
+        fail ArgumentError, 'corner_gap cannot be nil'
+      end
+
+      if corner_gap > 24
+        fail ArgumentError, 'invalid value for "corner_gap", must be smaller than or equal to 24.'
+      end
+
+      if corner_gap < 0
+        fail ArgumentError, 'invalid value for "corner_gap", must be greater than or equal to 0.'
+      end
+
+      @corner_gap = corner_gap
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] corner_anchor Object to be assigned
+    def corner_anchor=(corner_anchor)
+      validator = EnumAttributeValidator.new('String', ["viewport", "column"])
+      unless validator.valid?(corner_anchor)
+        fail ArgumentError, "invalid value for \"corner_anchor\", must be one of #{validator.allowable_values}."
+      end
+      @corner_anchor = corner_anchor
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -313,7 +614,16 @@ module LinkyHubApi
           card_padding == o.card_padding &&
           inner_gap == o.inner_gap &&
           max_width == o.max_width &&
-          align == o.align
+          align == o.align &&
+          page_padding_x == o.page_padding_x &&
+          page_padding_top == o.page_padding_top &&
+          page_padding_bottom == o.page_padding_bottom &&
+          content_align_v == o.content_align_v &&
+          bottom_zone_gap == o.bottom_zone_gap &&
+          bottom_zone_item_gap == o.bottom_zone_item_gap &&
+          corner_inset == o.corner_inset &&
+          corner_gap == o.corner_gap &&
+          corner_anchor == o.corner_anchor
     end
 
     # @see the `==` method
@@ -325,7 +635,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [block_gap, section_padding, card_padding, inner_gap, max_width, align].hash
+      [block_gap, section_padding, card_padding, inner_gap, max_width, align, page_padding_x, page_padding_top, page_padding_bottom, content_align_v, bottom_zone_gap, bottom_zone_item_gap, corner_inset, corner_gap, corner_anchor].hash
     end
 
     # Builds the object from hash

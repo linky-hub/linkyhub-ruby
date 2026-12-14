@@ -4,16 +4,16 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
-| [**media_fonts**](MediaApi.md#media_fonts) | **POST** /media/fonts | Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts. |
-| [**media_upload**](MediaApi.md#media_upload) | **POST** /media | Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings. |
-| [**media_videos**](MediaApi.md#media_videos) | **POST** /media/videos | Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute. |
+| [**media_fonts**](MediaApi.md#media_fonts) | **POST** /media/fonts | Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts. |
+| [**media_upload**](MediaApi.md#media_upload) | **POST** /media | Upload an image or SVG icon (multipart, part \&quot;file\&quot;; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings. |
+| [**media_videos**](MediaApi.md#media_videos) | **POST** /media/videos | Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot;, or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute. |
 
 
 ## media_fonts
 
 > Object media_fonts(file, opts)
 
-Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts.
 
 ### Examples
 
@@ -37,7 +37,7 @@ opts = {
 }
 
 begin
-  # Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+  # Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts.
   result = api_instance.media_fonts(file, opts)
   p result
 rescue LinkyHubApi::ApiError => e
@@ -53,7 +53,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+  # Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts.
   data, status_code, headers = api_instance.media_fonts_with_http_info(file, opts)
   p status_code # => 2xx
   p headers # => { ... }
@@ -89,7 +89,7 @@ end
 
 > Object media_upload(file, opts)
 
-Upload an image (multipart, part \"file\") and get a URL for product images or block settings.
+Upload an image or SVG icon (multipart, part \"file\"; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings.
 
 ### Examples
 
@@ -112,7 +112,7 @@ opts = {
 }
 
 begin
-  # Upload an image (multipart, part \"file\") and get a URL for product images or block settings.
+  # Upload an image or SVG icon (multipart, part \"file\"; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings.
   result = api_instance.media_upload(file, opts)
   p result
 rescue LinkyHubApi::ApiError => e
@@ -128,7 +128,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Upload an image (multipart, part \"file\") and get a URL for product images or block settings.
+  # Upload an image or SVG icon (multipart, part \"file\"; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings.
   data, status_code, headers = api_instance.media_upload_with_http_info(file, opts)
   p status_code # => 2xx
   p headers # => { ... }
@@ -163,7 +163,7 @@ end
 
 > Object media_videos(file, opts)
 
-Upload a video (Pro) for a video background or block: multipart part \"file\" (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+Upload a video (Pro) for a video background or block: multipart part \"file\", or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
 
 ### Examples
 
@@ -190,7 +190,7 @@ opts = {
 }
 
 begin
-  # Upload a video (Pro) for a video background or block: multipart part \"file\" (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+  # Upload a video (Pro) for a video background or block: multipart part \"file\", or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
   result = api_instance.media_videos(file, opts)
   p result
 rescue LinkyHubApi::ApiError => e
@@ -206,7 +206,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Upload a video (Pro) for a video background or block: multipart part \"file\" (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+  # Upload a video (Pro) for a video background or block: multipart part \"file\", or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
   data, status_code, headers = api_instance.media_videos_with_http_info(file, opts)
   p status_code # => 2xx
   p headers # => { ... }

@@ -15,6 +15,8 @@ require 'time'
 
 module LinkyHubApi
   class PagesThemeRequestThemeComponents < ApiModelBase
+    attr_accessor :text
+
     attr_accessor :inputs
 
     attr_accessor :controls
@@ -25,23 +27,63 @@ module LinkyHubApi
 
     attr_accessor :page
 
+    attr_accessor :scrollers
+
     attr_accessor :surfaces
 
     attr_accessor :widgets
 
+    attr_accessor :commerce
+
+    attr_accessor :sheet
+
+    attr_accessor :behaviour
+
+    attr_accessor :overlay
+
+    attr_accessor :disclosure
+
+    attr_accessor :motion
+
+    attr_accessor :feedback
+
     attr_accessor :spacing
+
+    attr_accessor :jump_nav
+
+    attr_accessor :look
+
+    attr_accessor :media
+
+    attr_accessor :labels
+
+    attr_accessor :page_settings
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'text' => :'text',
         :'inputs' => :'inputs',
         :'controls' => :'controls',
         :'slider' => :'slider',
         :'buttons' => :'buttons',
         :'page' => :'page',
+        :'scrollers' => :'scrollers',
         :'surfaces' => :'surfaces',
         :'widgets' => :'widgets',
-        :'spacing' => :'spacing'
+        :'commerce' => :'commerce',
+        :'sheet' => :'sheet',
+        :'behaviour' => :'behaviour',
+        :'overlay' => :'overlay',
+        :'disclosure' => :'disclosure',
+        :'motion' => :'motion',
+        :'feedback' => :'feedback',
+        :'spacing' => :'spacing',
+        :'jump_nav' => :'jumpNav',
+        :'look' => :'look',
+        :'media' => :'media',
+        :'labels' => :'labels',
+        :'page_settings' => :'pageSettings'
       }
     end
 
@@ -58,14 +100,28 @@ module LinkyHubApi
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'text' => :'PagesThemeRequestThemeResponsiveMobileComponentsText',
         :'inputs' => :'PagesThemeRequestThemeResponsiveMobileComponentsInputs',
         :'controls' => :'PagesThemeRequestThemeResponsiveMobileComponentsControls',
         :'slider' => :'PagesThemeRequestThemeResponsiveMobileComponentsSlider',
         :'buttons' => :'PagesThemeRequestThemeResponsiveMobileComponentsButtons',
         :'page' => :'PagesThemeRequestThemeResponsiveMobileComponentsPage',
+        :'scrollers' => :'PagesThemeRequestThemeResponsiveMobileComponentsScrollers',
         :'surfaces' => :'PagesThemeRequestThemeResponsiveMobileComponentsSurfaces',
         :'widgets' => :'PagesThemeRequestThemeResponsiveMobileComponentsWidgets',
-        :'spacing' => :'PagesThemeRequestThemeResponsiveMobileComponentsSpacing'
+        :'commerce' => :'PagesThemeRequestThemeResponsiveMobileComponentsCommerce',
+        :'sheet' => :'PagesThemeRequestThemeResponsiveMobileComponentsSheet',
+        :'behaviour' => :'PagesThemeRequestThemeResponsiveMobileComponentsBehaviour',
+        :'overlay' => :'PagesThemeRequestThemeResponsiveMobileComponentsOverlay',
+        :'disclosure' => :'PagesThemeRequestThemeResponsiveMobileComponentsDisclosure',
+        :'motion' => :'PagesThemeRequestThemeResponsiveMobileComponentsMotion',
+        :'feedback' => :'PagesThemeRequestThemeResponsiveMobileComponentsFeedback',
+        :'spacing' => :'PagesThemeRequestThemeResponsiveMobileComponentsSpacing',
+        :'jump_nav' => :'PagesThemeRequestThemeResponsiveMobileComponentsJumpNav',
+        :'look' => :'PagesThemeRequestThemeResponsiveMobileComponentsLook',
+        :'media' => :'PagesThemeRequestThemeResponsiveMobileComponentsMedia',
+        :'labels' => :'PagesThemeRequestThemeResponsiveMobileComponentsLabels',
+        :'page_settings' => :'PagesThemeRequestThemeResponsiveMobileComponentsPageSettings'
       }
     end
 
@@ -91,6 +147,10 @@ module LinkyHubApi
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'text')
+        self.text = attributes[:'text']
+      end
+
       if attributes.key?(:'inputs')
         self.inputs = attributes[:'inputs']
       end
@@ -111,6 +171,10 @@ module LinkyHubApi
         self.page = attributes[:'page']
       end
 
+      if attributes.key?(:'scrollers')
+        self.scrollers = attributes[:'scrollers']
+      end
+
       if attributes.key?(:'surfaces')
         self.surfaces = attributes[:'surfaces']
       end
@@ -119,8 +183,56 @@ module LinkyHubApi
         self.widgets = attributes[:'widgets']
       end
 
+      if attributes.key?(:'commerce')
+        self.commerce = attributes[:'commerce']
+      end
+
+      if attributes.key?(:'sheet')
+        self.sheet = attributes[:'sheet']
+      end
+
+      if attributes.key?(:'behaviour')
+        self.behaviour = attributes[:'behaviour']
+      end
+
+      if attributes.key?(:'overlay')
+        self.overlay = attributes[:'overlay']
+      end
+
+      if attributes.key?(:'disclosure')
+        self.disclosure = attributes[:'disclosure']
+      end
+
+      if attributes.key?(:'motion')
+        self.motion = attributes[:'motion']
+      end
+
+      if attributes.key?(:'feedback')
+        self.feedback = attributes[:'feedback']
+      end
+
       if attributes.key?(:'spacing')
         self.spacing = attributes[:'spacing']
+      end
+
+      if attributes.key?(:'jump_nav')
+        self.jump_nav = attributes[:'jump_nav']
+      end
+
+      if attributes.key?(:'look')
+        self.look = attributes[:'look']
+      end
+
+      if attributes.key?(:'media')
+        self.media = attributes[:'media']
+      end
+
+      if attributes.key?(:'labels')
+        self.labels = attributes[:'labels']
+      end
+
+      if attributes.key?(:'page_settings')
+        self.page_settings = attributes[:'page_settings']
       end
     end
 
@@ -144,14 +256,28 @@ module LinkyHubApi
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          text == o.text &&
           inputs == o.inputs &&
           controls == o.controls &&
           slider == o.slider &&
           buttons == o.buttons &&
           page == o.page &&
+          scrollers == o.scrollers &&
           surfaces == o.surfaces &&
           widgets == o.widgets &&
-          spacing == o.spacing
+          commerce == o.commerce &&
+          sheet == o.sheet &&
+          behaviour == o.behaviour &&
+          overlay == o.overlay &&
+          disclosure == o.disclosure &&
+          motion == o.motion &&
+          feedback == o.feedback &&
+          spacing == o.spacing &&
+          jump_nav == o.jump_nav &&
+          look == o.look &&
+          media == o.media &&
+          labels == o.labels &&
+          page_settings == o.page_settings
     end
 
     # @see the `==` method
@@ -163,7 +289,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [inputs, controls, slider, buttons, page, surfaces, widgets, spacing].hash
+      [text, inputs, controls, slider, buttons, page, scrollers, surfaces, widgets, commerce, sheet, behaviour, overlay, disclosure, motion, feedback, spacing, jump_nav, look, media, labels, page_settings].hash
     end
 
     # Builds the object from hash

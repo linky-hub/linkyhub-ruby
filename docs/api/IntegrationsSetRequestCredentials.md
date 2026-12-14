@@ -10,6 +10,7 @@
 | **publication_id** | **String** |  | [optional] |
 | **webhook_url** | **String** |  | [optional] |
 | **webhook_secret** | **String** |  | [optional] |
+| **tag_api_key** | **String** |  | [optional] |
 
 ## Example
 
@@ -22,7 +23,8 @@ instance = LinkyHubApi::IntegrationsSetRequestCredentials.new(
   server_prefix: null,
   publication_id: null,
   webhook_url: null,
-  webhook_secret: null
+  webhook_secret: null,
+  tag_api_key: null
 )
 ```
 

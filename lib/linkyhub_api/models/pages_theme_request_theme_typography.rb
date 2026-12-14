@@ -19,20 +19,50 @@ module LinkyHubApi
 
     attr_accessor :button_font
 
+    # Number in px, 14 to 72.
     attr_accessor :name_size
 
+    # Number in px, 12 to 22.
     attr_accessor :body_size
 
+    # Number in px, 12 to 22.
     attr_accessor :button_size
+
+    # Block titles and section headings (h2, h3). Absent = each one's built-in size.
+    attr_accessor :heading_size
+
+    # Number in px, 11 to 24.
+    attr_accessor :bio_size
+
+    # Image and media captions.
+    attr_accessor :caption_size
 
     attr_accessor :heading_weight
 
+    attr_accessor :body_weight
+
+    attr_accessor :name_weight
+
+    # Link buttons.
+    attr_accessor :button_weight
+
+    attr_accessor :name_case
+
+    attr_accessor :heading_case
+
+    # balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent = auto.
+    attr_accessor :text_wrap
+
+    # Number in × the font size (unitless), 1 to 2.2.
     attr_accessor :line_height
 
+    # Number in em, -0.05 to 0.3.
     attr_accessor :letter_spacing
 
+    # Number in em, -0.05 to 0.3.
     attr_accessor :heading_letter_spacing
 
+    # Uploaded fonts; several files may share a family (one per weight/style).
     attr_accessor :custom_fonts
 
     class EnumAttributeValidator
@@ -65,7 +95,16 @@ module LinkyHubApi
         :'name_size' => :'nameSize',
         :'body_size' => :'bodySize',
         :'button_size' => :'buttonSize',
+        :'heading_size' => :'headingSize',
+        :'bio_size' => :'bioSize',
+        :'caption_size' => :'captionSize',
         :'heading_weight' => :'headingWeight',
+        :'body_weight' => :'bodyWeight',
+        :'name_weight' => :'nameWeight',
+        :'button_weight' => :'buttonWeight',
+        :'name_case' => :'nameCase',
+        :'heading_case' => :'headingCase',
+        :'text_wrap' => :'textWrap',
         :'line_height' => :'lineHeight',
         :'letter_spacing' => :'letterSpacing',
         :'heading_letter_spacing' => :'headingLetterSpacing',
@@ -91,7 +130,16 @@ module LinkyHubApi
         :'name_size' => :'Integer',
         :'body_size' => :'Integer',
         :'button_size' => :'Integer',
+        :'heading_size' => :'Integer',
+        :'bio_size' => :'Integer',
+        :'caption_size' => :'Integer',
         :'heading_weight' => :'String',
+        :'body_weight' => :'String',
+        :'name_weight' => :'String',
+        :'button_weight' => :'String',
+        :'name_case' => :'String',
+        :'heading_case' => :'String',
+        :'text_wrap' => :'String',
         :'line_height' => :'Float',
         :'letter_spacing' => :'Float',
         :'heading_letter_spacing' => :'Float',
@@ -141,8 +189,44 @@ module LinkyHubApi
         self.button_size = attributes[:'button_size']
       end
 
+      if attributes.key?(:'heading_size')
+        self.heading_size = attributes[:'heading_size']
+      end
+
+      if attributes.key?(:'bio_size')
+        self.bio_size = attributes[:'bio_size']
+      end
+
+      if attributes.key?(:'caption_size')
+        self.caption_size = attributes[:'caption_size']
+      end
+
       if attributes.key?(:'heading_weight')
         self.heading_weight = attributes[:'heading_weight']
+      end
+
+      if attributes.key?(:'body_weight')
+        self.body_weight = attributes[:'body_weight']
+      end
+
+      if attributes.key?(:'name_weight')
+        self.name_weight = attributes[:'name_weight']
+      end
+
+      if attributes.key?(:'button_weight')
+        self.button_weight = attributes[:'button_weight']
+      end
+
+      if attributes.key?(:'name_case')
+        self.name_case = attributes[:'name_case']
+      end
+
+      if attributes.key?(:'heading_case')
+        self.heading_case = attributes[:'heading_case']
+      end
+
+      if attributes.key?(:'text_wrap')
+        self.text_wrap = attributes[:'text_wrap']
       end
 
       if attributes.key?(:'line_height')
@@ -201,6 +285,30 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "button_size", must be greater than or equal to 12.')
       end
 
+      if !@heading_size.nil? && @heading_size > 64
+        invalid_properties.push('invalid value for "heading_size", must be smaller than or equal to 64.')
+      end
+
+      if !@heading_size.nil? && @heading_size < 14
+        invalid_properties.push('invalid value for "heading_size", must be greater than or equal to 14.')
+      end
+
+      if !@bio_size.nil? && @bio_size > 24
+        invalid_properties.push('invalid value for "bio_size", must be smaller than or equal to 24.')
+      end
+
+      if !@bio_size.nil? && @bio_size < 11
+        invalid_properties.push('invalid value for "bio_size", must be greater than or equal to 11.')
+      end
+
+      if !@caption_size.nil? && @caption_size > 18
+        invalid_properties.push('invalid value for "caption_size", must be smaller than or equal to 18.')
+      end
+
+      if !@caption_size.nil? && @caption_size < 10
+        invalid_properties.push('invalid value for "caption_size", must be greater than or equal to 10.')
+      end
+
       if !@line_height.nil? && @line_height > 2.2
         invalid_properties.push('invalid value for "line_height", must be smaller than or equal to 2.2.')
       end
@@ -240,8 +348,26 @@ module LinkyHubApi
       return false if !@body_size.nil? && @body_size < 12
       return false if !@button_size.nil? && @button_size > 22
       return false if !@button_size.nil? && @button_size < 12
+      return false if !@heading_size.nil? && @heading_size > 64
+      return false if !@heading_size.nil? && @heading_size < 14
+      return false if !@bio_size.nil? && @bio_size > 24
+      return false if !@bio_size.nil? && @bio_size < 11
+      return false if !@caption_size.nil? && @caption_size > 18
+      return false if !@caption_size.nil? && @caption_size < 10
       heading_weight_validator = EnumAttributeValidator.new('String', ["400", "500", "600", "700", "800", "900"])
       return false unless heading_weight_validator.valid?(@heading_weight)
+      body_weight_validator = EnumAttributeValidator.new('String', ["300", "400", "500", "600", "700", "800", "900"])
+      return false unless body_weight_validator.valid?(@body_weight)
+      name_weight_validator = EnumAttributeValidator.new('String', ["300", "400", "500", "600", "700", "800", "900"])
+      return false unless name_weight_validator.valid?(@name_weight)
+      button_weight_validator = EnumAttributeValidator.new('String', ["300", "400", "500", "600", "700", "800", "900"])
+      return false unless button_weight_validator.valid?(@button_weight)
+      name_case_validator = EnumAttributeValidator.new('String', ["none", "uppercase", "lowercase", "capitalize"])
+      return false unless name_case_validator.valid?(@name_case)
+      heading_case_validator = EnumAttributeValidator.new('String', ["none", "uppercase", "lowercase", "capitalize"])
+      return false unless heading_case_validator.valid?(@heading_case)
+      text_wrap_validator = EnumAttributeValidator.new('String', ["auto", "balance", "pretty"])
+      return false unless text_wrap_validator.valid?(@text_wrap)
       return false if !@line_height.nil? && @line_height > 2.2
       return false if !@line_height.nil? && @line_height < 1
       return false if !@letter_spacing.nil? && @letter_spacing > 0.3
@@ -333,6 +459,60 @@ module LinkyHubApi
       @button_size = button_size
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] heading_size Value to be assigned
+    def heading_size=(heading_size)
+      if heading_size.nil?
+        fail ArgumentError, 'heading_size cannot be nil'
+      end
+
+      if heading_size > 64
+        fail ArgumentError, 'invalid value for "heading_size", must be smaller than or equal to 64.'
+      end
+
+      if heading_size < 14
+        fail ArgumentError, 'invalid value for "heading_size", must be greater than or equal to 14.'
+      end
+
+      @heading_size = heading_size
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] bio_size Value to be assigned
+    def bio_size=(bio_size)
+      if bio_size.nil?
+        fail ArgumentError, 'bio_size cannot be nil'
+      end
+
+      if bio_size > 24
+        fail ArgumentError, 'invalid value for "bio_size", must be smaller than or equal to 24.'
+      end
+
+      if bio_size < 11
+        fail ArgumentError, 'invalid value for "bio_size", must be greater than or equal to 11.'
+      end
+
+      @bio_size = bio_size
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] caption_size Value to be assigned
+    def caption_size=(caption_size)
+      if caption_size.nil?
+        fail ArgumentError, 'caption_size cannot be nil'
+      end
+
+      if caption_size > 18
+        fail ArgumentError, 'invalid value for "caption_size", must be smaller than or equal to 18.'
+      end
+
+      if caption_size < 10
+        fail ArgumentError, 'invalid value for "caption_size", must be greater than or equal to 10.'
+      end
+
+      @caption_size = caption_size
+    end
+
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] heading_weight Object to be assigned
     def heading_weight=(heading_weight)
@@ -341,6 +521,66 @@ module LinkyHubApi
         fail ArgumentError, "invalid value for \"heading_weight\", must be one of #{validator.allowable_values}."
       end
       @heading_weight = heading_weight
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] body_weight Object to be assigned
+    def body_weight=(body_weight)
+      validator = EnumAttributeValidator.new('String', ["300", "400", "500", "600", "700", "800", "900"])
+      unless validator.valid?(body_weight)
+        fail ArgumentError, "invalid value for \"body_weight\", must be one of #{validator.allowable_values}."
+      end
+      @body_weight = body_weight
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] name_weight Object to be assigned
+    def name_weight=(name_weight)
+      validator = EnumAttributeValidator.new('String', ["300", "400", "500", "600", "700", "800", "900"])
+      unless validator.valid?(name_weight)
+        fail ArgumentError, "invalid value for \"name_weight\", must be one of #{validator.allowable_values}."
+      end
+      @name_weight = name_weight
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] button_weight Object to be assigned
+    def button_weight=(button_weight)
+      validator = EnumAttributeValidator.new('String', ["300", "400", "500", "600", "700", "800", "900"])
+      unless validator.valid?(button_weight)
+        fail ArgumentError, "invalid value for \"button_weight\", must be one of #{validator.allowable_values}."
+      end
+      @button_weight = button_weight
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] name_case Object to be assigned
+    def name_case=(name_case)
+      validator = EnumAttributeValidator.new('String', ["none", "uppercase", "lowercase", "capitalize"])
+      unless validator.valid?(name_case)
+        fail ArgumentError, "invalid value for \"name_case\", must be one of #{validator.allowable_values}."
+      end
+      @name_case = name_case
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] heading_case Object to be assigned
+    def heading_case=(heading_case)
+      validator = EnumAttributeValidator.new('String', ["none", "uppercase", "lowercase", "capitalize"])
+      unless validator.valid?(heading_case)
+        fail ArgumentError, "invalid value for \"heading_case\", must be one of #{validator.allowable_values}."
+      end
+      @heading_case = heading_case
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] text_wrap Object to be assigned
+    def text_wrap=(text_wrap)
+      validator = EnumAttributeValidator.new('String', ["auto", "balance", "pretty"])
+      unless validator.valid?(text_wrap)
+        fail ArgumentError, "invalid value for \"text_wrap\", must be one of #{validator.allowable_values}."
+      end
+      @text_wrap = text_wrap
     end
 
     # Custom attribute writer method with validation
@@ -407,7 +647,16 @@ module LinkyHubApi
           name_size == o.name_size &&
           body_size == o.body_size &&
           button_size == o.button_size &&
+          heading_size == o.heading_size &&
+          bio_size == o.bio_size &&
+          caption_size == o.caption_size &&
           heading_weight == o.heading_weight &&
+          body_weight == o.body_weight &&
+          name_weight == o.name_weight &&
+          button_weight == o.button_weight &&
+          name_case == o.name_case &&
+          heading_case == o.heading_case &&
+          text_wrap == o.text_wrap &&
           line_height == o.line_height &&
           letter_spacing == o.letter_spacing &&
           heading_letter_spacing == o.heading_letter_spacing &&
@@ -423,7 +672,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [heading_font, button_font, name_size, body_size, button_size, heading_weight, line_height, letter_spacing, heading_letter_spacing, custom_fonts].hash
+      [heading_font, button_font, name_size, body_size, button_size, heading_size, bio_size, caption_size, heading_weight, body_weight, name_weight, button_weight, name_case, heading_case, text_wrap, line_height, letter_spacing, heading_letter_spacing, custom_fonts].hash
     end
 
     # Builds the object from hash

@@ -19,11 +19,41 @@ module LinkyHubApi
 
     attr_accessor :url
 
+    # The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent = 400.
+    attr_accessor :weight
+
+    # Absent = normal.
+    attr_accessor :style
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'family' => :'family',
-        :'url' => :'url'
+        :'url' => :'url',
+        :'weight' => :'weight',
+        :'style' => :'style'
       }
     end
 
@@ -41,7 +71,9 @@ module LinkyHubApi
     def self.openapi_types
       {
         :'family' => :'String',
-        :'url' => :'String'
+        :'url' => :'String',
+        :'weight' => :'Integer',
+        :'style' => :'String'
       }
     end
 
@@ -78,6 +110,14 @@ module LinkyHubApi
       else
         self.url = nil
       end
+
+      if attributes.key?(:'weight')
+        self.weight = attributes[:'weight']
+      end
+
+      if attributes.key?(:'style')
+        self.style = attributes[:'style']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -97,6 +137,14 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "url", the character length must be smaller than or equal to 2048.')
       end
 
+      if !@weight.nil? && @weight > 900
+        invalid_properties.push('invalid value for "weight", must be smaller than or equal to 900.')
+      end
+
+      if !@weight.nil? && @weight < 100
+        invalid_properties.push('invalid value for "weight", must be greater than or equal to 100.')
+      end
+
       invalid_properties
     end
 
@@ -107,6 +155,10 @@ module LinkyHubApi
       return false if @family.nil?
       return false if @url.nil?
       return false if @url.to_s.length > 2048
+      return false if !@weight.nil? && @weight > 900
+      return false if !@weight.nil? && @weight < 100
+      style_validator = EnumAttributeValidator.new('String', ["normal", "italic"])
+      return false unless style_validator.valid?(@style)
       true
     end
 
@@ -134,13 +186,43 @@ module LinkyHubApi
       @url = url
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] weight Value to be assigned
+    def weight=(weight)
+      if weight.nil?
+        fail ArgumentError, 'weight cannot be nil'
+      end
+
+      if weight > 900
+        fail ArgumentError, 'invalid value for "weight", must be smaller than or equal to 900.'
+      end
+
+      if weight < 100
+        fail ArgumentError, 'invalid value for "weight", must be greater than or equal to 100.'
+      end
+
+      @weight = weight
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] style Object to be assigned
+    def style=(style)
+      validator = EnumAttributeValidator.new('String', ["normal", "italic"])
+      unless validator.valid?(style)
+        fail ArgumentError, "invalid value for \"style\", must be one of #{validator.allowable_values}."
+      end
+      @style = style
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
           family == o.family &&
-          url == o.url
+          url == o.url &&
+          weight == o.weight &&
+          style == o.style
     end
 
     # @see the `==` method
@@ -152,7 +234,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [family, url].hash
+      [family, url, weight, style].hash
     end
 
     # Builds the object from hash

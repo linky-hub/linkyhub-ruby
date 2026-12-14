@@ -24,17 +24,20 @@ module LinkyHubApi
     # Primary border
     attr_accessor :primary_border
 
-    # Border width (px)
+    # Border width (px, 0 to 6)
     attr_accessor :border_width
 
-    # Radius (px)
+    # Radius (px, 0 to 40)
     attr_accessor :radius
 
-    # Padding (vertical) (px)
+    # Padding (vertical) (px, 0 to 32)
     attr_accessor :padding_y
 
-    # Padding (horizontal) (px)
+    # Padding (horizontal) (px, 0 to 48)
     attr_accessor :padding_x
+
+    # Link blocks use this padding
+    attr_accessor :link_padding
 
     # Shadow
     attr_accessor :shadow
@@ -56,6 +59,51 @@ module LinkyHubApi
 
     # Ghost text
     attr_accessor :ghost_text
+
+    # Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)
+    attr_accessor :auto_text
+
+    # Hover
+    attr_accessor :hover
+
+    # Hover amount (%, 0 to 30)
+    attr_accessor :hover_amount
+
+    # Primary background on hover
+    attr_accessor :hover_bg
+
+    # Primary text on hover
+    attr_accessor :hover_text
+
+    # Link blocks use this hover/press too
+    attr_accessor :link_hover
+
+    # Link \"Copied\" feedback
+    attr_accessor :feedback_style
+
+    # Size while pressed (%, 90 to 100)
+    attr_accessor :press_scale
+
+    # Hover/press transition (ms, 0 to 600)
+    attr_accessor :transition_ms
+
+    # Hover/press easing
+    attr_accessor :transition_ease
+
+    # While submitting
+    attr_accessor :loading_style
+
+    # Text size (px, 11 to 22)
+    attr_accessor :font_size
+
+    # Gap between icon and text (px, 0 to 24)
+    attr_accessor :gap
+
+    # Secondary border width (px, 0 to 6)
+    attr_accessor :secondary_border_width
+
+    # Ghost hover tint (%, 0 to 30)
+    attr_accessor :ghost_hover_tint
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -89,13 +137,29 @@ module LinkyHubApi
         :'radius' => :'radius',
         :'padding_y' => :'paddingY',
         :'padding_x' => :'paddingX',
+        :'link_padding' => :'linkPadding',
         :'shadow' => :'shadow',
         :'weight' => :'weight',
         :'text_case' => :'textCase',
         :'secondary_bg' => :'secondaryBg',
         :'secondary_text' => :'secondaryText',
         :'secondary_border' => :'secondaryBorder',
-        :'ghost_text' => :'ghostText'
+        :'ghost_text' => :'ghostText',
+        :'auto_text' => :'autoText',
+        :'hover' => :'hover',
+        :'hover_amount' => :'hoverAmount',
+        :'hover_bg' => :'hoverBg',
+        :'hover_text' => :'hoverText',
+        :'link_hover' => :'linkHover',
+        :'feedback_style' => :'feedbackStyle',
+        :'press_scale' => :'pressScale',
+        :'transition_ms' => :'transitionMs',
+        :'transition_ease' => :'transitionEase',
+        :'loading_style' => :'loadingStyle',
+        :'font_size' => :'fontSize',
+        :'gap' => :'gap',
+        :'secondary_border_width' => :'secondaryBorderWidth',
+        :'ghost_hover_tint' => :'ghostHoverTint'
       }
     end
 
@@ -119,13 +183,29 @@ module LinkyHubApi
         :'radius' => :'Integer',
         :'padding_y' => :'Integer',
         :'padding_x' => :'Integer',
+        :'link_padding' => :'String',
         :'shadow' => :'String',
         :'weight' => :'String',
         :'text_case' => :'String',
         :'secondary_bg' => :'String',
         :'secondary_text' => :'String',
         :'secondary_border' => :'String',
-        :'ghost_text' => :'String'
+        :'ghost_text' => :'String',
+        :'auto_text' => :'String',
+        :'hover' => :'String',
+        :'hover_amount' => :'Integer',
+        :'hover_bg' => :'String',
+        :'hover_text' => :'String',
+        :'link_hover' => :'String',
+        :'feedback_style' => :'String',
+        :'press_scale' => :'Integer',
+        :'transition_ms' => :'Integer',
+        :'transition_ease' => :'String',
+        :'loading_style' => :'String',
+        :'font_size' => :'Integer',
+        :'gap' => :'Integer',
+        :'secondary_border_width' => :'Integer',
+        :'ghost_hover_tint' => :'Integer'
       }
     end
 
@@ -179,6 +259,10 @@ module LinkyHubApi
         self.padding_x = attributes[:'padding_x']
       end
 
+      if attributes.key?(:'link_padding')
+        self.link_padding = attributes[:'link_padding']
+      end
+
       if attributes.key?(:'shadow')
         self.shadow = attributes[:'shadow']
       end
@@ -206,6 +290,66 @@ module LinkyHubApi
       if attributes.key?(:'ghost_text')
         self.ghost_text = attributes[:'ghost_text']
       end
+
+      if attributes.key?(:'auto_text')
+        self.auto_text = attributes[:'auto_text']
+      end
+
+      if attributes.key?(:'hover')
+        self.hover = attributes[:'hover']
+      end
+
+      if attributes.key?(:'hover_amount')
+        self.hover_amount = attributes[:'hover_amount']
+      end
+
+      if attributes.key?(:'hover_bg')
+        self.hover_bg = attributes[:'hover_bg']
+      end
+
+      if attributes.key?(:'hover_text')
+        self.hover_text = attributes[:'hover_text']
+      end
+
+      if attributes.key?(:'link_hover')
+        self.link_hover = attributes[:'link_hover']
+      end
+
+      if attributes.key?(:'feedback_style')
+        self.feedback_style = attributes[:'feedback_style']
+      end
+
+      if attributes.key?(:'press_scale')
+        self.press_scale = attributes[:'press_scale']
+      end
+
+      if attributes.key?(:'transition_ms')
+        self.transition_ms = attributes[:'transition_ms']
+      end
+
+      if attributes.key?(:'transition_ease')
+        self.transition_ease = attributes[:'transition_ease']
+      end
+
+      if attributes.key?(:'loading_style')
+        self.loading_style = attributes[:'loading_style']
+      end
+
+      if attributes.key?(:'font_size')
+        self.font_size = attributes[:'font_size']
+      end
+
+      if attributes.key?(:'gap')
+        self.gap = attributes[:'gap']
+      end
+
+      if attributes.key?(:'secondary_border_width')
+        self.secondary_border_width = attributes[:'secondary_border_width']
+      end
+
+      if attributes.key?(:'ghost_hover_tint')
+        self.ghost_hover_tint = attributes[:'ghost_hover_tint']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -213,6 +357,33 @@ module LinkyHubApi
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@primary_bg.nil? && @primary_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "primary_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@primary_bg.nil? && @primary_bg !~ pattern
+        invalid_properties.push("invalid value for \"primary_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@primary_text.nil? && @primary_text.to_s.length > 120
+        invalid_properties.push('invalid value for "primary_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@primary_text.nil? && @primary_text !~ pattern
+        invalid_properties.push("invalid value for \"primary_text\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@primary_border.nil? && @primary_border.to_s.length > 120
+        invalid_properties.push('invalid value for "primary_border", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@primary_border.nil? && @primary_border !~ pattern
+        invalid_properties.push("invalid value for \"primary_border\", must conform to the pattern #{pattern}.")
+      end
+
       if !@border_width.nil? && @border_width > 6
         invalid_properties.push('invalid value for "border_width", must be smaller than or equal to 6.')
       end
@@ -245,6 +416,116 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "padding_x", must be greater than or equal to 0.')
       end
 
+      if !@secondary_bg.nil? && @secondary_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "secondary_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@secondary_bg.nil? && @secondary_bg !~ pattern
+        invalid_properties.push("invalid value for \"secondary_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@secondary_text.nil? && @secondary_text.to_s.length > 120
+        invalid_properties.push('invalid value for "secondary_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@secondary_text.nil? && @secondary_text !~ pattern
+        invalid_properties.push("invalid value for \"secondary_text\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@secondary_border.nil? && @secondary_border.to_s.length > 120
+        invalid_properties.push('invalid value for "secondary_border", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@secondary_border.nil? && @secondary_border !~ pattern
+        invalid_properties.push("invalid value for \"secondary_border\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@ghost_text.nil? && @ghost_text.to_s.length > 120
+        invalid_properties.push('invalid value for "ghost_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@ghost_text.nil? && @ghost_text !~ pattern
+        invalid_properties.push("invalid value for \"ghost_text\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@hover_amount.nil? && @hover_amount > 30
+        invalid_properties.push('invalid value for "hover_amount", must be smaller than or equal to 30.')
+      end
+
+      if !@hover_amount.nil? && @hover_amount < 0
+        invalid_properties.push('invalid value for "hover_amount", must be greater than or equal to 0.')
+      end
+
+      if !@hover_bg.nil? && @hover_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "hover_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@hover_bg.nil? && @hover_bg !~ pattern
+        invalid_properties.push("invalid value for \"hover_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@hover_text.nil? && @hover_text.to_s.length > 120
+        invalid_properties.push('invalid value for "hover_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@hover_text.nil? && @hover_text !~ pattern
+        invalid_properties.push("invalid value for \"hover_text\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@press_scale.nil? && @press_scale > 100
+        invalid_properties.push('invalid value for "press_scale", must be smaller than or equal to 100.')
+      end
+
+      if !@press_scale.nil? && @press_scale < 90
+        invalid_properties.push('invalid value for "press_scale", must be greater than or equal to 90.')
+      end
+
+      if !@transition_ms.nil? && @transition_ms > 600
+        invalid_properties.push('invalid value for "transition_ms", must be smaller than or equal to 600.')
+      end
+
+      if !@transition_ms.nil? && @transition_ms < 0
+        invalid_properties.push('invalid value for "transition_ms", must be greater than or equal to 0.')
+      end
+
+      if !@font_size.nil? && @font_size > 22
+        invalid_properties.push('invalid value for "font_size", must be smaller than or equal to 22.')
+      end
+
+      if !@font_size.nil? && @font_size < 11
+        invalid_properties.push('invalid value for "font_size", must be greater than or equal to 11.')
+      end
+
+      if !@gap.nil? && @gap > 24
+        invalid_properties.push('invalid value for "gap", must be smaller than or equal to 24.')
+      end
+
+      if !@gap.nil? && @gap < 0
+        invalid_properties.push('invalid value for "gap", must be greater than or equal to 0.')
+      end
+
+      if !@secondary_border_width.nil? && @secondary_border_width > 6
+        invalid_properties.push('invalid value for "secondary_border_width", must be smaller than or equal to 6.')
+      end
+
+      if !@secondary_border_width.nil? && @secondary_border_width < 0
+        invalid_properties.push('invalid value for "secondary_border_width", must be greater than or equal to 0.')
+      end
+
+      if !@ghost_hover_tint.nil? && @ghost_hover_tint > 30
+        invalid_properties.push('invalid value for "ghost_hover_tint", must be smaller than or equal to 30.')
+      end
+
+      if !@ghost_hover_tint.nil? && @ghost_hover_tint < 0
+        invalid_properties.push('invalid value for "ghost_hover_tint", must be greater than or equal to 0.')
+      end
+
       invalid_properties
     end
 
@@ -252,6 +533,12 @@ module LinkyHubApi
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@primary_bg.nil? && @primary_bg.to_s.length > 120
+      return false if !@primary_bg.nil? && @primary_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@primary_text.nil? && @primary_text.to_s.length > 120
+      return false if !@primary_text.nil? && @primary_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@primary_border.nil? && @primary_border.to_s.length > 120
+      return false if !@primary_border.nil? && @primary_border !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@border_width.nil? && @border_width > 6
       return false if !@border_width.nil? && @border_width < 0
       return false if !@radius.nil? && @radius > 40
@@ -260,13 +547,110 @@ module LinkyHubApi
       return false if !@padding_y.nil? && @padding_y < 0
       return false if !@padding_x.nil? && @padding_x > 48
       return false if !@padding_x.nil? && @padding_x < 0
+      link_padding_validator = EnumAttributeValidator.new('String', ["preset", "theme"])
+      return false unless link_padding_validator.valid?(@link_padding)
       shadow_validator = EnumAttributeValidator.new('String', ["none", "sm", "md", "lg", "hard", "glow"])
       return false unless shadow_validator.valid?(@shadow)
       weight_validator = EnumAttributeValidator.new('String', ["400", "500", "600", "700", "800"])
       return false unless weight_validator.valid?(@weight)
       text_case_validator = EnumAttributeValidator.new('String', ["none", "uppercase"])
       return false unless text_case_validator.valid?(@text_case)
+      return false if !@secondary_bg.nil? && @secondary_bg.to_s.length > 120
+      return false if !@secondary_bg.nil? && @secondary_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@secondary_text.nil? && @secondary_text.to_s.length > 120
+      return false if !@secondary_text.nil? && @secondary_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@secondary_border.nil? && @secondary_border.to_s.length > 120
+      return false if !@secondary_border.nil? && @secondary_border !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@ghost_text.nil? && @ghost_text.to_s.length > 120
+      return false if !@ghost_text.nil? && @ghost_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      auto_text_validator = EnumAttributeValidator.new('String', ["on", "off"])
+      return false unless auto_text_validator.valid?(@auto_text)
+      hover_validator = EnumAttributeValidator.new('String', ["brighten", "darken", "lift", "scale", "none"])
+      return false unless hover_validator.valid?(@hover)
+      return false if !@hover_amount.nil? && @hover_amount > 30
+      return false if !@hover_amount.nil? && @hover_amount < 0
+      return false if !@hover_bg.nil? && @hover_bg.to_s.length > 120
+      return false if !@hover_bg.nil? && @hover_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@hover_text.nil? && @hover_text.to_s.length > 120
+      return false if !@hover_text.nil? && @hover_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      link_hover_validator = EnumAttributeValidator.new('String', ["off", "on"])
+      return false unless link_hover_validator.valid?(@link_hover)
+      feedback_style_validator = EnumAttributeValidator.new('String', ["overlay", "replaceText", "toast"])
+      return false unless feedback_style_validator.valid?(@feedback_style)
+      return false if !@press_scale.nil? && @press_scale > 100
+      return false if !@press_scale.nil? && @press_scale < 90
+      return false if !@transition_ms.nil? && @transition_ms > 600
+      return false if !@transition_ms.nil? && @transition_ms < 0
+      transition_ease_validator = EnumAttributeValidator.new('String', ["ease", "ease-out", "ease-in-out", "linear", "spring"])
+      return false unless transition_ease_validator.valid?(@transition_ease)
+      loading_style_validator = EnumAttributeValidator.new('String', ["text", "spinner", "spinner+text"])
+      return false unless loading_style_validator.valid?(@loading_style)
+      return false if !@font_size.nil? && @font_size > 22
+      return false if !@font_size.nil? && @font_size < 11
+      return false if !@gap.nil? && @gap > 24
+      return false if !@gap.nil? && @gap < 0
+      return false if !@secondary_border_width.nil? && @secondary_border_width > 6
+      return false if !@secondary_border_width.nil? && @secondary_border_width < 0
+      return false if !@ghost_hover_tint.nil? && @ghost_hover_tint > 30
+      return false if !@ghost_hover_tint.nil? && @ghost_hover_tint < 0
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] primary_bg Value to be assigned
+    def primary_bg=(primary_bg)
+      if primary_bg.nil?
+        fail ArgumentError, 'primary_bg cannot be nil'
+      end
+
+      if primary_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "primary_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if primary_bg !~ pattern
+        fail ArgumentError, "invalid value for \"primary_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @primary_bg = primary_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] primary_text Value to be assigned
+    def primary_text=(primary_text)
+      if primary_text.nil?
+        fail ArgumentError, 'primary_text cannot be nil'
+      end
+
+      if primary_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "primary_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if primary_text !~ pattern
+        fail ArgumentError, "invalid value for \"primary_text\", must conform to the pattern #{pattern}."
+      end
+
+      @primary_text = primary_text
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] primary_border Value to be assigned
+    def primary_border=(primary_border)
+      if primary_border.nil?
+        fail ArgumentError, 'primary_border cannot be nil'
+      end
+
+      if primary_border.to_s.length > 120
+        fail ArgumentError, 'invalid value for "primary_border", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if primary_border !~ pattern
+        fail ArgumentError, "invalid value for \"primary_border\", must conform to the pattern #{pattern}."
+      end
+
+      @primary_border = primary_border
     end
 
     # Custom attribute writer method with validation
@@ -342,6 +726,16 @@ module LinkyHubApi
     end
 
     # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] link_padding Object to be assigned
+    def link_padding=(link_padding)
+      validator = EnumAttributeValidator.new('String', ["preset", "theme"])
+      unless validator.valid?(link_padding)
+        fail ArgumentError, "invalid value for \"link_padding\", must be one of #{validator.allowable_values}."
+      end
+      @link_padding = link_padding
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
     # @param [Object] shadow Object to be assigned
     def shadow=(shadow)
       validator = EnumAttributeValidator.new('String', ["none", "sm", "md", "lg", "hard", "glow"])
@@ -371,6 +765,306 @@ module LinkyHubApi
       @text_case = text_case
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] secondary_bg Value to be assigned
+    def secondary_bg=(secondary_bg)
+      if secondary_bg.nil?
+        fail ArgumentError, 'secondary_bg cannot be nil'
+      end
+
+      if secondary_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "secondary_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if secondary_bg !~ pattern
+        fail ArgumentError, "invalid value for \"secondary_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @secondary_bg = secondary_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] secondary_text Value to be assigned
+    def secondary_text=(secondary_text)
+      if secondary_text.nil?
+        fail ArgumentError, 'secondary_text cannot be nil'
+      end
+
+      if secondary_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "secondary_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if secondary_text !~ pattern
+        fail ArgumentError, "invalid value for \"secondary_text\", must conform to the pattern #{pattern}."
+      end
+
+      @secondary_text = secondary_text
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] secondary_border Value to be assigned
+    def secondary_border=(secondary_border)
+      if secondary_border.nil?
+        fail ArgumentError, 'secondary_border cannot be nil'
+      end
+
+      if secondary_border.to_s.length > 120
+        fail ArgumentError, 'invalid value for "secondary_border", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if secondary_border !~ pattern
+        fail ArgumentError, "invalid value for \"secondary_border\", must conform to the pattern #{pattern}."
+      end
+
+      @secondary_border = secondary_border
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] ghost_text Value to be assigned
+    def ghost_text=(ghost_text)
+      if ghost_text.nil?
+        fail ArgumentError, 'ghost_text cannot be nil'
+      end
+
+      if ghost_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "ghost_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if ghost_text !~ pattern
+        fail ArgumentError, "invalid value for \"ghost_text\", must conform to the pattern #{pattern}."
+      end
+
+      @ghost_text = ghost_text
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] auto_text Object to be assigned
+    def auto_text=(auto_text)
+      validator = EnumAttributeValidator.new('String', ["on", "off"])
+      unless validator.valid?(auto_text)
+        fail ArgumentError, "invalid value for \"auto_text\", must be one of #{validator.allowable_values}."
+      end
+      @auto_text = auto_text
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] hover Object to be assigned
+    def hover=(hover)
+      validator = EnumAttributeValidator.new('String', ["brighten", "darken", "lift", "scale", "none"])
+      unless validator.valid?(hover)
+        fail ArgumentError, "invalid value for \"hover\", must be one of #{validator.allowable_values}."
+      end
+      @hover = hover
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] hover_amount Value to be assigned
+    def hover_amount=(hover_amount)
+      if hover_amount.nil?
+        fail ArgumentError, 'hover_amount cannot be nil'
+      end
+
+      if hover_amount > 30
+        fail ArgumentError, 'invalid value for "hover_amount", must be smaller than or equal to 30.'
+      end
+
+      if hover_amount < 0
+        fail ArgumentError, 'invalid value for "hover_amount", must be greater than or equal to 0.'
+      end
+
+      @hover_amount = hover_amount
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] hover_bg Value to be assigned
+    def hover_bg=(hover_bg)
+      if hover_bg.nil?
+        fail ArgumentError, 'hover_bg cannot be nil'
+      end
+
+      if hover_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "hover_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if hover_bg !~ pattern
+        fail ArgumentError, "invalid value for \"hover_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @hover_bg = hover_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] hover_text Value to be assigned
+    def hover_text=(hover_text)
+      if hover_text.nil?
+        fail ArgumentError, 'hover_text cannot be nil'
+      end
+
+      if hover_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "hover_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if hover_text !~ pattern
+        fail ArgumentError, "invalid value for \"hover_text\", must conform to the pattern #{pattern}."
+      end
+
+      @hover_text = hover_text
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] link_hover Object to be assigned
+    def link_hover=(link_hover)
+      validator = EnumAttributeValidator.new('String', ["off", "on"])
+      unless validator.valid?(link_hover)
+        fail ArgumentError, "invalid value for \"link_hover\", must be one of #{validator.allowable_values}."
+      end
+      @link_hover = link_hover
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] feedback_style Object to be assigned
+    def feedback_style=(feedback_style)
+      validator = EnumAttributeValidator.new('String', ["overlay", "replaceText", "toast"])
+      unless validator.valid?(feedback_style)
+        fail ArgumentError, "invalid value for \"feedback_style\", must be one of #{validator.allowable_values}."
+      end
+      @feedback_style = feedback_style
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] press_scale Value to be assigned
+    def press_scale=(press_scale)
+      if press_scale.nil?
+        fail ArgumentError, 'press_scale cannot be nil'
+      end
+
+      if press_scale > 100
+        fail ArgumentError, 'invalid value for "press_scale", must be smaller than or equal to 100.'
+      end
+
+      if press_scale < 90
+        fail ArgumentError, 'invalid value for "press_scale", must be greater than or equal to 90.'
+      end
+
+      @press_scale = press_scale
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] transition_ms Value to be assigned
+    def transition_ms=(transition_ms)
+      if transition_ms.nil?
+        fail ArgumentError, 'transition_ms cannot be nil'
+      end
+
+      if transition_ms > 600
+        fail ArgumentError, 'invalid value for "transition_ms", must be smaller than or equal to 600.'
+      end
+
+      if transition_ms < 0
+        fail ArgumentError, 'invalid value for "transition_ms", must be greater than or equal to 0.'
+      end
+
+      @transition_ms = transition_ms
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] transition_ease Object to be assigned
+    def transition_ease=(transition_ease)
+      validator = EnumAttributeValidator.new('String', ["ease", "ease-out", "ease-in-out", "linear", "spring"])
+      unless validator.valid?(transition_ease)
+        fail ArgumentError, "invalid value for \"transition_ease\", must be one of #{validator.allowable_values}."
+      end
+      @transition_ease = transition_ease
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] loading_style Object to be assigned
+    def loading_style=(loading_style)
+      validator = EnumAttributeValidator.new('String', ["text", "spinner", "spinner+text"])
+      unless validator.valid?(loading_style)
+        fail ArgumentError, "invalid value for \"loading_style\", must be one of #{validator.allowable_values}."
+      end
+      @loading_style = loading_style
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] font_size Value to be assigned
+    def font_size=(font_size)
+      if font_size.nil?
+        fail ArgumentError, 'font_size cannot be nil'
+      end
+
+      if font_size > 22
+        fail ArgumentError, 'invalid value for "font_size", must be smaller than or equal to 22.'
+      end
+
+      if font_size < 11
+        fail ArgumentError, 'invalid value for "font_size", must be greater than or equal to 11.'
+      end
+
+      @font_size = font_size
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] gap Value to be assigned
+    def gap=(gap)
+      if gap.nil?
+        fail ArgumentError, 'gap cannot be nil'
+      end
+
+      if gap > 24
+        fail ArgumentError, 'invalid value for "gap", must be smaller than or equal to 24.'
+      end
+
+      if gap < 0
+        fail ArgumentError, 'invalid value for "gap", must be greater than or equal to 0.'
+      end
+
+      @gap = gap
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] secondary_border_width Value to be assigned
+    def secondary_border_width=(secondary_border_width)
+      if secondary_border_width.nil?
+        fail ArgumentError, 'secondary_border_width cannot be nil'
+      end
+
+      if secondary_border_width > 6
+        fail ArgumentError, 'invalid value for "secondary_border_width", must be smaller than or equal to 6.'
+      end
+
+      if secondary_border_width < 0
+        fail ArgumentError, 'invalid value for "secondary_border_width", must be greater than or equal to 0.'
+      end
+
+      @secondary_border_width = secondary_border_width
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] ghost_hover_tint Value to be assigned
+    def ghost_hover_tint=(ghost_hover_tint)
+      if ghost_hover_tint.nil?
+        fail ArgumentError, 'ghost_hover_tint cannot be nil'
+      end
+
+      if ghost_hover_tint > 30
+        fail ArgumentError, 'invalid value for "ghost_hover_tint", must be smaller than or equal to 30.'
+      end
+
+      if ghost_hover_tint < 0
+        fail ArgumentError, 'invalid value for "ghost_hover_tint", must be greater than or equal to 0.'
+      end
+
+      @ghost_hover_tint = ghost_hover_tint
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -383,13 +1077,29 @@ module LinkyHubApi
           radius == o.radius &&
           padding_y == o.padding_y &&
           padding_x == o.padding_x &&
+          link_padding == o.link_padding &&
           shadow == o.shadow &&
           weight == o.weight &&
           text_case == o.text_case &&
           secondary_bg == o.secondary_bg &&
           secondary_text == o.secondary_text &&
           secondary_border == o.secondary_border &&
-          ghost_text == o.ghost_text
+          ghost_text == o.ghost_text &&
+          auto_text == o.auto_text &&
+          hover == o.hover &&
+          hover_amount == o.hover_amount &&
+          hover_bg == o.hover_bg &&
+          hover_text == o.hover_text &&
+          link_hover == o.link_hover &&
+          feedback_style == o.feedback_style &&
+          press_scale == o.press_scale &&
+          transition_ms == o.transition_ms &&
+          transition_ease == o.transition_ease &&
+          loading_style == o.loading_style &&
+          font_size == o.font_size &&
+          gap == o.gap &&
+          secondary_border_width == o.secondary_border_width &&
+          ghost_hover_tint == o.ghost_hover_tint
     end
 
     # @see the `==` method
@@ -401,7 +1111,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [primary_bg, primary_text, primary_border, border_width, radius, padding_y, padding_x, shadow, weight, text_case, secondary_bg, secondary_text, secondary_border, ghost_text].hash
+      [primary_bg, primary_text, primary_border, border_width, radius, padding_y, padding_x, link_padding, shadow, weight, text_case, secondary_bg, secondary_text, secondary_border, ghost_text, auto_text, hover, hover_amount, hover_bg, hover_text, link_hover, feedback_style, press_scale, transition_ms, transition_ease, loading_style, font_size, gap, secondary_border_width, ghost_hover_tint].hash
     end
 
     # Builds the object from hash

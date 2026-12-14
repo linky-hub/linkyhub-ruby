@@ -33,7 +33,10 @@ opts = {
   background: 'background_example', # String | 
   size: 56, # Integer | 
   logo: true, # Boolean | 
-  margin: 56 # Integer | 
+  margin: 56, # Integer | 
+  track: true, # Boolean | 
+  utm_medium: 'utm_medium_example', # String | 
+  short_link_id: 'short_link_id_example' # String | 
 }
 
 begin
@@ -72,6 +75,9 @@ end
 | **size** | **Integer** |  | [optional] |
 | **logo** | **Boolean** |  | [optional] |
 | **margin** | **Integer** |  | [optional] |
+| **track** | **Boolean** |  | [optional] |
+| **utm_medium** | **String** |  | [optional] |
+| **short_link_id** | **String** |  | [optional] |
 
 ### Return type
 

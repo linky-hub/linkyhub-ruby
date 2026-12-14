@@ -27,34 +27,34 @@ module LinkyHubApi
     # Border colour
     attr_accessor :border_color
 
-    # Border width (px)
+    # Border width (px, 0 to 8)
     attr_accessor :border_width
 
     # Border style
     attr_accessor :border_style
 
-    # Radius (px)
+    # Radius (px, 0 to 40)
     attr_accessor :radius
 
-    # Padding (vertical) (px)
+    # Padding (vertical) (px, 0 to 32)
     attr_accessor :padding_y
 
-    # Padding (horizontal) (px)
+    # Padding (horizontal) (px, 0 to 40)
     attr_accessor :padding_x
 
     # Focus ring colour
     attr_accessor :focus_color
 
-    # Focus ring width (px)
+    # Focus ring width (px, 0 to 8)
     attr_accessor :focus_width
 
-    # Focus ring offset (px)
+    # Focus ring offset (px, -4 to 8)
     attr_accessor :focus_offset
 
     # Shadow
     attr_accessor :shadow
 
-    # Glass blur (px)
+    # Glass blur (px, 0 to 40)
     attr_accessor :blur
 
     # Error colour
@@ -62,6 +62,18 @@ module LinkyHubApi
 
     # Date/time picker scheme
     attr_accessor :scheme
+
+    # Text size (px, 12 to 20)
+    attr_accessor :font_size
+
+    # Border colour on hover
+    attr_accessor :hover_border_color
+
+    # Label colour
+    attr_accessor :label_color
+
+    # Label size (px, 10 to 18)
+    attr_accessor :label_size
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -103,7 +115,11 @@ module LinkyHubApi
         :'shadow' => :'shadow',
         :'blur' => :'blur',
         :'error_color' => :'errorColor',
-        :'scheme' => :'scheme'
+        :'scheme' => :'scheme',
+        :'font_size' => :'fontSize',
+        :'hover_border_color' => :'hoverBorderColor',
+        :'label_color' => :'labelColor',
+        :'label_size' => :'labelSize'
       }
     end
 
@@ -135,7 +151,11 @@ module LinkyHubApi
         :'shadow' => :'String',
         :'blur' => :'Integer',
         :'error_color' => :'String',
-        :'scheme' => :'String'
+        :'scheme' => :'String',
+        :'font_size' => :'Integer',
+        :'hover_border_color' => :'String',
+        :'label_color' => :'String',
+        :'label_size' => :'Integer'
       }
     end
 
@@ -224,6 +244,22 @@ module LinkyHubApi
       if attributes.key?(:'scheme')
         self.scheme = attributes[:'scheme']
       end
+
+      if attributes.key?(:'font_size')
+        self.font_size = attributes[:'font_size']
+      end
+
+      if attributes.key?(:'hover_border_color')
+        self.hover_border_color = attributes[:'hover_border_color']
+      end
+
+      if attributes.key?(:'label_color')
+        self.label_color = attributes[:'label_color']
+      end
+
+      if attributes.key?(:'label_size')
+        self.label_size = attributes[:'label_size']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -231,6 +267,42 @@ module LinkyHubApi
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@bg.nil? && @bg.to_s.length > 120
+        invalid_properties.push('invalid value for "bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@bg.nil? && @bg !~ pattern
+        invalid_properties.push("invalid value for \"bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@text.nil? && @text.to_s.length > 120
+        invalid_properties.push('invalid value for "text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@text.nil? && @text !~ pattern
+        invalid_properties.push("invalid value for \"text\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@placeholder.nil? && @placeholder.to_s.length > 120
+        invalid_properties.push('invalid value for "placeholder", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@placeholder.nil? && @placeholder !~ pattern
+        invalid_properties.push("invalid value for \"placeholder\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@border_color.nil? && @border_color.to_s.length > 120
+        invalid_properties.push('invalid value for "border_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@border_color.nil? && @border_color !~ pattern
+        invalid_properties.push("invalid value for \"border_color\", must conform to the pattern #{pattern}.")
+      end
+
       if !@border_width.nil? && @border_width > 8
         invalid_properties.push('invalid value for "border_width", must be smaller than or equal to 8.')
       end
@@ -263,6 +335,15 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "padding_x", must be greater than or equal to 0.')
       end
 
+      if !@focus_color.nil? && @focus_color.to_s.length > 120
+        invalid_properties.push('invalid value for "focus_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@focus_color.nil? && @focus_color !~ pattern
+        invalid_properties.push("invalid value for \"focus_color\", must conform to the pattern #{pattern}.")
+      end
+
       if !@focus_width.nil? && @focus_width > 8
         invalid_properties.push('invalid value for "focus_width", must be smaller than or equal to 8.')
       end
@@ -287,6 +368,49 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "blur", must be greater than or equal to 0.')
       end
 
+      if !@error_color.nil? && @error_color.to_s.length > 120
+        invalid_properties.push('invalid value for "error_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@error_color.nil? && @error_color !~ pattern
+        invalid_properties.push("invalid value for \"error_color\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@font_size.nil? && @font_size > 20
+        invalid_properties.push('invalid value for "font_size", must be smaller than or equal to 20.')
+      end
+
+      if !@font_size.nil? && @font_size < 12
+        invalid_properties.push('invalid value for "font_size", must be greater than or equal to 12.')
+      end
+
+      if !@hover_border_color.nil? && @hover_border_color.to_s.length > 120
+        invalid_properties.push('invalid value for "hover_border_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@hover_border_color.nil? && @hover_border_color !~ pattern
+        invalid_properties.push("invalid value for \"hover_border_color\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@label_color.nil? && @label_color.to_s.length > 120
+        invalid_properties.push('invalid value for "label_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@label_color.nil? && @label_color !~ pattern
+        invalid_properties.push("invalid value for \"label_color\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@label_size.nil? && @label_size > 18
+        invalid_properties.push('invalid value for "label_size", must be smaller than or equal to 18.')
+      end
+
+      if !@label_size.nil? && @label_size < 10
+        invalid_properties.push('invalid value for "label_size", must be greater than or equal to 10.')
+      end
+
       invalid_properties
     end
 
@@ -294,6 +418,14 @@ module LinkyHubApi
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@bg.nil? && @bg.to_s.length > 120
+      return false if !@bg.nil? && @bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@text.nil? && @text.to_s.length > 120
+      return false if !@text.nil? && @text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@placeholder.nil? && @placeholder.to_s.length > 120
+      return false if !@placeholder.nil? && @placeholder !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@border_color.nil? && @border_color.to_s.length > 120
+      return false if !@border_color.nil? && @border_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@border_width.nil? && @border_width > 8
       return false if !@border_width.nil? && @border_width < 0
       border_style_validator = EnumAttributeValidator.new('String', ["solid", "dashed", "dotted", "none"])
@@ -304,6 +436,8 @@ module LinkyHubApi
       return false if !@padding_y.nil? && @padding_y < 0
       return false if !@padding_x.nil? && @padding_x > 40
       return false if !@padding_x.nil? && @padding_x < 0
+      return false if !@focus_color.nil? && @focus_color.to_s.length > 120
+      return false if !@focus_color.nil? && @focus_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@focus_width.nil? && @focus_width > 8
       return false if !@focus_width.nil? && @focus_width < 0
       return false if !@focus_offset.nil? && @focus_offset > 8
@@ -312,9 +446,95 @@ module LinkyHubApi
       return false unless shadow_validator.valid?(@shadow)
       return false if !@blur.nil? && @blur > 40
       return false if !@blur.nil? && @blur < 0
+      return false if !@error_color.nil? && @error_color.to_s.length > 120
+      return false if !@error_color.nil? && @error_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       scheme_validator = EnumAttributeValidator.new('String', ["light", "dark"])
       return false unless scheme_validator.valid?(@scheme)
+      return false if !@font_size.nil? && @font_size > 20
+      return false if !@font_size.nil? && @font_size < 12
+      return false if !@hover_border_color.nil? && @hover_border_color.to_s.length > 120
+      return false if !@hover_border_color.nil? && @hover_border_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@label_color.nil? && @label_color.to_s.length > 120
+      return false if !@label_color.nil? && @label_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@label_size.nil? && @label_size > 18
+      return false if !@label_size.nil? && @label_size < 10
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] bg Value to be assigned
+    def bg=(bg)
+      if bg.nil?
+        fail ArgumentError, 'bg cannot be nil'
+      end
+
+      if bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if bg !~ pattern
+        fail ArgumentError, "invalid value for \"bg\", must conform to the pattern #{pattern}."
+      end
+
+      @bg = bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] text Value to be assigned
+    def text=(text)
+      if text.nil?
+        fail ArgumentError, 'text cannot be nil'
+      end
+
+      if text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if text !~ pattern
+        fail ArgumentError, "invalid value for \"text\", must conform to the pattern #{pattern}."
+      end
+
+      @text = text
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] placeholder Value to be assigned
+    def placeholder=(placeholder)
+      if placeholder.nil?
+        fail ArgumentError, 'placeholder cannot be nil'
+      end
+
+      if placeholder.to_s.length > 120
+        fail ArgumentError, 'invalid value for "placeholder", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if placeholder !~ pattern
+        fail ArgumentError, "invalid value for \"placeholder\", must conform to the pattern #{pattern}."
+      end
+
+      @placeholder = placeholder
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] border_color Value to be assigned
+    def border_color=(border_color)
+      if border_color.nil?
+        fail ArgumentError, 'border_color cannot be nil'
+      end
+
+      if border_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "border_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if border_color !~ pattern
+        fail ArgumentError, "invalid value for \"border_color\", must conform to the pattern #{pattern}."
+      end
+
+      @border_color = border_color
     end
 
     # Custom attribute writer method with validation
@@ -400,6 +620,25 @@ module LinkyHubApi
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] focus_color Value to be assigned
+    def focus_color=(focus_color)
+      if focus_color.nil?
+        fail ArgumentError, 'focus_color cannot be nil'
+      end
+
+      if focus_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "focus_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if focus_color !~ pattern
+        fail ArgumentError, "invalid value for \"focus_color\", must conform to the pattern #{pattern}."
+      end
+
+      @focus_color = focus_color
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] focus_width Value to be assigned
     def focus_width=(focus_width)
       if focus_width.nil?
@@ -463,6 +702,25 @@ module LinkyHubApi
       @blur = blur
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] error_color Value to be assigned
+    def error_color=(error_color)
+      if error_color.nil?
+        fail ArgumentError, 'error_color cannot be nil'
+      end
+
+      if error_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "error_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if error_color !~ pattern
+        fail ArgumentError, "invalid value for \"error_color\", must conform to the pattern #{pattern}."
+      end
+
+      @error_color = error_color
+    end
+
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] scheme Object to be assigned
     def scheme=(scheme)
@@ -471,6 +729,80 @@ module LinkyHubApi
         fail ArgumentError, "invalid value for \"scheme\", must be one of #{validator.allowable_values}."
       end
       @scheme = scheme
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] font_size Value to be assigned
+    def font_size=(font_size)
+      if font_size.nil?
+        fail ArgumentError, 'font_size cannot be nil'
+      end
+
+      if font_size > 20
+        fail ArgumentError, 'invalid value for "font_size", must be smaller than or equal to 20.'
+      end
+
+      if font_size < 12
+        fail ArgumentError, 'invalid value for "font_size", must be greater than or equal to 12.'
+      end
+
+      @font_size = font_size
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] hover_border_color Value to be assigned
+    def hover_border_color=(hover_border_color)
+      if hover_border_color.nil?
+        fail ArgumentError, 'hover_border_color cannot be nil'
+      end
+
+      if hover_border_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "hover_border_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if hover_border_color !~ pattern
+        fail ArgumentError, "invalid value for \"hover_border_color\", must conform to the pattern #{pattern}."
+      end
+
+      @hover_border_color = hover_border_color
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] label_color Value to be assigned
+    def label_color=(label_color)
+      if label_color.nil?
+        fail ArgumentError, 'label_color cannot be nil'
+      end
+
+      if label_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "label_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if label_color !~ pattern
+        fail ArgumentError, "invalid value for \"label_color\", must conform to the pattern #{pattern}."
+      end
+
+      @label_color = label_color
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] label_size Value to be assigned
+    def label_size=(label_size)
+      if label_size.nil?
+        fail ArgumentError, 'label_size cannot be nil'
+      end
+
+      if label_size > 18
+        fail ArgumentError, 'invalid value for "label_size", must be smaller than or equal to 18.'
+      end
+
+      if label_size < 10
+        fail ArgumentError, 'invalid value for "label_size", must be greater than or equal to 10.'
+      end
+
+      @label_size = label_size
     end
 
     # Checks equality by comparing each attribute.
@@ -493,7 +825,11 @@ module LinkyHubApi
           shadow == o.shadow &&
           blur == o.blur &&
           error_color == o.error_color &&
-          scheme == o.scheme
+          scheme == o.scheme &&
+          font_size == o.font_size &&
+          hover_border_color == o.hover_border_color &&
+          label_color == o.label_color &&
+          label_size == o.label_size
     end
 
     # @see the `==` method
@@ -505,7 +841,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [bg, text, placeholder, border_color, border_width, border_style, radius, padding_y, padding_x, focus_color, focus_width, focus_offset, shadow, blur, error_color, scheme].hash
+      [bg, text, placeholder, border_color, border_width, border_style, radius, padding_y, padding_x, focus_color, focus_width, focus_offset, shadow, blur, error_color, scheme, font_size, hover_border_color, label_color, label_size].hash
     end
 
     # Builds the object from hash

@@ -204,5 +204,81 @@ module LinkyHubApi
       end
       return data, status_code, headers
     end
+
+    # One page link over a range: daily clicks against page views (CTR), and clicks by country, device, source and campaign.
+    # @param link_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :range 
+    # @return [Object]
+    def analytics_link(link_id, opts = {})
+      data, _status_code, _headers = analytics_link_with_http_info(link_id, opts)
+      data
+    end
+
+    # One page link over a range: daily clicks against page views (CTR), and clicks by country, device, source and campaign.
+    # @param link_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :range 
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def analytics_link_with_http_info(link_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AnalyticsApi.analytics_link ...'
+      end
+      # verify the required parameter 'link_id' is set
+      if @api_client.config.client_side_validation && link_id.nil?
+        fail ArgumentError, "Missing the required parameter 'link_id' when calling AnalyticsApi.analytics_link"
+      end
+      if @api_client.config.client_side_validation && link_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "link_id" when calling AnalyticsApi.analytics_link, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && link_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "link_id" when calling AnalyticsApi.analytics_link, the character length must be greater than or equal to 1.'
+      end
+
+      allowable_values = ["7d", "30d", "90d", "365d"]
+      if @api_client.config.client_side_validation && opts[:'range'] && !allowable_values.include?(opts[:'range'])
+        fail ArgumentError, "invalid value for \"range\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/analytics/links/{linkId}'.sub('{' + 'linkId' + '}', CGI.escape(link_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'range'] = opts[:'range'] if !opts[:'range'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"AnalyticsApi.analytics_link",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AnalyticsApi#analytics_link\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
   end
 end

@@ -27,16 +27,16 @@ module LinkyHubApi
     # Unchecked fill
     attr_accessor :bg
 
-    # Size (px)
+    # Size (px, 12 to 32)
     attr_accessor :size
 
-    # Checkbox radius (px)
+    # Checkbox radius (px, 0 to 16)
     attr_accessor :checkbox_radius
 
     # Check style
     attr_accessor :check_style
 
-    # Switch radius (px)
+    # Switch radius (px, 0 to 16)
     attr_accessor :switch_radius
 
     class EnumAttributeValidator
@@ -159,6 +159,42 @@ module LinkyHubApi
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@accent.nil? && @accent.to_s.length > 120
+        invalid_properties.push('invalid value for "accent", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@accent.nil? && @accent !~ pattern
+        invalid_properties.push("invalid value for \"accent\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@mark.nil? && @mark.to_s.length > 120
+        invalid_properties.push('invalid value for "mark", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@mark.nil? && @mark !~ pattern
+        invalid_properties.push("invalid value for \"mark\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@border.nil? && @border.to_s.length > 120
+        invalid_properties.push('invalid value for "border", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@border.nil? && @border !~ pattern
+        invalid_properties.push("invalid value for \"border\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@bg.nil? && @bg.to_s.length > 120
+        invalid_properties.push('invalid value for "bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@bg.nil? && @bg !~ pattern
+        invalid_properties.push("invalid value for \"bg\", must conform to the pattern #{pattern}.")
+      end
+
       if !@size.nil? && @size > 32
         invalid_properties.push('invalid value for "size", must be smaller than or equal to 32.')
       end
@@ -190,6 +226,14 @@ module LinkyHubApi
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@accent.nil? && @accent.to_s.length > 120
+      return false if !@accent.nil? && @accent !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@mark.nil? && @mark.to_s.length > 120
+      return false if !@mark.nil? && @mark !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@border.nil? && @border.to_s.length > 120
+      return false if !@border.nil? && @border !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@bg.nil? && @bg.to_s.length > 120
+      return false if !@bg.nil? && @bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@size.nil? && @size > 32
       return false if !@size.nil? && @size < 12
       return false if !@checkbox_radius.nil? && @checkbox_radius > 16
@@ -199,6 +243,82 @@ module LinkyHubApi
       return false if !@switch_radius.nil? && @switch_radius > 16
       return false if !@switch_radius.nil? && @switch_radius < 0
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] accent Value to be assigned
+    def accent=(accent)
+      if accent.nil?
+        fail ArgumentError, 'accent cannot be nil'
+      end
+
+      if accent.to_s.length > 120
+        fail ArgumentError, 'invalid value for "accent", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if accent !~ pattern
+        fail ArgumentError, "invalid value for \"accent\", must conform to the pattern #{pattern}."
+      end
+
+      @accent = accent
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] mark Value to be assigned
+    def mark=(mark)
+      if mark.nil?
+        fail ArgumentError, 'mark cannot be nil'
+      end
+
+      if mark.to_s.length > 120
+        fail ArgumentError, 'invalid value for "mark", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if mark !~ pattern
+        fail ArgumentError, "invalid value for \"mark\", must conform to the pattern #{pattern}."
+      end
+
+      @mark = mark
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] border Value to be assigned
+    def border=(border)
+      if border.nil?
+        fail ArgumentError, 'border cannot be nil'
+      end
+
+      if border.to_s.length > 120
+        fail ArgumentError, 'invalid value for "border", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if border !~ pattern
+        fail ArgumentError, "invalid value for \"border\", must conform to the pattern #{pattern}."
+      end
+
+      @border = border
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] bg Value to be assigned
+    def bg=(bg)
+      if bg.nil?
+        fail ArgumentError, 'bg cannot be nil'
+      end
+
+      if bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if bg !~ pattern
+        fail ArgumentError, "invalid value for \"bg\", must conform to the pattern #{pattern}."
+      end
+
+      @bg = bg
     end
 
     # Custom attribute writer method with validation

@@ -18,11 +18,17 @@ module LinkyHubApi
     # Focus ring colour
     attr_accessor :focus_color
 
-    # Focus ring width (px)
+    # Focus ring width (px, 0 to 6)
     attr_accessor :focus_width
 
-    # Focus ring offset (px)
+    # Focus ring offset (px, -2 to 8)
     attr_accessor :focus_offset
+
+    # Focus ring style (app = the built-in indigo)
+    attr_accessor :focus_style
+
+    # Show the focus ring on click too (not only keyboard)
+    attr_accessor :focus_on_click
 
     # Selection background
     attr_accessor :selection_bg
@@ -33,19 +39,19 @@ module LinkyHubApi
     # Caret
     attr_accessor :caret
 
-    # Scrollbar
+    # Page scrollbar
     attr_accessor :scrollbar
 
-    # Scrollbar width (px)
+    # Page scrollbar width (px, 2 to 20)
     attr_accessor :scrollbar_width
 
-    # Scrollbar track
+    # Page scrollbar track
     attr_accessor :scrollbar_track
 
-    # Scrollbar thumb
+    # Page scrollbar thumb
     attr_accessor :scrollbar_thumb
 
-    # Scrollbar radius (px)
+    # Page scrollbar radius (px, 0 to 12)
     attr_accessor :scrollbar_radius
 
     # Link colour
@@ -88,6 +94,8 @@ module LinkyHubApi
         :'focus_color' => :'focusColor',
         :'focus_width' => :'focusWidth',
         :'focus_offset' => :'focusOffset',
+        :'focus_style' => :'focusStyle',
+        :'focus_on_click' => :'focusOnClick',
         :'selection_bg' => :'selectionBg',
         :'selection_text' => :'selectionText',
         :'caret' => :'caret',
@@ -119,6 +127,8 @@ module LinkyHubApi
         :'focus_color' => :'String',
         :'focus_width' => :'Integer',
         :'focus_offset' => :'Integer',
+        :'focus_style' => :'String',
+        :'focus_on_click' => :'String',
         :'selection_bg' => :'String',
         :'selection_text' => :'String',
         :'caret' => :'String',
@@ -166,6 +176,14 @@ module LinkyHubApi
 
       if attributes.key?(:'focus_offset')
         self.focus_offset = attributes[:'focus_offset']
+      end
+
+      if attributes.key?(:'focus_style')
+        self.focus_style = attributes[:'focus_style']
+      end
+
+      if attributes.key?(:'focus_on_click')
+        self.focus_on_click = attributes[:'focus_on_click']
       end
 
       if attributes.key?(:'selection_bg')
@@ -222,6 +240,15 @@ module LinkyHubApi
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@focus_color.nil? && @focus_color.to_s.length > 120
+        invalid_properties.push('invalid value for "focus_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@focus_color.nil? && @focus_color !~ pattern
+        invalid_properties.push("invalid value for \"focus_color\", must conform to the pattern #{pattern}.")
+      end
+
       if !@focus_width.nil? && @focus_width > 6
         invalid_properties.push('invalid value for "focus_width", must be smaller than or equal to 6.')
       end
@@ -238,12 +265,57 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "focus_offset", must be greater than or equal to -2.')
       end
 
+      if !@selection_bg.nil? && @selection_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "selection_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@selection_bg.nil? && @selection_bg !~ pattern
+        invalid_properties.push("invalid value for \"selection_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@selection_text.nil? && @selection_text.to_s.length > 120
+        invalid_properties.push('invalid value for "selection_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@selection_text.nil? && @selection_text !~ pattern
+        invalid_properties.push("invalid value for \"selection_text\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@caret.nil? && @caret.to_s.length > 120
+        invalid_properties.push('invalid value for "caret", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@caret.nil? && @caret !~ pattern
+        invalid_properties.push("invalid value for \"caret\", must conform to the pattern #{pattern}.")
+      end
+
       if !@scrollbar_width.nil? && @scrollbar_width > 20
         invalid_properties.push('invalid value for "scrollbar_width", must be smaller than or equal to 20.')
       end
 
       if !@scrollbar_width.nil? && @scrollbar_width < 2
         invalid_properties.push('invalid value for "scrollbar_width", must be greater than or equal to 2.')
+      end
+
+      if !@scrollbar_track.nil? && @scrollbar_track.to_s.length > 120
+        invalid_properties.push('invalid value for "scrollbar_track", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@scrollbar_track.nil? && @scrollbar_track !~ pattern
+        invalid_properties.push("invalid value for \"scrollbar_track\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@scrollbar_thumb.nil? && @scrollbar_thumb.to_s.length > 120
+        invalid_properties.push('invalid value for "scrollbar_thumb", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@scrollbar_thumb.nil? && @scrollbar_thumb !~ pattern
+        invalid_properties.push("invalid value for \"scrollbar_thumb\", must conform to the pattern #{pattern}.")
       end
 
       if !@scrollbar_radius.nil? && @scrollbar_radius > 12
@@ -254,6 +326,24 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "scrollbar_radius", must be greater than or equal to 0.')
       end
 
+      if !@link_color.nil? && @link_color.to_s.length > 120
+        invalid_properties.push('invalid value for "link_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@link_color.nil? && @link_color !~ pattern
+        invalid_properties.push("invalid value for \"link_color\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@link_hover_color.nil? && @link_hover_color.to_s.length > 120
+        invalid_properties.push('invalid value for "link_hover_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@link_hover_color.nil? && @link_hover_color !~ pattern
+        invalid_properties.push("invalid value for \"link_hover_color\", must conform to the pattern #{pattern}.")
+      end
+
       invalid_properties
     end
 
@@ -261,21 +351,60 @@ module LinkyHubApi
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@focus_color.nil? && @focus_color.to_s.length > 120
+      return false if !@focus_color.nil? && @focus_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@focus_width.nil? && @focus_width > 6
       return false if !@focus_width.nil? && @focus_width < 0
       return false if !@focus_offset.nil? && @focus_offset > 8
       return false if !@focus_offset.nil? && @focus_offset < -2
+      focus_style_validator = EnumAttributeValidator.new('String', ["app", "accent", "ring", "glow"])
+      return false unless focus_style_validator.valid?(@focus_style)
+      focus_on_click_validator = EnumAttributeValidator.new('String', ["off", "on"])
+      return false unless focus_on_click_validator.valid?(@focus_on_click)
+      return false if !@selection_bg.nil? && @selection_bg.to_s.length > 120
+      return false if !@selection_bg.nil? && @selection_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@selection_text.nil? && @selection_text.to_s.length > 120
+      return false if !@selection_text.nil? && @selection_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@caret.nil? && @caret.to_s.length > 120
+      return false if !@caret.nil? && @caret !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       scrollbar_validator = EnumAttributeValidator.new('String', ["auto", "thin", "hidden"])
       return false unless scrollbar_validator.valid?(@scrollbar)
       return false if !@scrollbar_width.nil? && @scrollbar_width > 20
       return false if !@scrollbar_width.nil? && @scrollbar_width < 2
+      return false if !@scrollbar_track.nil? && @scrollbar_track.to_s.length > 120
+      return false if !@scrollbar_track.nil? && @scrollbar_track !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@scrollbar_thumb.nil? && @scrollbar_thumb.to_s.length > 120
+      return false if !@scrollbar_thumb.nil? && @scrollbar_thumb !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@scrollbar_radius.nil? && @scrollbar_radius > 12
       return false if !@scrollbar_radius.nil? && @scrollbar_radius < 0
+      return false if !@link_color.nil? && @link_color.to_s.length > 120
+      return false if !@link_color.nil? && @link_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@link_hover_color.nil? && @link_hover_color.to_s.length > 120
+      return false if !@link_hover_color.nil? && @link_hover_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       link_underline_validator = EnumAttributeValidator.new('String', ["none", "solid", "dotted", "dashed", "wavy", "hover"])
       return false unless link_underline_validator.valid?(@link_underline)
       cursor_validator = EnumAttributeValidator.new('String', ["auto", "default", "crosshair", "cell"])
       return false unless cursor_validator.valid?(@cursor)
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] focus_color Value to be assigned
+    def focus_color=(focus_color)
+      if focus_color.nil?
+        fail ArgumentError, 'focus_color cannot be nil'
+      end
+
+      if focus_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "focus_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if focus_color !~ pattern
+        fail ArgumentError, "invalid value for \"focus_color\", must conform to the pattern #{pattern}."
+      end
+
+      @focus_color = focus_color
     end
 
     # Custom attribute writer method with validation
@@ -315,6 +444,83 @@ module LinkyHubApi
     end
 
     # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] focus_style Object to be assigned
+    def focus_style=(focus_style)
+      validator = EnumAttributeValidator.new('String', ["app", "accent", "ring", "glow"])
+      unless validator.valid?(focus_style)
+        fail ArgumentError, "invalid value for \"focus_style\", must be one of #{validator.allowable_values}."
+      end
+      @focus_style = focus_style
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] focus_on_click Object to be assigned
+    def focus_on_click=(focus_on_click)
+      validator = EnumAttributeValidator.new('String', ["off", "on"])
+      unless validator.valid?(focus_on_click)
+        fail ArgumentError, "invalid value for \"focus_on_click\", must be one of #{validator.allowable_values}."
+      end
+      @focus_on_click = focus_on_click
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] selection_bg Value to be assigned
+    def selection_bg=(selection_bg)
+      if selection_bg.nil?
+        fail ArgumentError, 'selection_bg cannot be nil'
+      end
+
+      if selection_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "selection_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if selection_bg !~ pattern
+        fail ArgumentError, "invalid value for \"selection_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @selection_bg = selection_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] selection_text Value to be assigned
+    def selection_text=(selection_text)
+      if selection_text.nil?
+        fail ArgumentError, 'selection_text cannot be nil'
+      end
+
+      if selection_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "selection_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if selection_text !~ pattern
+        fail ArgumentError, "invalid value for \"selection_text\", must conform to the pattern #{pattern}."
+      end
+
+      @selection_text = selection_text
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] caret Value to be assigned
+    def caret=(caret)
+      if caret.nil?
+        fail ArgumentError, 'caret cannot be nil'
+      end
+
+      if caret.to_s.length > 120
+        fail ArgumentError, 'invalid value for "caret", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if caret !~ pattern
+        fail ArgumentError, "invalid value for \"caret\", must conform to the pattern #{pattern}."
+      end
+
+      @caret = caret
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
     # @param [Object] scrollbar Object to be assigned
     def scrollbar=(scrollbar)
       validator = EnumAttributeValidator.new('String', ["auto", "thin", "hidden"])
@@ -343,6 +549,44 @@ module LinkyHubApi
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] scrollbar_track Value to be assigned
+    def scrollbar_track=(scrollbar_track)
+      if scrollbar_track.nil?
+        fail ArgumentError, 'scrollbar_track cannot be nil'
+      end
+
+      if scrollbar_track.to_s.length > 120
+        fail ArgumentError, 'invalid value for "scrollbar_track", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if scrollbar_track !~ pattern
+        fail ArgumentError, "invalid value for \"scrollbar_track\", must conform to the pattern #{pattern}."
+      end
+
+      @scrollbar_track = scrollbar_track
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] scrollbar_thumb Value to be assigned
+    def scrollbar_thumb=(scrollbar_thumb)
+      if scrollbar_thumb.nil?
+        fail ArgumentError, 'scrollbar_thumb cannot be nil'
+      end
+
+      if scrollbar_thumb.to_s.length > 120
+        fail ArgumentError, 'invalid value for "scrollbar_thumb", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if scrollbar_thumb !~ pattern
+        fail ArgumentError, "invalid value for \"scrollbar_thumb\", must conform to the pattern #{pattern}."
+      end
+
+      @scrollbar_thumb = scrollbar_thumb
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] scrollbar_radius Value to be assigned
     def scrollbar_radius=(scrollbar_radius)
       if scrollbar_radius.nil?
@@ -358,6 +602,44 @@ module LinkyHubApi
       end
 
       @scrollbar_radius = scrollbar_radius
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] link_color Value to be assigned
+    def link_color=(link_color)
+      if link_color.nil?
+        fail ArgumentError, 'link_color cannot be nil'
+      end
+
+      if link_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "link_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if link_color !~ pattern
+        fail ArgumentError, "invalid value for \"link_color\", must conform to the pattern #{pattern}."
+      end
+
+      @link_color = link_color
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] link_hover_color Value to be assigned
+    def link_hover_color=(link_hover_color)
+      if link_hover_color.nil?
+        fail ArgumentError, 'link_hover_color cannot be nil'
+      end
+
+      if link_hover_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "link_hover_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if link_hover_color !~ pattern
+        fail ArgumentError, "invalid value for \"link_hover_color\", must conform to the pattern #{pattern}."
+      end
+
+      @link_hover_color = link_hover_color
     end
 
     # Custom attribute writer method checking allowed values (enum).
@@ -388,6 +670,8 @@ module LinkyHubApi
           focus_color == o.focus_color &&
           focus_width == o.focus_width &&
           focus_offset == o.focus_offset &&
+          focus_style == o.focus_style &&
+          focus_on_click == o.focus_on_click &&
           selection_bg == o.selection_bg &&
           selection_text == o.selection_text &&
           caret == o.caret &&
@@ -411,7 +695,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [focus_color, focus_width, focus_offset, selection_bg, selection_text, caret, scrollbar, scrollbar_width, scrollbar_track, scrollbar_thumb, scrollbar_radius, link_color, link_hover_color, link_underline, cursor].hash
+      [focus_color, focus_width, focus_offset, focus_style, focus_on_click, selection_bg, selection_text, caret, scrollbar, scrollbar_width, scrollbar_track, scrollbar_thumb, scrollbar_radius, link_color, link_hover_color, link_underline, cursor].hash
     end
 
     # Builds the object from hash

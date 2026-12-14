@@ -94,9 +94,6 @@ require 'linkyhub_api'
 LinkyHubApi.configure do |config|
   # Configure Bearer authorization: personalKey
   config.access_token = 'YOUR_BEARER_TOKEN'
-
-  # Configure OAuth2 access token for authorization: atlas
-  config.access_token = 'YOUR ACCESS TOKEN'
 end
 
 api_instance = LinkyHubApi::PayoutsApi.new
@@ -143,7 +140,7 @@ end
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -166,9 +163,6 @@ require 'linkyhub_api'
 LinkyHubApi.configure do |config|
   # Configure Bearer authorization: personalKey
   config.access_token = 'YOUR_BEARER_TOKEN'
-
-  # Configure OAuth2 access token for authorization: atlas
-  config.access_token = 'YOUR ACCESS TOKEN'
 end
 
 api_instance = LinkyHubApi::PayoutsApi.new
@@ -215,7 +209,7 @@ end
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -310,9 +304,6 @@ require 'linkyhub_api'
 LinkyHubApi.configure do |config|
   # Configure Bearer authorization: personalKey
   config.access_token = 'YOUR_BEARER_TOKEN'
-
-  # Configure OAuth2 access token for authorization: atlas
-  config.access_token = 'YOUR ACCESS TOKEN'
 end
 
 api_instance = LinkyHubApi::PayoutsApi.new
@@ -359,7 +350,7 @@ end
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -382,9 +373,6 @@ require 'linkyhub_api'
 LinkyHubApi.configure do |config|
   # Configure Bearer authorization: personalKey
   config.access_token = 'YOUR_BEARER_TOKEN'
-
-  # Configure OAuth2 access token for authorization: atlas
-  config.access_token = 'YOUR ACCESS TOKEN'
 end
 
 api_instance = LinkyHubApi::PayoutsApi.new
@@ -431,7 +419,7 @@ end
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
