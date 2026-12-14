@@ -84,6 +84,7 @@ module LinkyHubApi
     # Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the `x-linkhub-proxy: 1` header.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :path 
+    # @option opts [Boolean] :subpages 
     # @return [Object]
     def site_get(opts = {})
       data, _status_code, _headers = site_get_with_http_info(opts)
@@ -93,6 +94,7 @@ module LinkyHubApi
     # Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :path 
+    # @option opts [Boolean] :subpages 
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def site_get_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -108,6 +110,7 @@ module LinkyHubApi
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'path'] = opts[:'path'] if !opts[:'path'].nil?
+      query_params[:'subpages'] = opts[:'subpages'] if !opts[:'subpages'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -148,6 +151,7 @@ module LinkyHubApi
     # @param [Hash] opts the optional parameters
     # @option opts [String] :path 
     # @option opts [String] :host 
+    # @option opts [Boolean] :subpages 
     # @return [Object]
     def site_proxy_snippet(platform, opts = {})
       data, _status_code, _headers = site_proxy_snippet_with_http_info(platform, opts)
@@ -159,6 +163,7 @@ module LinkyHubApi
     # @param [Hash] opts the optional parameters
     # @option opts [String] :path 
     # @option opts [String] :host 
+    # @option opts [Boolean] :subpages 
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def site_proxy_snippet_with_http_info(platform, opts = {})
       if @api_client.config.debugging
@@ -189,6 +194,7 @@ module LinkyHubApi
       query_params[:'platform'] = platform
       query_params[:'path'] = opts[:'path'] if !opts[:'path'].nil?
       query_params[:'host'] = opts[:'host'] if !opts[:'host'].nil?
+      query_params[:'subpages'] = opts[:'subpages'] if !opts[:'subpages'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

@@ -16,14 +16,19 @@ require 'time'
 module LinkyHubApi
   # The whole theme, as GET /theme-schema describes it. Omitted leaves the theme alone; null on a field resets it to the default.
   class PagesPlanRequestTheme < ApiModelBase
+    # Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
     attr_accessor :background_color
 
+    # Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
     attr_accessor :text_color
 
+    # Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
     attr_accessor :button_color
 
+    # Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
     attr_accessor :accent_color
 
+    # Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
     attr_accessor :secondary_color
 
     attr_accessor :font_family
@@ -135,6 +140,11 @@ module LinkyHubApi
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'background_color',
+        :'text_color',
+        :'button_color',
+        :'accent_color',
+        :'secondary_color',
         :'background_image_url',
         :'background_video_url',
       ])
@@ -256,24 +266,49 @@ module LinkyHubApi
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
-      if @background_color.nil?
-        invalid_properties.push('invalid value for "background_color", background_color cannot be nil.')
+      if @background_color.to_s.length > 120
+        invalid_properties.push('invalid value for "background_color", the character length must be smaller than or equal to 120.')
       end
 
-      if @text_color.nil?
-        invalid_properties.push('invalid value for "text_color", text_color cannot be nil.')
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if @background_color !~ pattern
+        invalid_properties.push("invalid value for \"background_color\", must conform to the pattern #{pattern}.")
       end
 
-      if @button_color.nil?
-        invalid_properties.push('invalid value for "button_color", button_color cannot be nil.')
+      if @text_color.to_s.length > 120
+        invalid_properties.push('invalid value for "text_color", the character length must be smaller than or equal to 120.')
       end
 
-      if @accent_color.nil?
-        invalid_properties.push('invalid value for "accent_color", accent_color cannot be nil.')
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if @text_color !~ pattern
+        invalid_properties.push("invalid value for \"text_color\", must conform to the pattern #{pattern}.")
       end
 
-      if @secondary_color.nil?
-        invalid_properties.push('invalid value for "secondary_color", secondary_color cannot be nil.')
+      if @button_color.to_s.length > 120
+        invalid_properties.push('invalid value for "button_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if @button_color !~ pattern
+        invalid_properties.push("invalid value for \"button_color\", must conform to the pattern #{pattern}.")
+      end
+
+      if @accent_color.to_s.length > 120
+        invalid_properties.push('invalid value for "accent_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if @accent_color !~ pattern
+        invalid_properties.push("invalid value for \"accent_color\", must conform to the pattern #{pattern}.")
+      end
+
+      if @secondary_color.to_s.length > 120
+        invalid_properties.push('invalid value for "secondary_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if @secondary_color !~ pattern
+        invalid_properties.push("invalid value for \"secondary_color\", must conform to the pattern #{pattern}.")
       end
 
       if @font_family.nil?
@@ -327,11 +362,16 @@ module LinkyHubApi
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      return false if @background_color.nil?
-      return false if @text_color.nil?
-      return false if @button_color.nil?
-      return false if @accent_color.nil?
-      return false if @secondary_color.nil?
+      return false if @background_color.to_s.length > 120
+      return false if @background_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if @text_color.to_s.length > 120
+      return false if @text_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if @button_color.to_s.length > 120
+      return false if @button_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if @accent_color.to_s.length > 120
+      return false if @accent_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if @secondary_color.to_s.length > 120
+      return false if @secondary_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if @font_family.nil?
       return false if @font_family.to_s.length > 40
       return false if @font_source.nil?
@@ -357,8 +397,13 @@ module LinkyHubApi
     # Custom attribute writer method with validation
     # @param [Object] background_color Value to be assigned
     def background_color=(background_color)
-      if background_color.nil?
-        fail ArgumentError, 'background_color cannot be nil'
+      if !background_color.nil? && background_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "background_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !background_color.nil? && background_color !~ pattern
+        fail ArgumentError, "invalid value for \"background_color\", must conform to the pattern #{pattern}."
       end
 
       @background_color = background_color
@@ -367,8 +412,13 @@ module LinkyHubApi
     # Custom attribute writer method with validation
     # @param [Object] text_color Value to be assigned
     def text_color=(text_color)
-      if text_color.nil?
-        fail ArgumentError, 'text_color cannot be nil'
+      if !text_color.nil? && text_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "text_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !text_color.nil? && text_color !~ pattern
+        fail ArgumentError, "invalid value for \"text_color\", must conform to the pattern #{pattern}."
       end
 
       @text_color = text_color
@@ -377,8 +427,13 @@ module LinkyHubApi
     # Custom attribute writer method with validation
     # @param [Object] button_color Value to be assigned
     def button_color=(button_color)
-      if button_color.nil?
-        fail ArgumentError, 'button_color cannot be nil'
+      if !button_color.nil? && button_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "button_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !button_color.nil? && button_color !~ pattern
+        fail ArgumentError, "invalid value for \"button_color\", must conform to the pattern #{pattern}."
       end
 
       @button_color = button_color
@@ -387,8 +442,13 @@ module LinkyHubApi
     # Custom attribute writer method with validation
     # @param [Object] accent_color Value to be assigned
     def accent_color=(accent_color)
-      if accent_color.nil?
-        fail ArgumentError, 'accent_color cannot be nil'
+      if !accent_color.nil? && accent_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "accent_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !accent_color.nil? && accent_color !~ pattern
+        fail ArgumentError, "invalid value for \"accent_color\", must conform to the pattern #{pattern}."
       end
 
       @accent_color = accent_color
@@ -397,8 +457,13 @@ module LinkyHubApi
     # Custom attribute writer method with validation
     # @param [Object] secondary_color Value to be assigned
     def secondary_color=(secondary_color)
-      if secondary_color.nil?
-        fail ArgumentError, 'secondary_color cannot be nil'
+      if !secondary_color.nil? && secondary_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "secondary_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !secondary_color.nil? && secondary_color !~ pattern
+        fail ArgumentError, "invalid value for \"secondary_color\", must conform to the pattern #{pattern}."
       end
 
       @secondary_color = secondary_color

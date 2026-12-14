@@ -8,10 +8,10 @@
 | **mark** | **String** | Check mark / knob | [optional] |
 | **border** | **String** | Border | [optional] |
 | **bg** | **String** | Unchecked fill | [optional] |
-| **size** | **Integer** | Size (px) | [optional] |
-| **checkbox_radius** | **Integer** | Checkbox radius (px) | [optional] |
+| **size** | **Integer** | Size (px, 12 to 32) | [optional] |
+| **checkbox_radius** | **Integer** | Checkbox radius (px, 0 to 16) | [optional] |
 | **check_style** | **String** | Check style | [optional] |
-| **switch_radius** | **Integer** | Switch radius (px) | [optional] |
+| **switch_radius** | **Integer** | Switch radius (px, 0 to 16) | [optional] |
 
 ## Example
 

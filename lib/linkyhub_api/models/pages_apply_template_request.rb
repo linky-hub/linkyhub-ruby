@@ -18,10 +18,35 @@ module LinkyHubApi
     # The template id.
     attr_accessor :template_id
 
+    attr_accessor :mode
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'template_id' => :'templateId'
+        :'template_id' => :'templateId',
+        :'mode' => :'mode'
       }
     end
 
@@ -38,7 +63,8 @@ module LinkyHubApi
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'template_id' => :'String'
+        :'template_id' => :'String',
+        :'mode' => :'String'
       }
     end
 
@@ -69,6 +95,10 @@ module LinkyHubApi
       else
         self.template_id = nil
       end
+
+      if attributes.key?(:'mode')
+        self.mode = attributes[:'mode']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -98,6 +128,8 @@ module LinkyHubApi
       return false if @template_id.nil?
       return false if @template_id.to_s.length > 64
       return false if @template_id.to_s.length < 1
+      mode_validator = EnumAttributeValidator.new('String', ["full", "themeOnly"])
+      return false unless mode_validator.valid?(@mode)
       true
     end
 
@@ -119,12 +151,23 @@ module LinkyHubApi
       @template_id = template_id
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] mode Object to be assigned
+    def mode=(mode)
+      validator = EnumAttributeValidator.new('String', ["full", "themeOnly"])
+      unless validator.valid?(mode)
+        fail ArgumentError, "invalid value for \"mode\", must be one of #{validator.allowable_values}."
+      end
+      @mode = mode
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          template_id == o.template_id
+          template_id == o.template_id &&
+          mode == o.mode
     end
 
     # @see the `==` method
@@ -136,7 +179,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [template_id].hash
+      [template_id, mode].hash
     end
 
     # Builds the object from hash

@@ -15,15 +15,56 @@ require 'time'
 
 module LinkyHubApi
   class PagesThemeRequestThemeResponsiveMobileTypography < ApiModelBase
+    # Number in px, 14 to 72.
     attr_accessor :name_size
 
+    # Number in px, 12 to 22.
     attr_accessor :body_size
 
+    # Number in px, 12 to 22.
     attr_accessor :button_size
 
+    # Number in × the font size (unitless), 1 to 2.2.
     attr_accessor :line_height
 
+    # Number in em, -0.05 to 0.3.
     attr_accessor :letter_spacing
+
+    # Block titles and section headings (h2, h3). Absent = each one's built-in size.
+    attr_accessor :heading_size
+
+    # Number in px, 11 to 24.
+    attr_accessor :bio_size
+
+    # Image and media captions.
+    attr_accessor :caption_size
+
+    attr_accessor :heading_weight
+
+    # Number in em, -0.05 to 0.3.
+    attr_accessor :heading_letter_spacing
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -32,7 +73,12 @@ module LinkyHubApi
         :'body_size' => :'bodySize',
         :'button_size' => :'buttonSize',
         :'line_height' => :'lineHeight',
-        :'letter_spacing' => :'letterSpacing'
+        :'letter_spacing' => :'letterSpacing',
+        :'heading_size' => :'headingSize',
+        :'bio_size' => :'bioSize',
+        :'caption_size' => :'captionSize',
+        :'heading_weight' => :'headingWeight',
+        :'heading_letter_spacing' => :'headingLetterSpacing'
       }
     end
 
@@ -53,7 +99,12 @@ module LinkyHubApi
         :'body_size' => :'Integer',
         :'button_size' => :'Integer',
         :'line_height' => :'Float',
-        :'letter_spacing' => :'Float'
+        :'letter_spacing' => :'Float',
+        :'heading_size' => :'Integer',
+        :'bio_size' => :'Integer',
+        :'caption_size' => :'Integer',
+        :'heading_weight' => :'String',
+        :'heading_letter_spacing' => :'Float'
       }
     end
 
@@ -97,6 +148,26 @@ module LinkyHubApi
 
       if attributes.key?(:'letter_spacing')
         self.letter_spacing = attributes[:'letter_spacing']
+      end
+
+      if attributes.key?(:'heading_size')
+        self.heading_size = attributes[:'heading_size']
+      end
+
+      if attributes.key?(:'bio_size')
+        self.bio_size = attributes[:'bio_size']
+      end
+
+      if attributes.key?(:'caption_size')
+        self.caption_size = attributes[:'caption_size']
+      end
+
+      if attributes.key?(:'heading_weight')
+        self.heading_weight = attributes[:'heading_weight']
+      end
+
+      if attributes.key?(:'heading_letter_spacing')
+        self.heading_letter_spacing = attributes[:'heading_letter_spacing']
       end
     end
 
@@ -145,6 +216,38 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "letter_spacing", must be greater than or equal to -0.05.')
       end
 
+      if !@heading_size.nil? && @heading_size > 64
+        invalid_properties.push('invalid value for "heading_size", must be smaller than or equal to 64.')
+      end
+
+      if !@heading_size.nil? && @heading_size < 14
+        invalid_properties.push('invalid value for "heading_size", must be greater than or equal to 14.')
+      end
+
+      if !@bio_size.nil? && @bio_size > 24
+        invalid_properties.push('invalid value for "bio_size", must be smaller than or equal to 24.')
+      end
+
+      if !@bio_size.nil? && @bio_size < 11
+        invalid_properties.push('invalid value for "bio_size", must be greater than or equal to 11.')
+      end
+
+      if !@caption_size.nil? && @caption_size > 18
+        invalid_properties.push('invalid value for "caption_size", must be smaller than or equal to 18.')
+      end
+
+      if !@caption_size.nil? && @caption_size < 10
+        invalid_properties.push('invalid value for "caption_size", must be greater than or equal to 10.')
+      end
+
+      if !@heading_letter_spacing.nil? && @heading_letter_spacing > 0.3
+        invalid_properties.push('invalid value for "heading_letter_spacing", must be smaller than or equal to 0.3.')
+      end
+
+      if !@heading_letter_spacing.nil? && @heading_letter_spacing < -0.05
+        invalid_properties.push('invalid value for "heading_letter_spacing", must be greater than or equal to -0.05.')
+      end
+
       invalid_properties
     end
 
@@ -162,6 +265,16 @@ module LinkyHubApi
       return false if !@line_height.nil? && @line_height < 1
       return false if !@letter_spacing.nil? && @letter_spacing > 0.3
       return false if !@letter_spacing.nil? && @letter_spacing < -0.05
+      return false if !@heading_size.nil? && @heading_size > 64
+      return false if !@heading_size.nil? && @heading_size < 14
+      return false if !@bio_size.nil? && @bio_size > 24
+      return false if !@bio_size.nil? && @bio_size < 11
+      return false if !@caption_size.nil? && @caption_size > 18
+      return false if !@caption_size.nil? && @caption_size < 10
+      heading_weight_validator = EnumAttributeValidator.new('String', ["400", "500", "600", "700", "800", "900"])
+      return false unless heading_weight_validator.valid?(@heading_weight)
+      return false if !@heading_letter_spacing.nil? && @heading_letter_spacing > 0.3
+      return false if !@heading_letter_spacing.nil? && @heading_letter_spacing < -0.05
       true
     end
 
@@ -255,6 +368,88 @@ module LinkyHubApi
       @letter_spacing = letter_spacing
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] heading_size Value to be assigned
+    def heading_size=(heading_size)
+      if heading_size.nil?
+        fail ArgumentError, 'heading_size cannot be nil'
+      end
+
+      if heading_size > 64
+        fail ArgumentError, 'invalid value for "heading_size", must be smaller than or equal to 64.'
+      end
+
+      if heading_size < 14
+        fail ArgumentError, 'invalid value for "heading_size", must be greater than or equal to 14.'
+      end
+
+      @heading_size = heading_size
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] bio_size Value to be assigned
+    def bio_size=(bio_size)
+      if bio_size.nil?
+        fail ArgumentError, 'bio_size cannot be nil'
+      end
+
+      if bio_size > 24
+        fail ArgumentError, 'invalid value for "bio_size", must be smaller than or equal to 24.'
+      end
+
+      if bio_size < 11
+        fail ArgumentError, 'invalid value for "bio_size", must be greater than or equal to 11.'
+      end
+
+      @bio_size = bio_size
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] caption_size Value to be assigned
+    def caption_size=(caption_size)
+      if caption_size.nil?
+        fail ArgumentError, 'caption_size cannot be nil'
+      end
+
+      if caption_size > 18
+        fail ArgumentError, 'invalid value for "caption_size", must be smaller than or equal to 18.'
+      end
+
+      if caption_size < 10
+        fail ArgumentError, 'invalid value for "caption_size", must be greater than or equal to 10.'
+      end
+
+      @caption_size = caption_size
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] heading_weight Object to be assigned
+    def heading_weight=(heading_weight)
+      validator = EnumAttributeValidator.new('String', ["400", "500", "600", "700", "800", "900"])
+      unless validator.valid?(heading_weight)
+        fail ArgumentError, "invalid value for \"heading_weight\", must be one of #{validator.allowable_values}."
+      end
+      @heading_weight = heading_weight
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] heading_letter_spacing Value to be assigned
+    def heading_letter_spacing=(heading_letter_spacing)
+      if heading_letter_spacing.nil?
+        fail ArgumentError, 'heading_letter_spacing cannot be nil'
+      end
+
+      if heading_letter_spacing > 0.3
+        fail ArgumentError, 'invalid value for "heading_letter_spacing", must be smaller than or equal to 0.3.'
+      end
+
+      if heading_letter_spacing < -0.05
+        fail ArgumentError, 'invalid value for "heading_letter_spacing", must be greater than or equal to -0.05.'
+      end
+
+      @heading_letter_spacing = heading_letter_spacing
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -264,7 +459,12 @@ module LinkyHubApi
           body_size == o.body_size &&
           button_size == o.button_size &&
           line_height == o.line_height &&
-          letter_spacing == o.letter_spacing
+          letter_spacing == o.letter_spacing &&
+          heading_size == o.heading_size &&
+          bio_size == o.bio_size &&
+          caption_size == o.caption_size &&
+          heading_weight == o.heading_weight &&
+          heading_letter_spacing == o.heading_letter_spacing
     end
 
     # @see the `==` method
@@ -276,7 +476,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name_size, body_size, button_size, line_height, letter_spacing].hash
+      [name_size, body_size, button_size, line_height, letter_spacing, heading_size, bio_size, caption_size, heading_weight, heading_letter_spacing].hash
     end
 
     # Builds the object from hash

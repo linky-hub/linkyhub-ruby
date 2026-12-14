@@ -19,11 +19,26 @@ module LinkyHubApi
 
     attr_accessor :replace_existing
 
+    attr_accessor :include_socials
+
+    attr_accessor :socials
+
+    attr_accessor :include_theme
+
+    attr_accessor :theme
+
+    attr_accessor :hide_imported_links
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'links' => :'links',
-        :'replace_existing' => :'replaceExisting'
+        :'replace_existing' => :'replaceExisting',
+        :'include_socials' => :'includeSocials',
+        :'socials' => :'socials',
+        :'include_theme' => :'includeTheme',
+        :'theme' => :'theme',
+        :'hide_imported_links' => :'hideImportedLinks'
       }
     end
 
@@ -41,7 +56,12 @@ module LinkyHubApi
     def self.openapi_types
       {
         :'links' => :'Array<ImportApplyRequestLinksInner>',
-        :'replace_existing' => :'Boolean'
+        :'replace_existing' => :'Boolean',
+        :'include_socials' => :'Boolean',
+        :'socials' => :'Array<ImportApplyRequestSocialsInner>',
+        :'include_theme' => :'Boolean',
+        :'theme' => :'ImportApplyRequestTheme',
+        :'hide_imported_links' => :'Boolean'
       }
     end
 
@@ -79,6 +99,28 @@ module LinkyHubApi
         self.replace_existing = attributes[:'replace_existing']
       else
         self.replace_existing = nil
+      end
+
+      if attributes.key?(:'include_socials')
+        self.include_socials = attributes[:'include_socials']
+      end
+
+      if attributes.key?(:'socials')
+        if (value = attributes[:'socials']).is_a?(Array)
+          self.socials = value
+        end
+      end
+
+      if attributes.key?(:'include_theme')
+        self.include_theme = attributes[:'include_theme']
+      end
+
+      if attributes.key?(:'theme')
+        self.theme = attributes[:'theme']
+      end
+
+      if attributes.key?(:'hide_imported_links')
+        self.hide_imported_links = attributes[:'hide_imported_links']
       end
     end
 
@@ -133,7 +175,12 @@ module LinkyHubApi
       return true if self.equal?(o)
       self.class == o.class &&
           links == o.links &&
-          replace_existing == o.replace_existing
+          replace_existing == o.replace_existing &&
+          include_socials == o.include_socials &&
+          socials == o.socials &&
+          include_theme == o.include_theme &&
+          theme == o.theme &&
+          hide_imported_links == o.hide_imported_links
     end
 
     # @see the `==` method
@@ -145,7 +192,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [links, replace_existing].hash
+      [links, replace_existing, include_socials, socials, include_theme, theme, hide_imported_links].hash
     end
 
     # Builds the object from hash

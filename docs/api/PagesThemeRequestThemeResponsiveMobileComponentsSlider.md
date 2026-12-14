@@ -7,9 +7,9 @@
 | **track** | **String** | Track | [optional] |
 | **fill** | **String** | Fill | [optional] |
 | **thumb** | **String** | Thumb | [optional] |
-| **track_height** | **Integer** | Track height (px) | [optional] |
-| **thumb_size** | **Integer** | Thumb size (px) | [optional] |
-| **thumb_radius** | **Integer** | Thumb radius (px) | [optional] |
+| **track_height** | **Integer** | Track height (px, 2 to 16) | [optional] |
+| **thumb_size** | **Integer** | Thumb size (px, 8 to 32) | [optional] |
+| **thumb_radius** | **Integer** | Thumb radius (px, 0 to 16) | [optional] |
 
 ## Example
 

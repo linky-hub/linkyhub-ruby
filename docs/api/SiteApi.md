@@ -104,7 +104,8 @@ end
 
 api_instance = LinkyHubApi::SiteApi.new
 opts = {
-  path: 'path_example' # String | 
+  path: 'path_example', # String | 
+  subpages: true # Boolean | 
 }
 
 begin
@@ -139,6 +140,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **path** | **String** |  | [optional] |
+| **subpages** | **Boolean** |  | [optional] |
 
 ### Return type
 
@@ -178,7 +180,8 @@ api_instance = LinkyHubApi::SiteApi.new
 platform = 'nginx' # String | 
 opts = {
   path: 'path_example', # String | 
-  host: 'host_example' # String | 
+  host: 'host_example', # String | 
+  subpages: true # Boolean | 
 }
 
 begin
@@ -215,6 +218,7 @@ end
 | **platform** | **String** |  |  |
 | **path** | **String** |  | [optional] |
 | **host** | **String** |  | [optional] |
+| **subpages** | **Boolean** |  | [optional] |
 
 ### Return type
 

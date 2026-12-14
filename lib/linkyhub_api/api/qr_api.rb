@@ -26,6 +26,9 @@ module LinkyHubApi
     # @option opts [Integer] :size 
     # @option opts [Boolean] :logo 
     # @option opts [Integer] :margin 
+    # @option opts [Boolean] :track 
+    # @option opts [String] :utm_medium 
+    # @option opts [String] :short_link_id 
     # @return [Object]
     def qr_get(opts = {})
       data, _status_code, _headers = qr_get_with_http_info(opts)
@@ -39,11 +42,32 @@ module LinkyHubApi
     # @option opts [Integer] :size 
     # @option opts [Boolean] :logo 
     # @option opts [Integer] :margin 
+    # @option opts [Boolean] :track 
+    # @option opts [String] :utm_medium 
+    # @option opts [String] :short_link_id 
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
     def qr_get_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: QrApi.qr_get ...'
       end
+      if @api_client.config.client_side_validation && !opts[:'foreground'].nil? && opts[:'foreground'].to_s.length > 120
+        fail ArgumentError, 'invalid value for "opts[:"foreground"]" when calling QrApi.qr_get, the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if @api_client.config.client_side_validation && !opts[:'foreground'].nil? && opts[:'foreground'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"foreground\"]' when calling QrApi.qr_get, must conform to the pattern #{pattern}."
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'background'].nil? && opts[:'background'].to_s.length > 120
+        fail ArgumentError, 'invalid value for "opts[:"background"]" when calling QrApi.qr_get, the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if @api_client.config.client_side_validation && !opts[:'background'].nil? && opts[:'background'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"background\"]' when calling QrApi.qr_get, must conform to the pattern #{pattern}."
+      end
+
       if @api_client.config.client_side_validation && !opts[:'size'].nil? && opts[:'size'] > 2048
         fail ArgumentError, 'invalid value for "opts[:"size"]" when calling QrApi.qr_get, must be smaller than or equal to 2048.'
       end
@@ -60,6 +84,14 @@ module LinkyHubApi
         fail ArgumentError, 'invalid value for "opts[:"margin"]" when calling QrApi.qr_get, must be greater than or equal to 0.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'short_link_id'].nil? && opts[:'short_link_id'].to_s.length > 64
+        fail ArgumentError, 'invalid value for "opts[:"short_link_id"]" when calling QrApi.qr_get, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'short_link_id'].nil? && opts[:'short_link_id'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"short_link_id"]" when calling QrApi.qr_get, the character length must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/qr'
 
@@ -70,6 +102,9 @@ module LinkyHubApi
       query_params[:'size'] = opts[:'size'] if !opts[:'size'].nil?
       query_params[:'logo'] = opts[:'logo'] if !opts[:'logo'].nil?
       query_params[:'margin'] = opts[:'margin'] if !opts[:'margin'].nil?
+      query_params[:'track'] = opts[:'track'] if !opts[:'track'].nil?
+      query_params[:'utmMedium'] = opts[:'utm_medium'] if !opts[:'utm_medium'].nil?
+      query_params[:'shortLinkId'] = opts[:'short_link_id'] if !opts[:'short_link_id'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

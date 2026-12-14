@@ -30,7 +30,7 @@ LinkyHubApi.configure do |config|
 end
 
 api_instance = LinkyHubApi::PixelsApi.new
-provider = 'META' # String | 
+provider = 'COOKIEMUNCH' # String | 
 opts = {
   idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 }
@@ -171,7 +171,7 @@ LinkyHubApi.configure do |config|
 end
 
 api_instance = LinkyHubApi::PixelsApi.new
-provider = 'META' # String | 
+provider = 'COOKIEMUNCH' # String | 
 pixels_set_request = LinkyHubApi::PixelsSetRequest.new({pixel_id: 'pixel_id_example'}) # PixelsSetRequest | 
 opts = {
   idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.

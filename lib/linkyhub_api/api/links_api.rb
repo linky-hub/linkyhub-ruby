@@ -231,6 +231,173 @@ module LinkyHubApi
       return data, status_code, headers
     end
 
+    # Expiry fallback URL, per-device and per-country destinations, and a password (null clears each).
+    # @param link_id [String] 
+    # @param links_options_request [LinksOptionsRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Object]
+    def links_options(link_id, links_options_request, opts = {})
+      data, _status_code, _headers = links_options_with_http_info(link_id, links_options_request, opts)
+      data
+    end
+
+    # Expiry fallback URL, per-device and per-country destinations, and a password (null clears each).
+    # @param link_id [String] 
+    # @param links_options_request [LinksOptionsRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def links_options_with_http_info(link_id, links_options_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: LinksApi.links_options ...'
+      end
+      # verify the required parameter 'link_id' is set
+      if @api_client.config.client_side_validation && link_id.nil?
+        fail ArgumentError, "Missing the required parameter 'link_id' when calling LinksApi.links_options"
+      end
+      if @api_client.config.client_side_validation && link_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "link_id" when calling LinksApi.links_options, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && link_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "link_id" when calling LinksApi.links_options, the character length must be greater than or equal to 1.'
+      end
+
+      # verify the required parameter 'links_options_request' is set
+      if @api_client.config.client_side_validation && links_options_request.nil?
+        fail ArgumentError, "Missing the required parameter 'links_options_request' when calling LinksApi.links_options"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LinksApi.links_options, the character length must be smaller than or equal to 255.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling LinksApi.links_options, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/links/{linkId}/options'.sub('{' + 'linkId' + '}', CGI.escape(link_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(links_options_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"LinksApi.links_options",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: LinksApi#links_options\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign.
+    # @param link_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :range 
+    # @return [Object]
+    def links_stats(link_id, opts = {})
+      data, _status_code, _headers = links_stats_with_http_info(link_id, opts)
+      data
+    end
+
+    # A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign.
+    # @param link_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :range 
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def links_stats_with_http_info(link_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: LinksApi.links_stats ...'
+      end
+      # verify the required parameter 'link_id' is set
+      if @api_client.config.client_side_validation && link_id.nil?
+        fail ArgumentError, "Missing the required parameter 'link_id' when calling LinksApi.links_stats"
+      end
+      if @api_client.config.client_side_validation && link_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "link_id" when calling LinksApi.links_stats, the character length must be smaller than or equal to 64.'
+      end
+
+      if @api_client.config.client_side_validation && link_id.to_s.length < 1
+        fail ArgumentError, 'invalid value for "link_id" when calling LinksApi.links_stats, the character length must be greater than or equal to 1.'
+      end
+
+      allowable_values = ["7d", "30d", "90d", "365d"]
+      if @api_client.config.client_side_validation && opts[:'range'] && !allowable_values.include?(opts[:'range'])
+        fail ArgumentError, "invalid value for \"range\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/links/{linkId}/stats'.sub('{' + 'linkId' + '}', CGI.escape(link_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'range'] = opts[:'range'] if !opts[:'range'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Object'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+
+      new_options = opts.merge(
+        :operation => :"LinksApi.links_stats",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: LinksApi#links_stats\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Change where a short link points, its title, or switch it off.
     # @param link_id [String] 
     # @param links_update_request [LinksUpdateRequest] 

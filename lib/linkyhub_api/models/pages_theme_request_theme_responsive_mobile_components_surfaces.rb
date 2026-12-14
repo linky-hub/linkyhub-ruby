@@ -15,28 +15,64 @@ require 'time'
 
 module LinkyHubApi
   class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces < ApiModelBase
+    # Corners
+    attr_accessor :corners
+
+    # Corner roundness (px, 0 to 48)
+    attr_accessor :roundness
+
     # Card background
     attr_accessor :card_bg
 
     # Card border
     attr_accessor :card_border
 
-    # Card border width (px)
+    # Card border width (px, 0 to 8)
     attr_accessor :card_border_width
 
-    # Card radius (px)
+    # Card radius (px, 0 to 48)
     attr_accessor :card_radius
 
     # Card shadow
     attr_accessor :card_shadow
 
-    # Card glass blur (px)
+    # Card glass blur (px, 0 to 40)
     attr_accessor :card_blur
+
+    # Outline base colour (cards, tiles, chips; default the text colour)
+    attr_accessor :outline_color
+
+    # Outline strength (% of built-in; keeps weak/normal/hover steps)
+    attr_accessor :outline_strength
+
+    # Tint base colour (tiles, rows, placeholders; default the text colour)
+    attr_accessor :tint_bg
+
+    # Tint strength (% of built-in; keeps the steps)
+    attr_accessor :tint_strength
+
+    # Floating element shadow (buttons, popovers)
+    attr_accessor :float_shadow
+
+    # Shadow colour (every shadow preset)
+    attr_accessor :shadow_color
+
+    # Shadow strength (%, 0 to 200)
+    attr_accessor :shadow_strength
+
+    # Scrim on media (labels, overlays)
+    attr_accessor :scrim_bg
+
+    # Text on scrim
+    attr_accessor :scrim_text
+
+    # Media letterbox background
+    attr_accessor :media_bg
 
     # Divider colour
     attr_accessor :divider_color
 
-    # Divider width (px)
+    # Divider width (px, 0 to 8)
     attr_accessor :divider_width
 
     # Divider style
@@ -54,7 +90,7 @@ module LinkyHubApi
     # Selected chip text
     attr_accessor :chip_active_text
 
-    # Chip radius (px)
+    # Chip radius (px, 0 to 40)
     attr_accessor :chip_radius
 
     # Tooltip background
@@ -63,23 +99,35 @@ module LinkyHubApi
     # Tooltip text
     attr_accessor :tooltip_text
 
-    # Tooltip radius (px)
+    # Tooltip radius (px, 0 to 24)
     attr_accessor :tooltip_radius
 
     # Modal overlay
     attr_accessor :overlay
 
-    # Modal overlay blur (px)
+    # Modal overlay blur (px, 0 to 40)
     attr_accessor :overlay_blur
+
+    # Full-screen image backdrop (unset = modal overlay)
+    attr_accessor :lightbox_bg
+
+    # Full-screen image backdrop blur (px, 0 to 24)
+    attr_accessor :lightbox_blur
 
     # Modal background
     attr_accessor :modal_bg
 
-    # Modal radius (px)
+    # Modal text
+    attr_accessor :modal_text
+
+    # Modal radius (px, 0 to 48)
     attr_accessor :modal_radius
 
     # Modal entrance
     attr_accessor :modal_animation
+
+    # Modal entrance duration (ms, 0 to 800)
+    attr_accessor :modal_ms
 
     # Toast background
     attr_accessor :toast_bg
@@ -87,8 +135,23 @@ module LinkyHubApi
     # Toast text
     attr_accessor :toast_text
 
-    # Toast radius (px)
+    # Toast radius (px, 0 to 32)
     attr_accessor :toast_radius
+
+    # Toast position
+    attr_accessor :toast_position
+
+    # Toast distance from the screen edge (px, 0 to 96)
+    attr_accessor :toast_offset
+
+    # Toast shows for (ms, 1000 to 15000)
+    attr_accessor :toast_duration_ms
+
+    # Error toast background (unset = the error colour)
+    attr_accessor :toast_error_bg
+
+    # Error toast text
+    attr_accessor :toast_error_text
 
     # Loading shimmer base
     attr_accessor :skeleton_base
@@ -96,8 +159,17 @@ module LinkyHubApi
     # Loading shimmer shine
     attr_accessor :skeleton_shine
 
-    # Loading shimmer radius (px)
+    # Loading shimmer radius (px, 0 to 32)
     attr_accessor :skeleton_radius
+
+    # Loading placeholder animation
+    attr_accessor :skeleton_style
+
+    # Loading placeholder cycle (ms, 600 to 4000)
+    attr_accessor :skeleton_ms
+
+    # Card hover
+    attr_accessor :card_hover
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -124,12 +196,24 @@ module LinkyHubApi
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'corners' => :'corners',
+        :'roundness' => :'roundness',
         :'card_bg' => :'cardBg',
         :'card_border' => :'cardBorder',
         :'card_border_width' => :'cardBorderWidth',
         :'card_radius' => :'cardRadius',
         :'card_shadow' => :'cardShadow',
         :'card_blur' => :'cardBlur',
+        :'outline_color' => :'outlineColor',
+        :'outline_strength' => :'outlineStrength',
+        :'tint_bg' => :'tintBg',
+        :'tint_strength' => :'tintStrength',
+        :'float_shadow' => :'floatShadow',
+        :'shadow_color' => :'shadowColor',
+        :'shadow_strength' => :'shadowStrength',
+        :'scrim_bg' => :'scrimBg',
+        :'scrim_text' => :'scrimText',
+        :'media_bg' => :'mediaBg',
         :'divider_color' => :'dividerColor',
         :'divider_width' => :'dividerWidth',
         :'divider_style' => :'dividerStyle',
@@ -143,15 +227,27 @@ module LinkyHubApi
         :'tooltip_radius' => :'tooltipRadius',
         :'overlay' => :'overlay',
         :'overlay_blur' => :'overlayBlur',
+        :'lightbox_bg' => :'lightboxBg',
+        :'lightbox_blur' => :'lightboxBlur',
         :'modal_bg' => :'modalBg',
+        :'modal_text' => :'modalText',
         :'modal_radius' => :'modalRadius',
         :'modal_animation' => :'modalAnimation',
+        :'modal_ms' => :'modalMs',
         :'toast_bg' => :'toastBg',
         :'toast_text' => :'toastText',
         :'toast_radius' => :'toastRadius',
+        :'toast_position' => :'toastPosition',
+        :'toast_offset' => :'toastOffset',
+        :'toast_duration_ms' => :'toastDurationMs',
+        :'toast_error_bg' => :'toastErrorBg',
+        :'toast_error_text' => :'toastErrorText',
         :'skeleton_base' => :'skeletonBase',
         :'skeleton_shine' => :'skeletonShine',
-        :'skeleton_radius' => :'skeletonRadius'
+        :'skeleton_radius' => :'skeletonRadius',
+        :'skeleton_style' => :'skeletonStyle',
+        :'skeleton_ms' => :'skeletonMs',
+        :'card_hover' => :'cardHover'
       }
     end
 
@@ -168,12 +264,24 @@ module LinkyHubApi
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'corners' => :'String',
+        :'roundness' => :'Integer',
         :'card_bg' => :'String',
         :'card_border' => :'String',
         :'card_border_width' => :'Integer',
         :'card_radius' => :'Integer',
         :'card_shadow' => :'String',
         :'card_blur' => :'Integer',
+        :'outline_color' => :'String',
+        :'outline_strength' => :'String',
+        :'tint_bg' => :'String',
+        :'tint_strength' => :'String',
+        :'float_shadow' => :'String',
+        :'shadow_color' => :'String',
+        :'shadow_strength' => :'Integer',
+        :'scrim_bg' => :'String',
+        :'scrim_text' => :'String',
+        :'media_bg' => :'String',
         :'divider_color' => :'String',
         :'divider_width' => :'Integer',
         :'divider_style' => :'String',
@@ -187,15 +295,27 @@ module LinkyHubApi
         :'tooltip_radius' => :'Integer',
         :'overlay' => :'String',
         :'overlay_blur' => :'Integer',
+        :'lightbox_bg' => :'String',
+        :'lightbox_blur' => :'Integer',
         :'modal_bg' => :'String',
+        :'modal_text' => :'String',
         :'modal_radius' => :'Integer',
         :'modal_animation' => :'String',
+        :'modal_ms' => :'Integer',
         :'toast_bg' => :'String',
         :'toast_text' => :'String',
         :'toast_radius' => :'Integer',
+        :'toast_position' => :'String',
+        :'toast_offset' => :'Integer',
+        :'toast_duration_ms' => :'Integer',
+        :'toast_error_bg' => :'String',
+        :'toast_error_text' => :'String',
         :'skeleton_base' => :'String',
         :'skeleton_shine' => :'String',
-        :'skeleton_radius' => :'Integer'
+        :'skeleton_radius' => :'Integer',
+        :'skeleton_style' => :'String',
+        :'skeleton_ms' => :'Integer',
+        :'card_hover' => :'String'
       }
     end
 
@@ -221,6 +341,14 @@ module LinkyHubApi
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'corners')
+        self.corners = attributes[:'corners']
+      end
+
+      if attributes.key?(:'roundness')
+        self.roundness = attributes[:'roundness']
+      end
+
       if attributes.key?(:'card_bg')
         self.card_bg = attributes[:'card_bg']
       end
@@ -243,6 +371,46 @@ module LinkyHubApi
 
       if attributes.key?(:'card_blur')
         self.card_blur = attributes[:'card_blur']
+      end
+
+      if attributes.key?(:'outline_color')
+        self.outline_color = attributes[:'outline_color']
+      end
+
+      if attributes.key?(:'outline_strength')
+        self.outline_strength = attributes[:'outline_strength']
+      end
+
+      if attributes.key?(:'tint_bg')
+        self.tint_bg = attributes[:'tint_bg']
+      end
+
+      if attributes.key?(:'tint_strength')
+        self.tint_strength = attributes[:'tint_strength']
+      end
+
+      if attributes.key?(:'float_shadow')
+        self.float_shadow = attributes[:'float_shadow']
+      end
+
+      if attributes.key?(:'shadow_color')
+        self.shadow_color = attributes[:'shadow_color']
+      end
+
+      if attributes.key?(:'shadow_strength')
+        self.shadow_strength = attributes[:'shadow_strength']
+      end
+
+      if attributes.key?(:'scrim_bg')
+        self.scrim_bg = attributes[:'scrim_bg']
+      end
+
+      if attributes.key?(:'scrim_text')
+        self.scrim_text = attributes[:'scrim_text']
+      end
+
+      if attributes.key?(:'media_bg')
+        self.media_bg = attributes[:'media_bg']
       end
 
       if attributes.key?(:'divider_color')
@@ -297,8 +465,20 @@ module LinkyHubApi
         self.overlay_blur = attributes[:'overlay_blur']
       end
 
+      if attributes.key?(:'lightbox_bg')
+        self.lightbox_bg = attributes[:'lightbox_bg']
+      end
+
+      if attributes.key?(:'lightbox_blur')
+        self.lightbox_blur = attributes[:'lightbox_blur']
+      end
+
       if attributes.key?(:'modal_bg')
         self.modal_bg = attributes[:'modal_bg']
+      end
+
+      if attributes.key?(:'modal_text')
+        self.modal_text = attributes[:'modal_text']
       end
 
       if attributes.key?(:'modal_radius')
@@ -307,6 +487,10 @@ module LinkyHubApi
 
       if attributes.key?(:'modal_animation')
         self.modal_animation = attributes[:'modal_animation']
+      end
+
+      if attributes.key?(:'modal_ms')
+        self.modal_ms = attributes[:'modal_ms']
       end
 
       if attributes.key?(:'toast_bg')
@@ -321,6 +505,26 @@ module LinkyHubApi
         self.toast_radius = attributes[:'toast_radius']
       end
 
+      if attributes.key?(:'toast_position')
+        self.toast_position = attributes[:'toast_position']
+      end
+
+      if attributes.key?(:'toast_offset')
+        self.toast_offset = attributes[:'toast_offset']
+      end
+
+      if attributes.key?(:'toast_duration_ms')
+        self.toast_duration_ms = attributes[:'toast_duration_ms']
+      end
+
+      if attributes.key?(:'toast_error_bg')
+        self.toast_error_bg = attributes[:'toast_error_bg']
+      end
+
+      if attributes.key?(:'toast_error_text')
+        self.toast_error_text = attributes[:'toast_error_text']
+      end
+
       if attributes.key?(:'skeleton_base')
         self.skeleton_base = attributes[:'skeleton_base']
       end
@@ -332,6 +536,18 @@ module LinkyHubApi
       if attributes.key?(:'skeleton_radius')
         self.skeleton_radius = attributes[:'skeleton_radius']
       end
+
+      if attributes.key?(:'skeleton_style')
+        self.skeleton_style = attributes[:'skeleton_style']
+      end
+
+      if attributes.key?(:'skeleton_ms')
+        self.skeleton_ms = attributes[:'skeleton_ms']
+      end
+
+      if attributes.key?(:'card_hover')
+        self.card_hover = attributes[:'card_hover']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -339,6 +555,32 @@ module LinkyHubApi
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@roundness.nil? && @roundness > 48
+        invalid_properties.push('invalid value for "roundness", must be smaller than or equal to 48.')
+      end
+
+      if !@roundness.nil? && @roundness < 0
+        invalid_properties.push('invalid value for "roundness", must be greater than or equal to 0.')
+      end
+
+      if !@card_bg.nil? && @card_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "card_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@card_bg.nil? && @card_bg !~ pattern
+        invalid_properties.push("invalid value for \"card_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@card_border.nil? && @card_border.to_s.length > 120
+        invalid_properties.push('invalid value for "card_border", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@card_border.nil? && @card_border !~ pattern
+        invalid_properties.push("invalid value for \"card_border\", must conform to the pattern #{pattern}.")
+      end
+
       if !@card_border_width.nil? && @card_border_width > 8
         invalid_properties.push('invalid value for "card_border_width", must be smaller than or equal to 8.')
       end
@@ -363,12 +605,119 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "card_blur", must be greater than or equal to 0.')
       end
 
+      if !@outline_color.nil? && @outline_color.to_s.length > 120
+        invalid_properties.push('invalid value for "outline_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@outline_color.nil? && @outline_color !~ pattern
+        invalid_properties.push("invalid value for \"outline_color\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@tint_bg.nil? && @tint_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "tint_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@tint_bg.nil? && @tint_bg !~ pattern
+        invalid_properties.push("invalid value for \"tint_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@shadow_color.nil? && @shadow_color.to_s.length > 120
+        invalid_properties.push('invalid value for "shadow_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@shadow_color.nil? && @shadow_color !~ pattern
+        invalid_properties.push("invalid value for \"shadow_color\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@shadow_strength.nil? && @shadow_strength > 200
+        invalid_properties.push('invalid value for "shadow_strength", must be smaller than or equal to 200.')
+      end
+
+      if !@shadow_strength.nil? && @shadow_strength < 0
+        invalid_properties.push('invalid value for "shadow_strength", must be greater than or equal to 0.')
+      end
+
+      if !@scrim_bg.nil? && @scrim_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "scrim_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@scrim_bg.nil? && @scrim_bg !~ pattern
+        invalid_properties.push("invalid value for \"scrim_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@scrim_text.nil? && @scrim_text.to_s.length > 120
+        invalid_properties.push('invalid value for "scrim_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@scrim_text.nil? && @scrim_text !~ pattern
+        invalid_properties.push("invalid value for \"scrim_text\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@media_bg.nil? && @media_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "media_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@media_bg.nil? && @media_bg !~ pattern
+        invalid_properties.push("invalid value for \"media_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@divider_color.nil? && @divider_color.to_s.length > 120
+        invalid_properties.push('invalid value for "divider_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@divider_color.nil? && @divider_color !~ pattern
+        invalid_properties.push("invalid value for \"divider_color\", must conform to the pattern #{pattern}.")
+      end
+
       if !@divider_width.nil? && @divider_width > 8
         invalid_properties.push('invalid value for "divider_width", must be smaller than or equal to 8.')
       end
 
       if !@divider_width.nil? && @divider_width < 0
         invalid_properties.push('invalid value for "divider_width", must be greater than or equal to 0.')
+      end
+
+      if !@chip_bg.nil? && @chip_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "chip_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@chip_bg.nil? && @chip_bg !~ pattern
+        invalid_properties.push("invalid value for \"chip_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@chip_text.nil? && @chip_text.to_s.length > 120
+        invalid_properties.push('invalid value for "chip_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@chip_text.nil? && @chip_text !~ pattern
+        invalid_properties.push("invalid value for \"chip_text\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@chip_active_bg.nil? && @chip_active_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "chip_active_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@chip_active_bg.nil? && @chip_active_bg !~ pattern
+        invalid_properties.push("invalid value for \"chip_active_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@chip_active_text.nil? && @chip_active_text.to_s.length > 120
+        invalid_properties.push('invalid value for "chip_active_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@chip_active_text.nil? && @chip_active_text !~ pattern
+        invalid_properties.push("invalid value for \"chip_active_text\", must conform to the pattern #{pattern}.")
       end
 
       if !@chip_radius.nil? && @chip_radius > 40
@@ -379,12 +728,39 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "chip_radius", must be greater than or equal to 0.')
       end
 
+      if !@tooltip_bg.nil? && @tooltip_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "tooltip_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@tooltip_bg.nil? && @tooltip_bg !~ pattern
+        invalid_properties.push("invalid value for \"tooltip_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@tooltip_text.nil? && @tooltip_text.to_s.length > 120
+        invalid_properties.push('invalid value for "tooltip_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@tooltip_text.nil? && @tooltip_text !~ pattern
+        invalid_properties.push("invalid value for \"tooltip_text\", must conform to the pattern #{pattern}.")
+      end
+
       if !@tooltip_radius.nil? && @tooltip_radius > 24
         invalid_properties.push('invalid value for "tooltip_radius", must be smaller than or equal to 24.')
       end
 
       if !@tooltip_radius.nil? && @tooltip_radius < 0
         invalid_properties.push('invalid value for "tooltip_radius", must be greater than or equal to 0.')
+      end
+
+      if !@overlay.nil? && @overlay.to_s.length > 120
+        invalid_properties.push('invalid value for "overlay", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@overlay.nil? && @overlay !~ pattern
+        invalid_properties.push("invalid value for \"overlay\", must conform to the pattern #{pattern}.")
       end
 
       if !@overlay_blur.nil? && @overlay_blur > 40
@@ -395,12 +771,73 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "overlay_blur", must be greater than or equal to 0.')
       end
 
+      if !@lightbox_bg.nil? && @lightbox_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "lightbox_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@lightbox_bg.nil? && @lightbox_bg !~ pattern
+        invalid_properties.push("invalid value for \"lightbox_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@lightbox_blur.nil? && @lightbox_blur > 24
+        invalid_properties.push('invalid value for "lightbox_blur", must be smaller than or equal to 24.')
+      end
+
+      if !@lightbox_blur.nil? && @lightbox_blur < 0
+        invalid_properties.push('invalid value for "lightbox_blur", must be greater than or equal to 0.')
+      end
+
+      if !@modal_bg.nil? && @modal_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "modal_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@modal_bg.nil? && @modal_bg !~ pattern
+        invalid_properties.push("invalid value for \"modal_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@modal_text.nil? && @modal_text.to_s.length > 120
+        invalid_properties.push('invalid value for "modal_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@modal_text.nil? && @modal_text !~ pattern
+        invalid_properties.push("invalid value for \"modal_text\", must conform to the pattern #{pattern}.")
+      end
+
       if !@modal_radius.nil? && @modal_radius > 48
         invalid_properties.push('invalid value for "modal_radius", must be smaller than or equal to 48.')
       end
 
       if !@modal_radius.nil? && @modal_radius < 0
         invalid_properties.push('invalid value for "modal_radius", must be greater than or equal to 0.')
+      end
+
+      if !@modal_ms.nil? && @modal_ms > 800
+        invalid_properties.push('invalid value for "modal_ms", must be smaller than or equal to 800.')
+      end
+
+      if !@modal_ms.nil? && @modal_ms < 0
+        invalid_properties.push('invalid value for "modal_ms", must be greater than or equal to 0.')
+      end
+
+      if !@toast_bg.nil? && @toast_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "toast_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@toast_bg.nil? && @toast_bg !~ pattern
+        invalid_properties.push("invalid value for \"toast_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@toast_text.nil? && @toast_text.to_s.length > 120
+        invalid_properties.push('invalid value for "toast_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@toast_text.nil? && @toast_text !~ pattern
+        invalid_properties.push("invalid value for \"toast_text\", must conform to the pattern #{pattern}.")
       end
 
       if !@toast_radius.nil? && @toast_radius > 32
@@ -411,12 +848,72 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "toast_radius", must be greater than or equal to 0.')
       end
 
+      if !@toast_offset.nil? && @toast_offset > 96
+        invalid_properties.push('invalid value for "toast_offset", must be smaller than or equal to 96.')
+      end
+
+      if !@toast_offset.nil? && @toast_offset < 0
+        invalid_properties.push('invalid value for "toast_offset", must be greater than or equal to 0.')
+      end
+
+      if !@toast_duration_ms.nil? && @toast_duration_ms > 15000
+        invalid_properties.push('invalid value for "toast_duration_ms", must be smaller than or equal to 15000.')
+      end
+
+      if !@toast_duration_ms.nil? && @toast_duration_ms < 1000
+        invalid_properties.push('invalid value for "toast_duration_ms", must be greater than or equal to 1000.')
+      end
+
+      if !@toast_error_bg.nil? && @toast_error_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "toast_error_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@toast_error_bg.nil? && @toast_error_bg !~ pattern
+        invalid_properties.push("invalid value for \"toast_error_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@toast_error_text.nil? && @toast_error_text.to_s.length > 120
+        invalid_properties.push('invalid value for "toast_error_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@toast_error_text.nil? && @toast_error_text !~ pattern
+        invalid_properties.push("invalid value for \"toast_error_text\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@skeleton_base.nil? && @skeleton_base.to_s.length > 120
+        invalid_properties.push('invalid value for "skeleton_base", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@skeleton_base.nil? && @skeleton_base !~ pattern
+        invalid_properties.push("invalid value for \"skeleton_base\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@skeleton_shine.nil? && @skeleton_shine.to_s.length > 120
+        invalid_properties.push('invalid value for "skeleton_shine", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@skeleton_shine.nil? && @skeleton_shine !~ pattern
+        invalid_properties.push("invalid value for \"skeleton_shine\", must conform to the pattern #{pattern}.")
+      end
+
       if !@skeleton_radius.nil? && @skeleton_radius > 32
         invalid_properties.push('invalid value for "skeleton_radius", must be smaller than or equal to 32.')
       end
 
       if !@skeleton_radius.nil? && @skeleton_radius < 0
         invalid_properties.push('invalid value for "skeleton_radius", must be greater than or equal to 0.')
+      end
+
+      if !@skeleton_ms.nil? && @skeleton_ms > 4000
+        invalid_properties.push('invalid value for "skeleton_ms", must be smaller than or equal to 4000.')
+      end
+
+      if !@skeleton_ms.nil? && @skeleton_ms < 600
+        invalid_properties.push('invalid value for "skeleton_ms", must be greater than or equal to 600.')
       end
 
       invalid_properties
@@ -426,6 +923,14 @@ module LinkyHubApi
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      corners_validator = EnumAttributeValidator.new('String', ["match-buttons", "custom"])
+      return false unless corners_validator.valid?(@corners)
+      return false if !@roundness.nil? && @roundness > 48
+      return false if !@roundness.nil? && @roundness < 0
+      return false if !@card_bg.nil? && @card_bg.to_s.length > 120
+      return false if !@card_bg.nil? && @card_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@card_border.nil? && @card_border.to_s.length > 120
+      return false if !@card_border.nil? && @card_border !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@card_border_width.nil? && @card_border_width > 8
       return false if !@card_border_width.nil? && @card_border_width < 0
       return false if !@card_radius.nil? && @card_radius > 48
@@ -434,25 +939,161 @@ module LinkyHubApi
       return false unless card_shadow_validator.valid?(@card_shadow)
       return false if !@card_blur.nil? && @card_blur > 40
       return false if !@card_blur.nil? && @card_blur < 0
+      return false if !@outline_color.nil? && @outline_color.to_s.length > 120
+      return false if !@outline_color.nil? && @outline_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      outline_strength_validator = EnumAttributeValidator.new('String', ["0", "25", "50", "75", "100", "125", "150", "200", "300"])
+      return false unless outline_strength_validator.valid?(@outline_strength)
+      return false if !@tint_bg.nil? && @tint_bg.to_s.length > 120
+      return false if !@tint_bg.nil? && @tint_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      tint_strength_validator = EnumAttributeValidator.new('String', ["0", "25", "50", "75", "100", "125", "150", "200", "300"])
+      return false unless tint_strength_validator.valid?(@tint_strength)
+      float_shadow_validator = EnumAttributeValidator.new('String', ["none", "sm", "md", "lg", "hard", "glow"])
+      return false unless float_shadow_validator.valid?(@float_shadow)
+      return false if !@shadow_color.nil? && @shadow_color.to_s.length > 120
+      return false if !@shadow_color.nil? && @shadow_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@shadow_strength.nil? && @shadow_strength > 200
+      return false if !@shadow_strength.nil? && @shadow_strength < 0
+      return false if !@scrim_bg.nil? && @scrim_bg.to_s.length > 120
+      return false if !@scrim_bg.nil? && @scrim_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@scrim_text.nil? && @scrim_text.to_s.length > 120
+      return false if !@scrim_text.nil? && @scrim_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@media_bg.nil? && @media_bg.to_s.length > 120
+      return false if !@media_bg.nil? && @media_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@divider_color.nil? && @divider_color.to_s.length > 120
+      return false if !@divider_color.nil? && @divider_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@divider_width.nil? && @divider_width > 8
       return false if !@divider_width.nil? && @divider_width < 0
       divider_style_validator = EnumAttributeValidator.new('String', ["solid", "dashed", "dotted"])
       return false unless divider_style_validator.valid?(@divider_style)
+      return false if !@chip_bg.nil? && @chip_bg.to_s.length > 120
+      return false if !@chip_bg.nil? && @chip_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@chip_text.nil? && @chip_text.to_s.length > 120
+      return false if !@chip_text.nil? && @chip_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@chip_active_bg.nil? && @chip_active_bg.to_s.length > 120
+      return false if !@chip_active_bg.nil? && @chip_active_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@chip_active_text.nil? && @chip_active_text.to_s.length > 120
+      return false if !@chip_active_text.nil? && @chip_active_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@chip_radius.nil? && @chip_radius > 40
       return false if !@chip_radius.nil? && @chip_radius < 0
+      return false if !@tooltip_bg.nil? && @tooltip_bg.to_s.length > 120
+      return false if !@tooltip_bg.nil? && @tooltip_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@tooltip_text.nil? && @tooltip_text.to_s.length > 120
+      return false if !@tooltip_text.nil? && @tooltip_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@tooltip_radius.nil? && @tooltip_radius > 24
       return false if !@tooltip_radius.nil? && @tooltip_radius < 0
+      return false if !@overlay.nil? && @overlay.to_s.length > 120
+      return false if !@overlay.nil? && @overlay !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@overlay_blur.nil? && @overlay_blur > 40
       return false if !@overlay_blur.nil? && @overlay_blur < 0
+      return false if !@lightbox_bg.nil? && @lightbox_bg.to_s.length > 120
+      return false if !@lightbox_bg.nil? && @lightbox_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@lightbox_blur.nil? && @lightbox_blur > 24
+      return false if !@lightbox_blur.nil? && @lightbox_blur < 0
+      return false if !@modal_bg.nil? && @modal_bg.to_s.length > 120
+      return false if !@modal_bg.nil? && @modal_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@modal_text.nil? && @modal_text.to_s.length > 120
+      return false if !@modal_text.nil? && @modal_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@modal_radius.nil? && @modal_radius > 48
       return false if !@modal_radius.nil? && @modal_radius < 0
       modal_animation_validator = EnumAttributeValidator.new('String', ["up", "fade", "zoom", "none"])
       return false unless modal_animation_validator.valid?(@modal_animation)
+      return false if !@modal_ms.nil? && @modal_ms > 800
+      return false if !@modal_ms.nil? && @modal_ms < 0
+      return false if !@toast_bg.nil? && @toast_bg.to_s.length > 120
+      return false if !@toast_bg.nil? && @toast_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@toast_text.nil? && @toast_text.to_s.length > 120
+      return false if !@toast_text.nil? && @toast_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@toast_radius.nil? && @toast_radius > 32
       return false if !@toast_radius.nil? && @toast_radius < 0
+      toast_position_validator = EnumAttributeValidator.new('String', ["bottom", "top", "bottom-left", "bottom-right", "top-right"])
+      return false unless toast_position_validator.valid?(@toast_position)
+      return false if !@toast_offset.nil? && @toast_offset > 96
+      return false if !@toast_offset.nil? && @toast_offset < 0
+      return false if !@toast_duration_ms.nil? && @toast_duration_ms > 15000
+      return false if !@toast_duration_ms.nil? && @toast_duration_ms < 1000
+      return false if !@toast_error_bg.nil? && @toast_error_bg.to_s.length > 120
+      return false if !@toast_error_bg.nil? && @toast_error_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@toast_error_text.nil? && @toast_error_text.to_s.length > 120
+      return false if !@toast_error_text.nil? && @toast_error_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@skeleton_base.nil? && @skeleton_base.to_s.length > 120
+      return false if !@skeleton_base.nil? && @skeleton_base !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@skeleton_shine.nil? && @skeleton_shine.to_s.length > 120
+      return false if !@skeleton_shine.nil? && @skeleton_shine !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@skeleton_radius.nil? && @skeleton_radius > 32
       return false if !@skeleton_radius.nil? && @skeleton_radius < 0
+      skeleton_style_validator = EnumAttributeValidator.new('String', ["shimmer", "pulse", "static"])
+      return false unless skeleton_style_validator.valid?(@skeleton_style)
+      return false if !@skeleton_ms.nil? && @skeleton_ms > 4000
+      return false if !@skeleton_ms.nil? && @skeleton_ms < 600
+      card_hover_validator = EnumAttributeValidator.new('String', ["ring", "lift", "shadow", "none"])
+      return false unless card_hover_validator.valid?(@card_hover)
       true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] corners Object to be assigned
+    def corners=(corners)
+      validator = EnumAttributeValidator.new('String', ["match-buttons", "custom"])
+      unless validator.valid?(corners)
+        fail ArgumentError, "invalid value for \"corners\", must be one of #{validator.allowable_values}."
+      end
+      @corners = corners
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] roundness Value to be assigned
+    def roundness=(roundness)
+      if roundness.nil?
+        fail ArgumentError, 'roundness cannot be nil'
+      end
+
+      if roundness > 48
+        fail ArgumentError, 'invalid value for "roundness", must be smaller than or equal to 48.'
+      end
+
+      if roundness < 0
+        fail ArgumentError, 'invalid value for "roundness", must be greater than or equal to 0.'
+      end
+
+      @roundness = roundness
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] card_bg Value to be assigned
+    def card_bg=(card_bg)
+      if card_bg.nil?
+        fail ArgumentError, 'card_bg cannot be nil'
+      end
+
+      if card_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "card_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if card_bg !~ pattern
+        fail ArgumentError, "invalid value for \"card_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @card_bg = card_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] card_border Value to be assigned
+    def card_border=(card_border)
+      if card_border.nil?
+        fail ArgumentError, 'card_border cannot be nil'
+      end
+
+      if card_border.to_s.length > 120
+        fail ArgumentError, 'invalid value for "card_border", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if card_border !~ pattern
+        fail ArgumentError, "invalid value for \"card_border\", must conform to the pattern #{pattern}."
+      end
+
+      @card_border = card_border
     end
 
     # Custom attribute writer method with validation
@@ -520,6 +1161,187 @@ module LinkyHubApi
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] outline_color Value to be assigned
+    def outline_color=(outline_color)
+      if outline_color.nil?
+        fail ArgumentError, 'outline_color cannot be nil'
+      end
+
+      if outline_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "outline_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if outline_color !~ pattern
+        fail ArgumentError, "invalid value for \"outline_color\", must conform to the pattern #{pattern}."
+      end
+
+      @outline_color = outline_color
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] outline_strength Object to be assigned
+    def outline_strength=(outline_strength)
+      validator = EnumAttributeValidator.new('String', ["0", "25", "50", "75", "100", "125", "150", "200", "300"])
+      unless validator.valid?(outline_strength)
+        fail ArgumentError, "invalid value for \"outline_strength\", must be one of #{validator.allowable_values}."
+      end
+      @outline_strength = outline_strength
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] tint_bg Value to be assigned
+    def tint_bg=(tint_bg)
+      if tint_bg.nil?
+        fail ArgumentError, 'tint_bg cannot be nil'
+      end
+
+      if tint_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "tint_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if tint_bg !~ pattern
+        fail ArgumentError, "invalid value for \"tint_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @tint_bg = tint_bg
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] tint_strength Object to be assigned
+    def tint_strength=(tint_strength)
+      validator = EnumAttributeValidator.new('String', ["0", "25", "50", "75", "100", "125", "150", "200", "300"])
+      unless validator.valid?(tint_strength)
+        fail ArgumentError, "invalid value for \"tint_strength\", must be one of #{validator.allowable_values}."
+      end
+      @tint_strength = tint_strength
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] float_shadow Object to be assigned
+    def float_shadow=(float_shadow)
+      validator = EnumAttributeValidator.new('String', ["none", "sm", "md", "lg", "hard", "glow"])
+      unless validator.valid?(float_shadow)
+        fail ArgumentError, "invalid value for \"float_shadow\", must be one of #{validator.allowable_values}."
+      end
+      @float_shadow = float_shadow
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] shadow_color Value to be assigned
+    def shadow_color=(shadow_color)
+      if shadow_color.nil?
+        fail ArgumentError, 'shadow_color cannot be nil'
+      end
+
+      if shadow_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "shadow_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if shadow_color !~ pattern
+        fail ArgumentError, "invalid value for \"shadow_color\", must conform to the pattern #{pattern}."
+      end
+
+      @shadow_color = shadow_color
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] shadow_strength Value to be assigned
+    def shadow_strength=(shadow_strength)
+      if shadow_strength.nil?
+        fail ArgumentError, 'shadow_strength cannot be nil'
+      end
+
+      if shadow_strength > 200
+        fail ArgumentError, 'invalid value for "shadow_strength", must be smaller than or equal to 200.'
+      end
+
+      if shadow_strength < 0
+        fail ArgumentError, 'invalid value for "shadow_strength", must be greater than or equal to 0.'
+      end
+
+      @shadow_strength = shadow_strength
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] scrim_bg Value to be assigned
+    def scrim_bg=(scrim_bg)
+      if scrim_bg.nil?
+        fail ArgumentError, 'scrim_bg cannot be nil'
+      end
+
+      if scrim_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "scrim_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if scrim_bg !~ pattern
+        fail ArgumentError, "invalid value for \"scrim_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @scrim_bg = scrim_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] scrim_text Value to be assigned
+    def scrim_text=(scrim_text)
+      if scrim_text.nil?
+        fail ArgumentError, 'scrim_text cannot be nil'
+      end
+
+      if scrim_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "scrim_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if scrim_text !~ pattern
+        fail ArgumentError, "invalid value for \"scrim_text\", must conform to the pattern #{pattern}."
+      end
+
+      @scrim_text = scrim_text
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] media_bg Value to be assigned
+    def media_bg=(media_bg)
+      if media_bg.nil?
+        fail ArgumentError, 'media_bg cannot be nil'
+      end
+
+      if media_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "media_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if media_bg !~ pattern
+        fail ArgumentError, "invalid value for \"media_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @media_bg = media_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] divider_color Value to be assigned
+    def divider_color=(divider_color)
+      if divider_color.nil?
+        fail ArgumentError, 'divider_color cannot be nil'
+      end
+
+      if divider_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "divider_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if divider_color !~ pattern
+        fail ArgumentError, "invalid value for \"divider_color\", must conform to the pattern #{pattern}."
+      end
+
+      @divider_color = divider_color
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] divider_width Value to be assigned
     def divider_width=(divider_width)
       if divider_width.nil?
@@ -548,6 +1370,82 @@ module LinkyHubApi
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] chip_bg Value to be assigned
+    def chip_bg=(chip_bg)
+      if chip_bg.nil?
+        fail ArgumentError, 'chip_bg cannot be nil'
+      end
+
+      if chip_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "chip_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if chip_bg !~ pattern
+        fail ArgumentError, "invalid value for \"chip_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @chip_bg = chip_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] chip_text Value to be assigned
+    def chip_text=(chip_text)
+      if chip_text.nil?
+        fail ArgumentError, 'chip_text cannot be nil'
+      end
+
+      if chip_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "chip_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if chip_text !~ pattern
+        fail ArgumentError, "invalid value for \"chip_text\", must conform to the pattern #{pattern}."
+      end
+
+      @chip_text = chip_text
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] chip_active_bg Value to be assigned
+    def chip_active_bg=(chip_active_bg)
+      if chip_active_bg.nil?
+        fail ArgumentError, 'chip_active_bg cannot be nil'
+      end
+
+      if chip_active_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "chip_active_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if chip_active_bg !~ pattern
+        fail ArgumentError, "invalid value for \"chip_active_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @chip_active_bg = chip_active_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] chip_active_text Value to be assigned
+    def chip_active_text=(chip_active_text)
+      if chip_active_text.nil?
+        fail ArgumentError, 'chip_active_text cannot be nil'
+      end
+
+      if chip_active_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "chip_active_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if chip_active_text !~ pattern
+        fail ArgumentError, "invalid value for \"chip_active_text\", must conform to the pattern #{pattern}."
+      end
+
+      @chip_active_text = chip_active_text
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] chip_radius Value to be assigned
     def chip_radius=(chip_radius)
       if chip_radius.nil?
@@ -563,6 +1461,44 @@ module LinkyHubApi
       end
 
       @chip_radius = chip_radius
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] tooltip_bg Value to be assigned
+    def tooltip_bg=(tooltip_bg)
+      if tooltip_bg.nil?
+        fail ArgumentError, 'tooltip_bg cannot be nil'
+      end
+
+      if tooltip_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "tooltip_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if tooltip_bg !~ pattern
+        fail ArgumentError, "invalid value for \"tooltip_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @tooltip_bg = tooltip_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] tooltip_text Value to be assigned
+    def tooltip_text=(tooltip_text)
+      if tooltip_text.nil?
+        fail ArgumentError, 'tooltip_text cannot be nil'
+      end
+
+      if tooltip_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "tooltip_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if tooltip_text !~ pattern
+        fail ArgumentError, "invalid value for \"tooltip_text\", must conform to the pattern #{pattern}."
+      end
+
+      @tooltip_text = tooltip_text
     end
 
     # Custom attribute writer method with validation
@@ -584,6 +1520,25 @@ module LinkyHubApi
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] overlay Value to be assigned
+    def overlay=(overlay)
+      if overlay.nil?
+        fail ArgumentError, 'overlay cannot be nil'
+      end
+
+      if overlay.to_s.length > 120
+        fail ArgumentError, 'invalid value for "overlay", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if overlay !~ pattern
+        fail ArgumentError, "invalid value for \"overlay\", must conform to the pattern #{pattern}."
+      end
+
+      @overlay = overlay
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] overlay_blur Value to be assigned
     def overlay_blur=(overlay_blur)
       if overlay_blur.nil?
@@ -599,6 +1554,81 @@ module LinkyHubApi
       end
 
       @overlay_blur = overlay_blur
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] lightbox_bg Value to be assigned
+    def lightbox_bg=(lightbox_bg)
+      if lightbox_bg.nil?
+        fail ArgumentError, 'lightbox_bg cannot be nil'
+      end
+
+      if lightbox_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "lightbox_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if lightbox_bg !~ pattern
+        fail ArgumentError, "invalid value for \"lightbox_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @lightbox_bg = lightbox_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] lightbox_blur Value to be assigned
+    def lightbox_blur=(lightbox_blur)
+      if lightbox_blur.nil?
+        fail ArgumentError, 'lightbox_blur cannot be nil'
+      end
+
+      if lightbox_blur > 24
+        fail ArgumentError, 'invalid value for "lightbox_blur", must be smaller than or equal to 24.'
+      end
+
+      if lightbox_blur < 0
+        fail ArgumentError, 'invalid value for "lightbox_blur", must be greater than or equal to 0.'
+      end
+
+      @lightbox_blur = lightbox_blur
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] modal_bg Value to be assigned
+    def modal_bg=(modal_bg)
+      if modal_bg.nil?
+        fail ArgumentError, 'modal_bg cannot be nil'
+      end
+
+      if modal_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "modal_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if modal_bg !~ pattern
+        fail ArgumentError, "invalid value for \"modal_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @modal_bg = modal_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] modal_text Value to be assigned
+    def modal_text=(modal_text)
+      if modal_text.nil?
+        fail ArgumentError, 'modal_text cannot be nil'
+      end
+
+      if modal_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "modal_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if modal_text !~ pattern
+        fail ArgumentError, "invalid value for \"modal_text\", must conform to the pattern #{pattern}."
+      end
+
+      @modal_text = modal_text
     end
 
     # Custom attribute writer method with validation
@@ -630,6 +1660,62 @@ module LinkyHubApi
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] modal_ms Value to be assigned
+    def modal_ms=(modal_ms)
+      if modal_ms.nil?
+        fail ArgumentError, 'modal_ms cannot be nil'
+      end
+
+      if modal_ms > 800
+        fail ArgumentError, 'invalid value for "modal_ms", must be smaller than or equal to 800.'
+      end
+
+      if modal_ms < 0
+        fail ArgumentError, 'invalid value for "modal_ms", must be greater than or equal to 0.'
+      end
+
+      @modal_ms = modal_ms
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] toast_bg Value to be assigned
+    def toast_bg=(toast_bg)
+      if toast_bg.nil?
+        fail ArgumentError, 'toast_bg cannot be nil'
+      end
+
+      if toast_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "toast_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if toast_bg !~ pattern
+        fail ArgumentError, "invalid value for \"toast_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @toast_bg = toast_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] toast_text Value to be assigned
+    def toast_text=(toast_text)
+      if toast_text.nil?
+        fail ArgumentError, 'toast_text cannot be nil'
+      end
+
+      if toast_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "toast_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if toast_text !~ pattern
+        fail ArgumentError, "invalid value for \"toast_text\", must conform to the pattern #{pattern}."
+      end
+
+      @toast_text = toast_text
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] toast_radius Value to be assigned
     def toast_radius=(toast_radius)
       if toast_radius.nil?
@@ -645,6 +1731,128 @@ module LinkyHubApi
       end
 
       @toast_radius = toast_radius
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] toast_position Object to be assigned
+    def toast_position=(toast_position)
+      validator = EnumAttributeValidator.new('String', ["bottom", "top", "bottom-left", "bottom-right", "top-right"])
+      unless validator.valid?(toast_position)
+        fail ArgumentError, "invalid value for \"toast_position\", must be one of #{validator.allowable_values}."
+      end
+      @toast_position = toast_position
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] toast_offset Value to be assigned
+    def toast_offset=(toast_offset)
+      if toast_offset.nil?
+        fail ArgumentError, 'toast_offset cannot be nil'
+      end
+
+      if toast_offset > 96
+        fail ArgumentError, 'invalid value for "toast_offset", must be smaller than or equal to 96.'
+      end
+
+      if toast_offset < 0
+        fail ArgumentError, 'invalid value for "toast_offset", must be greater than or equal to 0.'
+      end
+
+      @toast_offset = toast_offset
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] toast_duration_ms Value to be assigned
+    def toast_duration_ms=(toast_duration_ms)
+      if toast_duration_ms.nil?
+        fail ArgumentError, 'toast_duration_ms cannot be nil'
+      end
+
+      if toast_duration_ms > 15000
+        fail ArgumentError, 'invalid value for "toast_duration_ms", must be smaller than or equal to 15000.'
+      end
+
+      if toast_duration_ms < 1000
+        fail ArgumentError, 'invalid value for "toast_duration_ms", must be greater than or equal to 1000.'
+      end
+
+      @toast_duration_ms = toast_duration_ms
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] toast_error_bg Value to be assigned
+    def toast_error_bg=(toast_error_bg)
+      if toast_error_bg.nil?
+        fail ArgumentError, 'toast_error_bg cannot be nil'
+      end
+
+      if toast_error_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "toast_error_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if toast_error_bg !~ pattern
+        fail ArgumentError, "invalid value for \"toast_error_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @toast_error_bg = toast_error_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] toast_error_text Value to be assigned
+    def toast_error_text=(toast_error_text)
+      if toast_error_text.nil?
+        fail ArgumentError, 'toast_error_text cannot be nil'
+      end
+
+      if toast_error_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "toast_error_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if toast_error_text !~ pattern
+        fail ArgumentError, "invalid value for \"toast_error_text\", must conform to the pattern #{pattern}."
+      end
+
+      @toast_error_text = toast_error_text
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] skeleton_base Value to be assigned
+    def skeleton_base=(skeleton_base)
+      if skeleton_base.nil?
+        fail ArgumentError, 'skeleton_base cannot be nil'
+      end
+
+      if skeleton_base.to_s.length > 120
+        fail ArgumentError, 'invalid value for "skeleton_base", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if skeleton_base !~ pattern
+        fail ArgumentError, "invalid value for \"skeleton_base\", must conform to the pattern #{pattern}."
+      end
+
+      @skeleton_base = skeleton_base
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] skeleton_shine Value to be assigned
+    def skeleton_shine=(skeleton_shine)
+      if skeleton_shine.nil?
+        fail ArgumentError, 'skeleton_shine cannot be nil'
+      end
+
+      if skeleton_shine.to_s.length > 120
+        fail ArgumentError, 'invalid value for "skeleton_shine", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if skeleton_shine !~ pattern
+        fail ArgumentError, "invalid value for \"skeleton_shine\", must conform to the pattern #{pattern}."
+      end
+
+      @skeleton_shine = skeleton_shine
     end
 
     # Custom attribute writer method with validation
@@ -665,17 +1873,67 @@ module LinkyHubApi
       @skeleton_radius = skeleton_radius
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] skeleton_style Object to be assigned
+    def skeleton_style=(skeleton_style)
+      validator = EnumAttributeValidator.new('String', ["shimmer", "pulse", "static"])
+      unless validator.valid?(skeleton_style)
+        fail ArgumentError, "invalid value for \"skeleton_style\", must be one of #{validator.allowable_values}."
+      end
+      @skeleton_style = skeleton_style
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] skeleton_ms Value to be assigned
+    def skeleton_ms=(skeleton_ms)
+      if skeleton_ms.nil?
+        fail ArgumentError, 'skeleton_ms cannot be nil'
+      end
+
+      if skeleton_ms > 4000
+        fail ArgumentError, 'invalid value for "skeleton_ms", must be smaller than or equal to 4000.'
+      end
+
+      if skeleton_ms < 600
+        fail ArgumentError, 'invalid value for "skeleton_ms", must be greater than or equal to 600.'
+      end
+
+      @skeleton_ms = skeleton_ms
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] card_hover Object to be assigned
+    def card_hover=(card_hover)
+      validator = EnumAttributeValidator.new('String', ["ring", "lift", "shadow", "none"])
+      unless validator.valid?(card_hover)
+        fail ArgumentError, "invalid value for \"card_hover\", must be one of #{validator.allowable_values}."
+      end
+      @card_hover = card_hover
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          corners == o.corners &&
+          roundness == o.roundness &&
           card_bg == o.card_bg &&
           card_border == o.card_border &&
           card_border_width == o.card_border_width &&
           card_radius == o.card_radius &&
           card_shadow == o.card_shadow &&
           card_blur == o.card_blur &&
+          outline_color == o.outline_color &&
+          outline_strength == o.outline_strength &&
+          tint_bg == o.tint_bg &&
+          tint_strength == o.tint_strength &&
+          float_shadow == o.float_shadow &&
+          shadow_color == o.shadow_color &&
+          shadow_strength == o.shadow_strength &&
+          scrim_bg == o.scrim_bg &&
+          scrim_text == o.scrim_text &&
+          media_bg == o.media_bg &&
           divider_color == o.divider_color &&
           divider_width == o.divider_width &&
           divider_style == o.divider_style &&
@@ -689,15 +1947,27 @@ module LinkyHubApi
           tooltip_radius == o.tooltip_radius &&
           overlay == o.overlay &&
           overlay_blur == o.overlay_blur &&
+          lightbox_bg == o.lightbox_bg &&
+          lightbox_blur == o.lightbox_blur &&
           modal_bg == o.modal_bg &&
+          modal_text == o.modal_text &&
           modal_radius == o.modal_radius &&
           modal_animation == o.modal_animation &&
+          modal_ms == o.modal_ms &&
           toast_bg == o.toast_bg &&
           toast_text == o.toast_text &&
           toast_radius == o.toast_radius &&
+          toast_position == o.toast_position &&
+          toast_offset == o.toast_offset &&
+          toast_duration_ms == o.toast_duration_ms &&
+          toast_error_bg == o.toast_error_bg &&
+          toast_error_text == o.toast_error_text &&
           skeleton_base == o.skeleton_base &&
           skeleton_shine == o.skeleton_shine &&
-          skeleton_radius == o.skeleton_radius
+          skeleton_radius == o.skeleton_radius &&
+          skeleton_style == o.skeleton_style &&
+          skeleton_ms == o.skeleton_ms &&
+          card_hover == o.card_hover
     end
 
     # @see the `==` method
@@ -709,7 +1979,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [card_bg, card_border, card_border_width, card_radius, card_shadow, card_blur, divider_color, divider_width, divider_style, chip_bg, chip_text, chip_active_bg, chip_active_text, chip_radius, tooltip_bg, tooltip_text, tooltip_radius, overlay, overlay_blur, modal_bg, modal_radius, modal_animation, toast_bg, toast_text, toast_radius, skeleton_base, skeleton_shine, skeleton_radius].hash
+      [corners, roundness, card_bg, card_border, card_border_width, card_radius, card_shadow, card_blur, outline_color, outline_strength, tint_bg, tint_strength, float_shadow, shadow_color, shadow_strength, scrim_bg, scrim_text, media_bg, divider_color, divider_width, divider_style, chip_bg, chip_text, chip_active_bg, chip_active_text, chip_radius, tooltip_bg, tooltip_text, tooltip_radius, overlay, overlay_blur, lightbox_bg, lightbox_blur, modal_bg, modal_text, modal_radius, modal_animation, modal_ms, toast_bg, toast_text, toast_radius, toast_position, toast_offset, toast_duration_ms, toast_error_bg, toast_error_text, skeleton_base, skeleton_shine, skeleton_radius, skeleton_style, skeleton_ms, card_hover].hash
     end
 
     # Builds the object from hash

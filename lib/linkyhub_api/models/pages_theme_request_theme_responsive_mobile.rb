@@ -17,6 +17,7 @@ module LinkyHubApi
   class PagesThemeRequestThemeResponsiveMobile < ApiModelBase
     attr_accessor :background_type
 
+    # Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
     attr_accessor :background_color
 
     attr_accessor :background_image_url
@@ -95,6 +96,7 @@ module LinkyHubApi
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'background_color',
         :'background_image_url',
         :'background_video_url',
       ])
@@ -154,6 +156,15 @@ module LinkyHubApi
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@background_color.nil? && @background_color.to_s.length > 120
+        invalid_properties.push('invalid value for "background_color", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@background_color.nil? && @background_color !~ pattern
+        invalid_properties.push("invalid value for \"background_color\", must conform to the pattern #{pattern}.")
+      end
+
       if !@background_image_url.nil? && @background_image_url.to_s.length > 2048
         invalid_properties.push('invalid value for "background_image_url", the character length must be smaller than or equal to 2048.')
       end
@@ -179,6 +190,8 @@ module LinkyHubApi
       warn '[DEPRECATED] the `valid?` method is obsolete'
       background_type_validator = EnumAttributeValidator.new('String', ["SOLID", "GRADIENT", "IMAGE", "VIDEO", "ANIMATED"])
       return false unless background_type_validator.valid?(@background_type)
+      return false if !@background_color.nil? && @background_color.to_s.length > 120
+      return false if !@background_color.nil? && @background_color !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@background_image_url.nil? && @background_image_url.to_s.length > 2048
       return false if !@background_video_url.nil? && @background_video_url.to_s.length > 2048
       return false if !@max_width.nil? && @max_width > 1600
@@ -194,6 +207,21 @@ module LinkyHubApi
         fail ArgumentError, "invalid value for \"background_type\", must be one of #{validator.allowable_values}."
       end
       @background_type = background_type
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] background_color Value to be assigned
+    def background_color=(background_color)
+      if !background_color.nil? && background_color.to_s.length > 120
+        fail ArgumentError, 'invalid value for "background_color", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !background_color.nil? && background_color !~ pattern
+        fail ArgumentError, "invalid value for \"background_color\", must conform to the pattern #{pattern}."
+      end
+
+      @background_color = background_color
     end
 
     # Custom attribute writer method with validation

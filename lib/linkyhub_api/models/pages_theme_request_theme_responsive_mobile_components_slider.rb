@@ -24,13 +24,13 @@ module LinkyHubApi
     # Thumb
     attr_accessor :thumb
 
-    # Track height (px)
+    # Track height (px, 2 to 16)
     attr_accessor :track_height
 
-    # Thumb size (px)
+    # Thumb size (px, 8 to 32)
     attr_accessor :thumb_size
 
-    # Thumb radius (px)
+    # Thumb radius (px, 0 to 16)
     attr_accessor :thumb_radius
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -119,6 +119,33 @@ module LinkyHubApi
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@track.nil? && @track.to_s.length > 120
+        invalid_properties.push('invalid value for "track", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@track.nil? && @track !~ pattern
+        invalid_properties.push("invalid value for \"track\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@fill.nil? && @fill.to_s.length > 120
+        invalid_properties.push('invalid value for "fill", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@fill.nil? && @fill !~ pattern
+        invalid_properties.push("invalid value for \"fill\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@thumb.nil? && @thumb.to_s.length > 120
+        invalid_properties.push('invalid value for "thumb", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@thumb.nil? && @thumb !~ pattern
+        invalid_properties.push("invalid value for \"thumb\", must conform to the pattern #{pattern}.")
+      end
+
       if !@track_height.nil? && @track_height > 16
         invalid_properties.push('invalid value for "track_height", must be smaller than or equal to 16.')
       end
@@ -150,6 +177,12 @@ module LinkyHubApi
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@track.nil? && @track.to_s.length > 120
+      return false if !@track.nil? && @track !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@fill.nil? && @fill.to_s.length > 120
+      return false if !@fill.nil? && @fill !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@thumb.nil? && @thumb.to_s.length > 120
+      return false if !@thumb.nil? && @thumb !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@track_height.nil? && @track_height > 16
       return false if !@track_height.nil? && @track_height < 2
       return false if !@thumb_size.nil? && @thumb_size > 32
@@ -157,6 +190,63 @@ module LinkyHubApi
       return false if !@thumb_radius.nil? && @thumb_radius > 16
       return false if !@thumb_radius.nil? && @thumb_radius < 0
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] track Value to be assigned
+    def track=(track)
+      if track.nil?
+        fail ArgumentError, 'track cannot be nil'
+      end
+
+      if track.to_s.length > 120
+        fail ArgumentError, 'invalid value for "track", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if track !~ pattern
+        fail ArgumentError, "invalid value for \"track\", must conform to the pattern #{pattern}."
+      end
+
+      @track = track
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] fill Value to be assigned
+    def fill=(fill)
+      if fill.nil?
+        fail ArgumentError, 'fill cannot be nil'
+      end
+
+      if fill.to_s.length > 120
+        fail ArgumentError, 'invalid value for "fill", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if fill !~ pattern
+        fail ArgumentError, "invalid value for \"fill\", must conform to the pattern #{pattern}."
+      end
+
+      @fill = fill
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] thumb Value to be assigned
+    def thumb=(thumb)
+      if thumb.nil?
+        fail ArgumentError, 'thumb cannot be nil'
+      end
+
+      if thumb.to_s.length > 120
+        fail ArgumentError, 'invalid value for "thumb", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if thumb !~ pattern
+        fail ArgumentError, "invalid value for \"thumb\", must conform to the pattern #{pattern}."
+      end
+
+      @thumb = thumb
     end
 
     # Custom attribute writer method with validation

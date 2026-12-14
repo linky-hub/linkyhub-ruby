@@ -36,6 +36,12 @@ module LinkyHubApi
 
     attr_accessor :nofollow_domains
 
+    # Mark every link on the page as sensitive or age-restricted (links can override).
+    attr_accessor :default_gate
+
+    # Credit a sale to the last link clicked within this many days (0 = off).
+    attr_accessor :attribution_days
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -70,7 +76,9 @@ module LinkyHubApi
         :'auto_sponsored' => :'autoSponsored',
         :'sponsored_domains' => :'sponsoredDomains',
         :'follow_domains' => :'followDomains',
-        :'nofollow_domains' => :'nofollowDomains'
+        :'nofollow_domains' => :'nofollowDomains',
+        :'default_gate' => :'defaultGate',
+        :'attribution_days' => :'attributionDays'
       }
     end
 
@@ -96,7 +104,9 @@ module LinkyHubApi
         :'auto_sponsored' => :'Boolean',
         :'sponsored_domains' => :'Array<String>',
         :'follow_domains' => :'Array<String>',
-        :'nofollow_domains' => :'Array<String>'
+        :'nofollow_domains' => :'Array<String>',
+        :'default_gate' => :'String',
+        :'attribution_days' => :'Integer'
       }
     end
 
@@ -167,6 +177,14 @@ module LinkyHubApi
           self.nofollow_domains = value
         end
       end
+
+      if attributes.key?(:'default_gate')
+        self.default_gate = attributes[:'default_gate']
+      end
+
+      if attributes.key?(:'attribution_days')
+        self.attribution_days = attributes[:'attribution_days']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -190,6 +208,14 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "utm_content", the character length must be smaller than or equal to 100.')
       end
 
+      if !@attribution_days.nil? && @attribution_days > 90
+        invalid_properties.push('invalid value for "attribution_days", must be smaller than or equal to 90.')
+      end
+
+      if !@attribution_days.nil? && @attribution_days < 0
+        invalid_properties.push('invalid value for "attribution_days", must be greater than or equal to 0.')
+      end
+
       invalid_properties
     end
 
@@ -205,6 +231,10 @@ module LinkyHubApi
       return false if !@utm_content.nil? && @utm_content.to_s.length > 100
       default_follow_validator = EnumAttributeValidator.new('String', ["nofollow", "follow"])
       return false unless default_follow_validator.valid?(@default_follow)
+      default_gate_validator = EnumAttributeValidator.new('String', ["none", "sensitive", "age"])
+      return false unless default_gate_validator.valid?(@default_gate)
+      return false if !@attribution_days.nil? && @attribution_days > 90
+      return false if !@attribution_days.nil? && @attribution_days < 0
       true
     end
 
@@ -284,6 +314,34 @@ module LinkyHubApi
       @default_follow = default_follow
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] default_gate Object to be assigned
+    def default_gate=(default_gate)
+      validator = EnumAttributeValidator.new('String', ["none", "sensitive", "age"])
+      unless validator.valid?(default_gate)
+        fail ArgumentError, "invalid value for \"default_gate\", must be one of #{validator.allowable_values}."
+      end
+      @default_gate = default_gate
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] attribution_days Value to be assigned
+    def attribution_days=(attribution_days)
+      if attribution_days.nil?
+        fail ArgumentError, 'attribution_days cannot be nil'
+      end
+
+      if attribution_days > 90
+        fail ArgumentError, 'invalid value for "attribution_days", must be smaller than or equal to 90.'
+      end
+
+      if attribution_days < 0
+        fail ArgumentError, 'invalid value for "attribution_days", must be greater than or equal to 0.'
+      end
+
+      @attribution_days = attribution_days
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -298,7 +356,9 @@ module LinkyHubApi
           auto_sponsored == o.auto_sponsored &&
           sponsored_domains == o.sponsored_domains &&
           follow_domains == o.follow_domains &&
-          nofollow_domains == o.nofollow_domains
+          nofollow_domains == o.nofollow_domains &&
+          default_gate == o.default_gate &&
+          attribution_days == o.attribution_days
     end
 
     # @see the `==` method
@@ -310,7 +370,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [link_routing, utm_source, utm_medium, utm_campaign, utm_content, default_follow, auto_sponsored, sponsored_domains, follow_domains, nofollow_domains].hash
+      [link_routing, utm_source, utm_medium, utm_campaign, utm_content, default_follow, auto_sponsored, sponsored_domains, follow_domains, nofollow_domains, default_gate, attribution_days].hash
     end
 
     # Builds the object from hash

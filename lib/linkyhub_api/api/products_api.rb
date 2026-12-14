@@ -176,7 +176,7 @@ module LinkyHubApi
       return data, status_code, headers
     end
 
-    # Attach a file buyers receive after paying (multipart, part \"file\").
+    # Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
     # @param product_id [String] 
     # @param file [String] 
     # @param [Hash] opts the optional parameters
@@ -187,7 +187,7 @@ module LinkyHubApi
       data
     end
 
-    # Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+    # Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
     # @param product_id [String] 
     # @param file [String] 
     # @param [Hash] opts the optional parameters

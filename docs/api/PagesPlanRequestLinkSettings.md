@@ -14,6 +14,8 @@
 | **sponsored_domains** | **Array&lt;String&gt;** |  | [optional] |
 | **follow_domains** | **Array&lt;String&gt;** |  | [optional] |
 | **nofollow_domains** | **Array&lt;String&gt;** |  | [optional] |
+| **default_gate** | **String** | Mark every link on the page as sensitive or age-restricted (links can override). | [optional] |
+| **attribution_days** | **Integer** | Credit a sale to the last link clicked within this many days (0 &#x3D; off). | [optional] |
 
 ## Example
 
@@ -30,7 +32,9 @@ instance = LinkyHubApi::PagesPlanRequestLinkSettings.new(
   auto_sponsored: null,
   sponsored_domains: null,
   follow_domains: null,
-  nofollow_domains: null
+  nofollow_domains: null,
+  default_gate: null,
+  attribution_days: null
 )
 ```
 

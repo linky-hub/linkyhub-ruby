@@ -8,6 +8,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 | [**drafts_get**](DraftsApi.md#drafts_get) | **GET** /pages/{pageId}/draft | The page’s unpublished draft (theme and blocks). With no draft, the live page, as the starting point for one; exists says which. |
 | [**drafts_preview**](DraftsApi.md#drafts_preview) | **GET** /pages/{pageId}/draft/preview | A signed link that renders the draft (or the live page if there is none) for 24 hours. Anyone with the link can view it; it is never indexed. |
 | [**drafts_publish**](DraftsApi.md#drafts_publish) | **POST** /pages/{pageId}/draft/publish | Copy the draft onto the live page in one step and clear it. The previous live page is saved as a revision (returned), so this can be undone. If the live page changed after the draft was started, answers 409 conflict with details { since, diff } (what changed live) and publishes nothing; send force: true to publish anyway. Does not change whether the page is online: see pages.publish. |
+| [**drafts_revoke_previews**](DraftsApi.md#drafts_revoke_previews) | **POST** /pages/{pageId}/draft/preview/revoke | Revokes every preview link issued so far for this page; links made afterwards work as usual. |
 | [**drafts_save**](DraftsApi.md#drafts_save) | **PUT** /pages/{pageId}/draft | Write the draft without touching the live page. Send theme, blocks, profile, seo or any mix; what you omit is kept from the current draft (or the live page). Blocks are the whole ordered list: keep an existing block by sending its id. Profile and seo are merged field by field and set on the live page when the draft is published (same shapes as page-as-code). |
 
 
@@ -298,6 +299,80 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## drafts_revoke_previews
+
+> Object drafts_revoke_previews(page_id, opts)
+
+Revokes every preview link issued so far for this page; links made afterwards work as usual.
+
+### Examples
+
+```ruby
+require 'time'
+require 'linkyhub_api'
+# setup authorization
+LinkyHubApi.configure do |config|
+  # Configure Bearer authorization: personalKey
+  config.access_token = 'YOUR_BEARER_TOKEN'
+
+  # Configure OAuth2 access token for authorization: atlas
+  config.access_token = 'YOUR ACCESS TOKEN'
+end
+
+api_instance = LinkyHubApi::DraftsApi.new
+page_id = 'page_id_example' # String | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+}
+
+begin
+  # Revokes every preview link issued so far for this page; links made afterwards work as usual.
+  result = api_instance.drafts_revoke_previews(page_id, opts)
+  p result
+rescue LinkyHubApi::ApiError => e
+  puts "Error when calling DraftsApi->drafts_revoke_previews: #{e}"
+end
+```
+
+#### Using the drafts_revoke_previews_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(Object, Integer, Hash)> drafts_revoke_previews_with_http_info(page_id, opts)
+
+```ruby
+begin
+  # Revokes every preview link issued so far for this page; links made afterwards work as usual.
+  data, status_code, headers = api_instance.drafts_revoke_previews_with_http_info(page_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => Object
+rescue LinkyHubApi::ApiError => e
+  puts "Error when calling DraftsApi->drafts_revoke_previews_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **page_id** | **String** |  |  |
+| **idempotency_key** | **String** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
+
+### Return type
+
+**Object**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 

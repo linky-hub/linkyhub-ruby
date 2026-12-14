@@ -18,11 +18,12 @@ module LinkyHubApi
     # none turns every effect off; visitors who prefer reduced motion always get none.
     attr_accessor :level
 
-    # Blocks fade in as they scroll into view.
     attr_accessor :reveal
 
     # A thin bar at the top that fills as the visitor scrolls.
     attr_accessor :progress_bar
+
+    attr_accessor :progress
 
     # A skippable opening: the avatar (logo) or the display name, once per visit.
     attr_accessor :intro
@@ -40,16 +41,38 @@ module LinkyHubApi
     # session: once per visit; always: on every page load.
     attr_accessor :intro_repeat
 
+    attr_accessor :intro_style
+
     # Desktop only; the system cursor stays usable.
     attr_accessor :cursor
 
     attr_accessor :cursor_emoji
 
+    attr_accessor :cursor_style
+
     # Fading dots behind the pointer; full level only.
     attr_accessor :cursor_trail
 
-    # Shows a light/dark switch that sets data-lh-scheme on the page.
+    attr_accessor :trail
+
+    # Global switch for effects (page defaults and every block style.effects); false turns them all off.
+    attr_accessor :effects
+
+    # A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block's own style.effects for a target wins there.
+    attr_accessor :effects_preset
+
+    attr_accessor :effects_defaults
+
+    # Multiplies every effect's intensity; 0 turns them off.
+    attr_accessor :effects_intensity
+
+    # Speeds every effect up (2 = twice as fast) or down (0.5 = half speed).
+    attr_accessor :effects_speed
+
+    # Legacy: same as scheme.toggle.enabled.
     attr_accessor :color_scheme_toggle
+
+    attr_accessor :scheme
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -79,16 +102,26 @@ module LinkyHubApi
         :'level' => :'level',
         :'reveal' => :'reveal',
         :'progress_bar' => :'progressBar',
+        :'progress' => :'progress',
         :'intro' => :'intro',
         :'intro_skip' => :'introSkip',
         :'intro_skip_label' => :'introSkipLabel',
         :'intro_skip_position' => :'introSkipPosition',
         :'intro_duration_ms' => :'introDurationMs',
         :'intro_repeat' => :'introRepeat',
+        :'intro_style' => :'introStyle',
         :'cursor' => :'cursor',
         :'cursor_emoji' => :'cursorEmoji',
+        :'cursor_style' => :'cursorStyle',
         :'cursor_trail' => :'cursorTrail',
-        :'color_scheme_toggle' => :'colorSchemeToggle'
+        :'trail' => :'trail',
+        :'effects' => :'effects',
+        :'effects_preset' => :'effectsPreset',
+        :'effects_defaults' => :'effectsDefaults',
+        :'effects_intensity' => :'effectsIntensity',
+        :'effects_speed' => :'effectsSpeed',
+        :'color_scheme_toggle' => :'colorSchemeToggle',
+        :'scheme' => :'scheme'
       }
     end
 
@@ -106,18 +139,28 @@ module LinkyHubApi
     def self.openapi_types
       {
         :'level' => :'String',
-        :'reveal' => :'Boolean',
+        :'reveal' => :'PagesThemeRequestThemeMotionReveal',
         :'progress_bar' => :'Boolean',
+        :'progress' => :'PagesThemeRequestThemeMotionProgress',
         :'intro' => :'String',
         :'intro_skip' => :'String',
         :'intro_skip_label' => :'String',
         :'intro_skip_position' => :'String',
         :'intro_duration_ms' => :'Integer',
         :'intro_repeat' => :'String',
+        :'intro_style' => :'PagesThemeRequestThemeMotionIntroStyle',
         :'cursor' => :'String',
         :'cursor_emoji' => :'String',
+        :'cursor_style' => :'PagesThemeRequestThemeMotionCursorStyle',
         :'cursor_trail' => :'Boolean',
-        :'color_scheme_toggle' => :'Boolean'
+        :'trail' => :'PagesThemeRequestThemeMotionTrail',
+        :'effects' => :'Boolean',
+        :'effects_preset' => :'String',
+        :'effects_defaults' => :'PagesThemeRequestThemeMotionEffectsDefaults',
+        :'effects_intensity' => :'Float',
+        :'effects_speed' => :'Float',
+        :'color_scheme_toggle' => :'Boolean',
+        :'scheme' => :'PagesThemeRequestThemeMotionScheme'
       }
     end
 
@@ -155,6 +198,10 @@ module LinkyHubApi
         self.progress_bar = attributes[:'progress_bar']
       end
 
+      if attributes.key?(:'progress')
+        self.progress = attributes[:'progress']
+      end
+
       if attributes.key?(:'intro')
         self.intro = attributes[:'intro']
       end
@@ -179,6 +226,10 @@ module LinkyHubApi
         self.intro_repeat = attributes[:'intro_repeat']
       end
 
+      if attributes.key?(:'intro_style')
+        self.intro_style = attributes[:'intro_style']
+      end
+
       if attributes.key?(:'cursor')
         self.cursor = attributes[:'cursor']
       end
@@ -187,12 +238,44 @@ module LinkyHubApi
         self.cursor_emoji = attributes[:'cursor_emoji']
       end
 
+      if attributes.key?(:'cursor_style')
+        self.cursor_style = attributes[:'cursor_style']
+      end
+
       if attributes.key?(:'cursor_trail')
         self.cursor_trail = attributes[:'cursor_trail']
       end
 
+      if attributes.key?(:'trail')
+        self.trail = attributes[:'trail']
+      end
+
+      if attributes.key?(:'effects')
+        self.effects = attributes[:'effects']
+      end
+
+      if attributes.key?(:'effects_preset')
+        self.effects_preset = attributes[:'effects_preset']
+      end
+
+      if attributes.key?(:'effects_defaults')
+        self.effects_defaults = attributes[:'effects_defaults']
+      end
+
+      if attributes.key?(:'effects_intensity')
+        self.effects_intensity = attributes[:'effects_intensity']
+      end
+
+      if attributes.key?(:'effects_speed')
+        self.effects_speed = attributes[:'effects_speed']
+      end
+
       if attributes.key?(:'color_scheme_toggle')
         self.color_scheme_toggle = attributes[:'color_scheme_toggle']
+      end
+
+      if attributes.key?(:'scheme')
+        self.scheme = attributes[:'scheme']
       end
     end
 
@@ -221,6 +304,22 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "cursor_emoji", the character length must be smaller than or equal to 16.')
       end
 
+      if !@effects_intensity.nil? && @effects_intensity > 2
+        invalid_properties.push('invalid value for "effects_intensity", must be smaller than or equal to 2.')
+      end
+
+      if !@effects_intensity.nil? && @effects_intensity < 0
+        invalid_properties.push('invalid value for "effects_intensity", must be greater than or equal to 0.')
+      end
+
+      if !@effects_speed.nil? && @effects_speed > 3
+        invalid_properties.push('invalid value for "effects_speed", must be smaller than or equal to 3.')
+      end
+
+      if !@effects_speed.nil? && @effects_speed < 0.25
+        invalid_properties.push('invalid value for "effects_speed", must be greater than or equal to 0.25.')
+      end
+
       invalid_properties
     end
 
@@ -245,6 +344,12 @@ module LinkyHubApi
       cursor_validator = EnumAttributeValidator.new('String', ["default", "dot", "ring", "glow", "emoji"])
       return false unless cursor_validator.valid?(@cursor)
       return false if !@cursor_emoji.nil? && @cursor_emoji.to_s.length > 16
+      effects_preset_validator = EnumAttributeValidator.new('String', ["none", "playful", "premium", "neon", "calm"])
+      return false unless effects_preset_validator.valid?(@effects_preset)
+      return false if !@effects_intensity.nil? && @effects_intensity > 2
+      return false if !@effects_intensity.nil? && @effects_intensity < 0
+      return false if !@effects_speed.nil? && @effects_speed > 3
+      return false if !@effects_speed.nil? && @effects_speed < 0.25
       true
     end
 
@@ -358,6 +463,52 @@ module LinkyHubApi
       @cursor_emoji = cursor_emoji
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] effects_preset Object to be assigned
+    def effects_preset=(effects_preset)
+      validator = EnumAttributeValidator.new('String', ["none", "playful", "premium", "neon", "calm"])
+      unless validator.valid?(effects_preset)
+        fail ArgumentError, "invalid value for \"effects_preset\", must be one of #{validator.allowable_values}."
+      end
+      @effects_preset = effects_preset
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] effects_intensity Value to be assigned
+    def effects_intensity=(effects_intensity)
+      if effects_intensity.nil?
+        fail ArgumentError, 'effects_intensity cannot be nil'
+      end
+
+      if effects_intensity > 2
+        fail ArgumentError, 'invalid value for "effects_intensity", must be smaller than or equal to 2.'
+      end
+
+      if effects_intensity < 0
+        fail ArgumentError, 'invalid value for "effects_intensity", must be greater than or equal to 0.'
+      end
+
+      @effects_intensity = effects_intensity
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] effects_speed Value to be assigned
+    def effects_speed=(effects_speed)
+      if effects_speed.nil?
+        fail ArgumentError, 'effects_speed cannot be nil'
+      end
+
+      if effects_speed > 3
+        fail ArgumentError, 'invalid value for "effects_speed", must be smaller than or equal to 3.'
+      end
+
+      if effects_speed < 0.25
+        fail ArgumentError, 'invalid value for "effects_speed", must be greater than or equal to 0.25.'
+      end
+
+      @effects_speed = effects_speed
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -366,16 +517,26 @@ module LinkyHubApi
           level == o.level &&
           reveal == o.reveal &&
           progress_bar == o.progress_bar &&
+          progress == o.progress &&
           intro == o.intro &&
           intro_skip == o.intro_skip &&
           intro_skip_label == o.intro_skip_label &&
           intro_skip_position == o.intro_skip_position &&
           intro_duration_ms == o.intro_duration_ms &&
           intro_repeat == o.intro_repeat &&
+          intro_style == o.intro_style &&
           cursor == o.cursor &&
           cursor_emoji == o.cursor_emoji &&
+          cursor_style == o.cursor_style &&
           cursor_trail == o.cursor_trail &&
-          color_scheme_toggle == o.color_scheme_toggle
+          trail == o.trail &&
+          effects == o.effects &&
+          effects_preset == o.effects_preset &&
+          effects_defaults == o.effects_defaults &&
+          effects_intensity == o.effects_intensity &&
+          effects_speed == o.effects_speed &&
+          color_scheme_toggle == o.color_scheme_toggle &&
+          scheme == o.scheme
     end
 
     # @see the `==` method
@@ -387,7 +548,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [level, reveal, progress_bar, intro, intro_skip, intro_skip_label, intro_skip_position, intro_duration_ms, intro_repeat, cursor, cursor_emoji, cursor_trail, color_scheme_toggle].hash
+      [level, reveal, progress_bar, progress, intro, intro_skip, intro_skip_label, intro_skip_position, intro_duration_ms, intro_repeat, intro_style, cursor, cursor_emoji, cursor_style, cursor_trail, trail, effects, effects_preset, effects_defaults, effects_intensity, effects_speed, color_scheme_toggle, scheme].hash
     end
 
     # Builds the object from hash

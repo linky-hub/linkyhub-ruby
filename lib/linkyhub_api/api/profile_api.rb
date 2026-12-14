@@ -85,7 +85,7 @@ module LinkyHubApi
       return data, status_code, headers
     end
 
-    # Replace the avatar (multipart, part \"file\").
+    # Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
     # @param file [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.
@@ -95,7 +95,7 @@ module LinkyHubApi
       data
     end
 
-    # Replace the avatar (multipart, part \&quot;file\&quot;).
+    # Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
     # @param file [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours.

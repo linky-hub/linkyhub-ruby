@@ -121,7 +121,7 @@ module LinkyHubApi
       return_type = opts[:debug_return_type] || 'Object'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+      auth_names = opts[:debug_auth_names] || ['personalKey']
 
       new_options = opts.merge(
         :operation => :"PayoutsApi.payouts_paypal_disconnect",
@@ -187,7 +187,7 @@ module LinkyHubApi
       return_type = opts[:debug_return_type] || 'PayoutsStripeOnboarding200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+      auth_names = opts[:debug_auth_names] || ['personalKey']
 
       new_options = opts.merge(
         :operation => :"PayoutsApi.payouts_paypal_onboarding",
@@ -319,7 +319,7 @@ module LinkyHubApi
       return_type = opts[:debug_return_type] || 'PayoutsStripeOnboarding200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+      auth_names = opts[:debug_auth_names] || ['personalKey']
 
       new_options = opts.merge(
         :operation => :"PayoutsApi.payouts_stripe_dashboard",
@@ -385,7 +385,7 @@ module LinkyHubApi
       return_type = opts[:debug_return_type] || 'PayoutsStripeOnboarding200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || ['personalKey', 'atlas']
+      auth_names = opts[:debug_auth_names] || ['personalKey']
 
       new_options = opts.merge(
         :operation => :"PayoutsApi.payouts_stripe_onboarding",

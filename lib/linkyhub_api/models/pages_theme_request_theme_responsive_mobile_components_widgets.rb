@@ -24,8 +24,11 @@ module LinkyHubApi
     # Carousel arrow border
     attr_accessor :arrow_border
 
-    # Carousel arrow radius (px)
+    # Carousel arrow radius (px, 0 to 32)
     attr_accessor :arrow_radius
+
+    # Carousel arrow size (px, 24 to 64)
+    attr_accessor :arrow_size
 
     # Carousel dot
     attr_accessor :dot
@@ -33,7 +36,7 @@ module LinkyHubApi
     # Carousel active dot
     attr_accessor :dot_active
 
-    # Carousel dot size (px)
+    # Carousel dot size (px, 4 to 16)
     attr_accessor :dot_size
 
     # Active tab text
@@ -54,16 +57,37 @@ module LinkyHubApi
     # Progress fill
     attr_accessor :progress_fill
 
-    # Progress height (px)
+    # Progress height (px, 2 to 24)
     attr_accessor :progress_height
 
-    # Progress radius (px)
+    # Progress radius (px, 0 to 24)
     attr_accessor :progress_radius
+
+    # Slider handle background
+    attr_accessor :handle_bg
+
+    # Slider handle icon
+    attr_accessor :handle_text
+
+    # Live badge background
+    attr_accessor :live_bg
+
+    # Live badge text
+    attr_accessor :live_text
+
+    # Device mockup frame
+    attr_accessor :device_frame
+
+    # Video play button size (unset = each player's own)
+    attr_accessor :play_button_size
+
+    # Video play button shape
+    attr_accessor :play_button_shape
 
     # Testimonial avatar
     attr_accessor :avatar_shape
 
-    # Icon size (px)
+    # Icon size (px, 12 to 48)
     attr_accessor :icon_size
 
     # Icon stroke
@@ -98,6 +122,7 @@ module LinkyHubApi
         :'arrow_text' => :'arrowText',
         :'arrow_border' => :'arrowBorder',
         :'arrow_radius' => :'arrowRadius',
+        :'arrow_size' => :'arrowSize',
         :'dot' => :'dot',
         :'dot_active' => :'dotActive',
         :'dot_size' => :'dotSize',
@@ -109,6 +134,13 @@ module LinkyHubApi
         :'progress_fill' => :'progressFill',
         :'progress_height' => :'progressHeight',
         :'progress_radius' => :'progressRadius',
+        :'handle_bg' => :'handleBg',
+        :'handle_text' => :'handleText',
+        :'live_bg' => :'liveBg',
+        :'live_text' => :'liveText',
+        :'device_frame' => :'deviceFrame',
+        :'play_button_size' => :'playButtonSize',
+        :'play_button_shape' => :'playButtonShape',
         :'avatar_shape' => :'avatarShape',
         :'icon_size' => :'iconSize',
         :'icon_stroke' => :'iconStroke'
@@ -132,6 +164,7 @@ module LinkyHubApi
         :'arrow_text' => :'String',
         :'arrow_border' => :'String',
         :'arrow_radius' => :'Integer',
+        :'arrow_size' => :'Integer',
         :'dot' => :'String',
         :'dot_active' => :'String',
         :'dot_size' => :'Integer',
@@ -143,6 +176,13 @@ module LinkyHubApi
         :'progress_fill' => :'String',
         :'progress_height' => :'Integer',
         :'progress_radius' => :'Integer',
+        :'handle_bg' => :'String',
+        :'handle_text' => :'String',
+        :'live_bg' => :'String',
+        :'live_text' => :'String',
+        :'device_frame' => :'String',
+        :'play_button_size' => :'String',
+        :'play_button_shape' => :'String',
         :'avatar_shape' => :'String',
         :'icon_size' => :'Integer',
         :'icon_stroke' => :'String'
@@ -185,6 +225,10 @@ module LinkyHubApi
 
       if attributes.key?(:'arrow_radius')
         self.arrow_radius = attributes[:'arrow_radius']
+      end
+
+      if attributes.key?(:'arrow_size')
+        self.arrow_size = attributes[:'arrow_size']
       end
 
       if attributes.key?(:'dot')
@@ -231,6 +275,34 @@ module LinkyHubApi
         self.progress_radius = attributes[:'progress_radius']
       end
 
+      if attributes.key?(:'handle_bg')
+        self.handle_bg = attributes[:'handle_bg']
+      end
+
+      if attributes.key?(:'handle_text')
+        self.handle_text = attributes[:'handle_text']
+      end
+
+      if attributes.key?(:'live_bg')
+        self.live_bg = attributes[:'live_bg']
+      end
+
+      if attributes.key?(:'live_text')
+        self.live_text = attributes[:'live_text']
+      end
+
+      if attributes.key?(:'device_frame')
+        self.device_frame = attributes[:'device_frame']
+      end
+
+      if attributes.key?(:'play_button_size')
+        self.play_button_size = attributes[:'play_button_size']
+      end
+
+      if attributes.key?(:'play_button_shape')
+        self.play_button_shape = attributes[:'play_button_shape']
+      end
+
       if attributes.key?(:'avatar_shape')
         self.avatar_shape = attributes[:'avatar_shape']
       end
@@ -249,6 +321,33 @@ module LinkyHubApi
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@arrow_bg.nil? && @arrow_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "arrow_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@arrow_bg.nil? && @arrow_bg !~ pattern
+        invalid_properties.push("invalid value for \"arrow_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@arrow_text.nil? && @arrow_text.to_s.length > 120
+        invalid_properties.push('invalid value for "arrow_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@arrow_text.nil? && @arrow_text !~ pattern
+        invalid_properties.push("invalid value for \"arrow_text\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@arrow_border.nil? && @arrow_border.to_s.length > 120
+        invalid_properties.push('invalid value for "arrow_border", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@arrow_border.nil? && @arrow_border !~ pattern
+        invalid_properties.push("invalid value for \"arrow_border\", must conform to the pattern #{pattern}.")
+      end
+
       if !@arrow_radius.nil? && @arrow_radius > 32
         invalid_properties.push('invalid value for "arrow_radius", must be smaller than or equal to 32.')
       end
@@ -257,12 +356,83 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "arrow_radius", must be greater than or equal to 0.')
       end
 
+      if !@arrow_size.nil? && @arrow_size > 64
+        invalid_properties.push('invalid value for "arrow_size", must be smaller than or equal to 64.')
+      end
+
+      if !@arrow_size.nil? && @arrow_size < 24
+        invalid_properties.push('invalid value for "arrow_size", must be greater than or equal to 24.')
+      end
+
+      if !@dot.nil? && @dot.to_s.length > 120
+        invalid_properties.push('invalid value for "dot", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@dot.nil? && @dot !~ pattern
+        invalid_properties.push("invalid value for \"dot\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@dot_active.nil? && @dot_active.to_s.length > 120
+        invalid_properties.push('invalid value for "dot_active", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@dot_active.nil? && @dot_active !~ pattern
+        invalid_properties.push("invalid value for \"dot_active\", must conform to the pattern #{pattern}.")
+      end
+
       if !@dot_size.nil? && @dot_size > 16
         invalid_properties.push('invalid value for "dot_size", must be smaller than or equal to 16.')
       end
 
       if !@dot_size.nil? && @dot_size < 4
         invalid_properties.push('invalid value for "dot_size", must be greater than or equal to 4.')
+      end
+
+      if !@tab_active_text.nil? && @tab_active_text.to_s.length > 120
+        invalid_properties.push('invalid value for "tab_active_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@tab_active_text.nil? && @tab_active_text !~ pattern
+        invalid_properties.push("invalid value for \"tab_active_text\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@star.nil? && @star.to_s.length > 120
+        invalid_properties.push('invalid value for "star", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@star.nil? && @star !~ pattern
+        invalid_properties.push("invalid value for \"star\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@star_off.nil? && @star_off.to_s.length > 120
+        invalid_properties.push('invalid value for "star_off", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@star_off.nil? && @star_off !~ pattern
+        invalid_properties.push("invalid value for \"star_off\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@progress_track.nil? && @progress_track.to_s.length > 120
+        invalid_properties.push('invalid value for "progress_track", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@progress_track.nil? && @progress_track !~ pattern
+        invalid_properties.push("invalid value for \"progress_track\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@progress_fill.nil? && @progress_fill.to_s.length > 120
+        invalid_properties.push('invalid value for "progress_fill", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@progress_fill.nil? && @progress_fill !~ pattern
+        invalid_properties.push("invalid value for \"progress_fill\", must conform to the pattern #{pattern}.")
       end
 
       if !@progress_height.nil? && @progress_height > 24
@@ -281,6 +451,51 @@ module LinkyHubApi
         invalid_properties.push('invalid value for "progress_radius", must be greater than or equal to 0.')
       end
 
+      if !@handle_bg.nil? && @handle_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "handle_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@handle_bg.nil? && @handle_bg !~ pattern
+        invalid_properties.push("invalid value for \"handle_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@handle_text.nil? && @handle_text.to_s.length > 120
+        invalid_properties.push('invalid value for "handle_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@handle_text.nil? && @handle_text !~ pattern
+        invalid_properties.push("invalid value for \"handle_text\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@live_bg.nil? && @live_bg.to_s.length > 120
+        invalid_properties.push('invalid value for "live_bg", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@live_bg.nil? && @live_bg !~ pattern
+        invalid_properties.push("invalid value for \"live_bg\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@live_text.nil? && @live_text.to_s.length > 120
+        invalid_properties.push('invalid value for "live_text", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@live_text.nil? && @live_text !~ pattern
+        invalid_properties.push("invalid value for \"live_text\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@device_frame.nil? && @device_frame.to_s.length > 120
+        invalid_properties.push('invalid value for "device_frame", the character length must be smaller than or equal to 120.')
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if !@device_frame.nil? && @device_frame !~ pattern
+        invalid_properties.push("invalid value for \"device_frame\", must conform to the pattern #{pattern}.")
+      end
+
       if !@icon_size.nil? && @icon_size > 48
         invalid_properties.push('invalid value for "icon_size", must be smaller than or equal to 48.')
       end
@@ -296,16 +511,52 @@ module LinkyHubApi
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@arrow_bg.nil? && @arrow_bg.to_s.length > 120
+      return false if !@arrow_bg.nil? && @arrow_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@arrow_text.nil? && @arrow_text.to_s.length > 120
+      return false if !@arrow_text.nil? && @arrow_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@arrow_border.nil? && @arrow_border.to_s.length > 120
+      return false if !@arrow_border.nil? && @arrow_border !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@arrow_radius.nil? && @arrow_radius > 32
       return false if !@arrow_radius.nil? && @arrow_radius < 0
+      return false if !@arrow_size.nil? && @arrow_size > 64
+      return false if !@arrow_size.nil? && @arrow_size < 24
+      return false if !@dot.nil? && @dot.to_s.length > 120
+      return false if !@dot.nil? && @dot !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@dot_active.nil? && @dot_active.to_s.length > 120
+      return false if !@dot_active.nil? && @dot_active !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@dot_size.nil? && @dot_size > 16
       return false if !@dot_size.nil? && @dot_size < 4
+      return false if !@tab_active_text.nil? && @tab_active_text.to_s.length > 120
+      return false if !@tab_active_text.nil? && @tab_active_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       chevron_turn_validator = EnumAttributeValidator.new('String', ["flip", "quarter", "half", "none"])
       return false unless chevron_turn_validator.valid?(@chevron_turn)
+      return false if !@star.nil? && @star.to_s.length > 120
+      return false if !@star.nil? && @star !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@star_off.nil? && @star_off.to_s.length > 120
+      return false if !@star_off.nil? && @star_off !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@progress_track.nil? && @progress_track.to_s.length > 120
+      return false if !@progress_track.nil? && @progress_track !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@progress_fill.nil? && @progress_fill.to_s.length > 120
+      return false if !@progress_fill.nil? && @progress_fill !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
       return false if !@progress_height.nil? && @progress_height > 24
       return false if !@progress_height.nil? && @progress_height < 2
       return false if !@progress_radius.nil? && @progress_radius > 24
       return false if !@progress_radius.nil? && @progress_radius < 0
+      return false if !@handle_bg.nil? && @handle_bg.to_s.length > 120
+      return false if !@handle_bg.nil? && @handle_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@handle_text.nil? && @handle_text.to_s.length > 120
+      return false if !@handle_text.nil? && @handle_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@live_bg.nil? && @live_bg.to_s.length > 120
+      return false if !@live_bg.nil? && @live_bg !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@live_text.nil? && @live_text.to_s.length > 120
+      return false if !@live_text.nil? && @live_text !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      return false if !@device_frame.nil? && @device_frame.to_s.length > 120
+      return false if !@device_frame.nil? && @device_frame !~ Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      play_button_size_validator = EnumAttributeValidator.new('String', ["sm", "md", "lg"])
+      return false unless play_button_size_validator.valid?(@play_button_size)
+      play_button_shape_validator = EnumAttributeValidator.new('String', ["circle", "rounded", "square"])
+      return false unless play_button_shape_validator.valid?(@play_button_shape)
       avatar_shape_validator = EnumAttributeValidator.new('String', ["circle", "rounded", "square"])
       return false unless avatar_shape_validator.valid?(@avatar_shape)
       return false if !@icon_size.nil? && @icon_size > 48
@@ -313,6 +564,63 @@ module LinkyHubApi
       icon_stroke_validator = EnumAttributeValidator.new('String', ["1", "2", "3", "1.5", "2.5"])
       return false unless icon_stroke_validator.valid?(@icon_stroke)
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] arrow_bg Value to be assigned
+    def arrow_bg=(arrow_bg)
+      if arrow_bg.nil?
+        fail ArgumentError, 'arrow_bg cannot be nil'
+      end
+
+      if arrow_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "arrow_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if arrow_bg !~ pattern
+        fail ArgumentError, "invalid value for \"arrow_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @arrow_bg = arrow_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] arrow_text Value to be assigned
+    def arrow_text=(arrow_text)
+      if arrow_text.nil?
+        fail ArgumentError, 'arrow_text cannot be nil'
+      end
+
+      if arrow_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "arrow_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if arrow_text !~ pattern
+        fail ArgumentError, "invalid value for \"arrow_text\", must conform to the pattern #{pattern}."
+      end
+
+      @arrow_text = arrow_text
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] arrow_border Value to be assigned
+    def arrow_border=(arrow_border)
+      if arrow_border.nil?
+        fail ArgumentError, 'arrow_border cannot be nil'
+      end
+
+      if arrow_border.to_s.length > 120
+        fail ArgumentError, 'invalid value for "arrow_border", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if arrow_border !~ pattern
+        fail ArgumentError, "invalid value for \"arrow_border\", must conform to the pattern #{pattern}."
+      end
+
+      @arrow_border = arrow_border
     end
 
     # Custom attribute writer method with validation
@@ -334,6 +642,62 @@ module LinkyHubApi
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] arrow_size Value to be assigned
+    def arrow_size=(arrow_size)
+      if arrow_size.nil?
+        fail ArgumentError, 'arrow_size cannot be nil'
+      end
+
+      if arrow_size > 64
+        fail ArgumentError, 'invalid value for "arrow_size", must be smaller than or equal to 64.'
+      end
+
+      if arrow_size < 24
+        fail ArgumentError, 'invalid value for "arrow_size", must be greater than or equal to 24.'
+      end
+
+      @arrow_size = arrow_size
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] dot Value to be assigned
+    def dot=(dot)
+      if dot.nil?
+        fail ArgumentError, 'dot cannot be nil'
+      end
+
+      if dot.to_s.length > 120
+        fail ArgumentError, 'invalid value for "dot", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if dot !~ pattern
+        fail ArgumentError, "invalid value for \"dot\", must conform to the pattern #{pattern}."
+      end
+
+      @dot = dot
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] dot_active Value to be assigned
+    def dot_active=(dot_active)
+      if dot_active.nil?
+        fail ArgumentError, 'dot_active cannot be nil'
+      end
+
+      if dot_active.to_s.length > 120
+        fail ArgumentError, 'invalid value for "dot_active", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if dot_active !~ pattern
+        fail ArgumentError, "invalid value for \"dot_active\", must conform to the pattern #{pattern}."
+      end
+
+      @dot_active = dot_active
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] dot_size Value to be assigned
     def dot_size=(dot_size)
       if dot_size.nil?
@@ -351,6 +715,25 @@ module LinkyHubApi
       @dot_size = dot_size
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] tab_active_text Value to be assigned
+    def tab_active_text=(tab_active_text)
+      if tab_active_text.nil?
+        fail ArgumentError, 'tab_active_text cannot be nil'
+      end
+
+      if tab_active_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "tab_active_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if tab_active_text !~ pattern
+        fail ArgumentError, "invalid value for \"tab_active_text\", must conform to the pattern #{pattern}."
+      end
+
+      @tab_active_text = tab_active_text
+    end
+
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] chevron_turn Object to be assigned
     def chevron_turn=(chevron_turn)
@@ -359,6 +742,82 @@ module LinkyHubApi
         fail ArgumentError, "invalid value for \"chevron_turn\", must be one of #{validator.allowable_values}."
       end
       @chevron_turn = chevron_turn
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] star Value to be assigned
+    def star=(star)
+      if star.nil?
+        fail ArgumentError, 'star cannot be nil'
+      end
+
+      if star.to_s.length > 120
+        fail ArgumentError, 'invalid value for "star", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if star !~ pattern
+        fail ArgumentError, "invalid value for \"star\", must conform to the pattern #{pattern}."
+      end
+
+      @star = star
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] star_off Value to be assigned
+    def star_off=(star_off)
+      if star_off.nil?
+        fail ArgumentError, 'star_off cannot be nil'
+      end
+
+      if star_off.to_s.length > 120
+        fail ArgumentError, 'invalid value for "star_off", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if star_off !~ pattern
+        fail ArgumentError, "invalid value for \"star_off\", must conform to the pattern #{pattern}."
+      end
+
+      @star_off = star_off
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] progress_track Value to be assigned
+    def progress_track=(progress_track)
+      if progress_track.nil?
+        fail ArgumentError, 'progress_track cannot be nil'
+      end
+
+      if progress_track.to_s.length > 120
+        fail ArgumentError, 'invalid value for "progress_track", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if progress_track !~ pattern
+        fail ArgumentError, "invalid value for \"progress_track\", must conform to the pattern #{pattern}."
+      end
+
+      @progress_track = progress_track
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] progress_fill Value to be assigned
+    def progress_fill=(progress_fill)
+      if progress_fill.nil?
+        fail ArgumentError, 'progress_fill cannot be nil'
+      end
+
+      if progress_fill.to_s.length > 120
+        fail ArgumentError, 'invalid value for "progress_fill", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if progress_fill !~ pattern
+        fail ArgumentError, "invalid value for \"progress_fill\", must conform to the pattern #{pattern}."
+      end
+
+      @progress_fill = progress_fill
     end
 
     # Custom attribute writer method with validation
@@ -395,6 +854,121 @@ module LinkyHubApi
       end
 
       @progress_radius = progress_radius
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] handle_bg Value to be assigned
+    def handle_bg=(handle_bg)
+      if handle_bg.nil?
+        fail ArgumentError, 'handle_bg cannot be nil'
+      end
+
+      if handle_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "handle_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if handle_bg !~ pattern
+        fail ArgumentError, "invalid value for \"handle_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @handle_bg = handle_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] handle_text Value to be assigned
+    def handle_text=(handle_text)
+      if handle_text.nil?
+        fail ArgumentError, 'handle_text cannot be nil'
+      end
+
+      if handle_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "handle_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if handle_text !~ pattern
+        fail ArgumentError, "invalid value for \"handle_text\", must conform to the pattern #{pattern}."
+      end
+
+      @handle_text = handle_text
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] live_bg Value to be assigned
+    def live_bg=(live_bg)
+      if live_bg.nil?
+        fail ArgumentError, 'live_bg cannot be nil'
+      end
+
+      if live_bg.to_s.length > 120
+        fail ArgumentError, 'invalid value for "live_bg", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if live_bg !~ pattern
+        fail ArgumentError, "invalid value for \"live_bg\", must conform to the pattern #{pattern}."
+      end
+
+      @live_bg = live_bg
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] live_text Value to be assigned
+    def live_text=(live_text)
+      if live_text.nil?
+        fail ArgumentError, 'live_text cannot be nil'
+      end
+
+      if live_text.to_s.length > 120
+        fail ArgumentError, 'invalid value for "live_text", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if live_text !~ pattern
+        fail ArgumentError, "invalid value for \"live_text\", must conform to the pattern #{pattern}."
+      end
+
+      @live_text = live_text
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] device_frame Value to be assigned
+    def device_frame=(device_frame)
+      if device_frame.nil?
+        fail ArgumentError, 'device_frame cannot be nil'
+      end
+
+      if device_frame.to_s.length > 120
+        fail ArgumentError, 'invalid value for "device_frame", the character length must be smaller than or equal to 120.'
+      end
+
+      pattern = Regexp.new(/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/)
+      if device_frame !~ pattern
+        fail ArgumentError, "invalid value for \"device_frame\", must conform to the pattern #{pattern}."
+      end
+
+      @device_frame = device_frame
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] play_button_size Object to be assigned
+    def play_button_size=(play_button_size)
+      validator = EnumAttributeValidator.new('String', ["sm", "md", "lg"])
+      unless validator.valid?(play_button_size)
+        fail ArgumentError, "invalid value for \"play_button_size\", must be one of #{validator.allowable_values}."
+      end
+      @play_button_size = play_button_size
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] play_button_shape Object to be assigned
+    def play_button_shape=(play_button_shape)
+      validator = EnumAttributeValidator.new('String', ["circle", "rounded", "square"])
+      unless validator.valid?(play_button_shape)
+        fail ArgumentError, "invalid value for \"play_button_shape\", must be one of #{validator.allowable_values}."
+      end
+      @play_button_shape = play_button_shape
     end
 
     # Custom attribute writer method checking allowed values (enum).
@@ -444,6 +1018,7 @@ module LinkyHubApi
           arrow_text == o.arrow_text &&
           arrow_border == o.arrow_border &&
           arrow_radius == o.arrow_radius &&
+          arrow_size == o.arrow_size &&
           dot == o.dot &&
           dot_active == o.dot_active &&
           dot_size == o.dot_size &&
@@ -455,6 +1030,13 @@ module LinkyHubApi
           progress_fill == o.progress_fill &&
           progress_height == o.progress_height &&
           progress_radius == o.progress_radius &&
+          handle_bg == o.handle_bg &&
+          handle_text == o.handle_text &&
+          live_bg == o.live_bg &&
+          live_text == o.live_text &&
+          device_frame == o.device_frame &&
+          play_button_size == o.play_button_size &&
+          play_button_shape == o.play_button_shape &&
           avatar_shape == o.avatar_shape &&
           icon_size == o.icon_size &&
           icon_stroke == o.icon_stroke
@@ -469,7 +1051,7 @@ module LinkyHubApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [arrow_bg, arrow_text, arrow_border, arrow_radius, dot, dot_active, dot_size, tab_active_text, chevron_turn, star, star_off, progress_track, progress_fill, progress_height, progress_radius, avatar_shape, icon_size, icon_stroke].hash
+      [arrow_bg, arrow_text, arrow_border, arrow_radius, arrow_size, dot, dot_active, dot_size, tab_active_text, chevron_turn, star, star_off, progress_track, progress_fill, progress_height, progress_radius, handle_bg, handle_text, live_bg, live_text, device_frame, play_button_size, play_button_shape, avatar_shape, icon_size, icon_stroke].hash
     end
 
     # Builds the object from hash
